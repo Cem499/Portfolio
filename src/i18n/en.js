@@ -501,6 +501,25 @@ export const projekte = {
         }
       }
     },
+    "naveron-amel": {
+      "name": "Naveron Amel",
+      "client": "Watch brand from Switzerland",
+      "tagline": "A first website, before the first collection.",
+      "summary": "Bilingual announcement page with sign-up for a new Swiss watch brand that is preparing its first collection.",
+      "situation": "Naveron Amel is a new watch brand from Switzerland and is preparing its first collection. There was no website yet. Anyone who heard of the brand found nothing online and had no way to register their interest.",
+      "solution": "A deliberately reduced page in German and English: the brand name, one sentence and one field for the e-mail address. Whoever signs up is notified as soon as the collection is unveiled. The sign-up asks for explicit consent and is protected against spam with a hidden field. Built with HTML, CSS and JavaScript, the font is served from the site itself, hosted on Netlify.",
+      "result": "The brand is online before the first watch has been unveiled and can collect interested people for the launch from day one.",
+      "sections": {
+        "englisch": {
+          "title": "English version",
+          "note": "The same page in English, switched at the top right."
+        },
+        "danke": {
+          "title": "Confirmation",
+          "note": "After signing up, a confirmation page of its own follows."
+        }
+      }
+    },
     "rh-haustechnik": {
       "name": "RH Haustechnik",
       "client": "RH Haustechnik GmbH, Urdorf",

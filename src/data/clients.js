@@ -22,6 +22,13 @@ const clients = [
     logo: '/assets/LogoStreetFoodCompassion.webp',
     background: 'logo-dark-bg',
   },
+  {
+    name: 'Naveron Amel',
+    project: 'naveron-amel',
+    url: 'https://naveronamel.ch/',
+    logo: '/assets/LogoNaveronAmel.webp',
+    background: 'logo-dark-bg',
+  },
 ]
 
 export default clients

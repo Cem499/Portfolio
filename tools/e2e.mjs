@@ -777,10 +777,10 @@ test('Projekte: Liste und Startseiten-Logos ohne JavaScript, Logos verlinken auf
     modules: document.querySelectorAll('script[type="module"]').length,
     root: !!document.getElementById('root'),
   }))
-  expect(list.rows === 3 && list.first === 'Street Food Compassion' && list.modules === 0 && !list.root, JSON.stringify(list))
+  expect(list.rows === 4 && list.first === 'Street Food Compassion' && list.modules === 0 && !list.root, JSON.stringify(list))
   await goto(s.page, '/')
   const links = await s.page.evaluate(() => [...document.querySelectorAll('.client-logo-link')].map((a) => a.getAttribute('href')))
-  expect(links.every((href) => href.startsWith('/projekte/')) && links.length === 3, links.join())
+  expect(links.every((href) => href.startsWith('/projekte/')) && links.length === 4, links.join())
   await s.close()
 })
 

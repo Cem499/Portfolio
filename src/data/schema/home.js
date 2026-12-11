@@ -438,6 +438,28 @@ const schema = [
   {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
+    "name": "Naveron Amel, Website",
+    "url": "https://naveronamel.ch/",
+    "creator": {
+      "@id": "https://www.sin-digital.com/#business"
+    },
+    "dateCreated": "2026",
+    "description": "Zweisprachige Ankündigungsseite mit Anmeldung für Naveron Amel, eine neue Uhrenmarke aus der Schweiz. Webdesign und Entwicklung von Sin Digital.",
+    "about": {
+      "@type": "Organization",
+      "name": "Naveron Amel",
+      "url": "https://naveronamel.ch/"
+    },
+    "keywords": [
+      "Webdesign",
+      "Landingpage",
+      "Uhrenmarke",
+      "Schweiz"
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
     "name": "Coiffeur Zürich, Website",
     "url": "https://coiffeurzurich.com/",
     "creator": {

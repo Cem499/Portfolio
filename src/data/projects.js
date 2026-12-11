@@ -37,6 +37,21 @@ const list = [
     ],
   },
   {
+    slug: 'naveron-amel',
+    url: 'https://naveronamel.ch/',
+    year: 2026,
+    logo: '/assets/LogoNaveronAmel.webp',
+    logoBg: 'dark',
+    firstSite: true,
+    tech: ['HTML', 'CSS', 'JavaScript', 'Netlify Forms', 'Netlify'],
+    facts: [{ id: 'languages', value: 'DE / EN' }],
+    images: { after: 'naveron-amel' },
+    sections: [
+      { id: 'englisch', url: 'https://naveronamel.ch/?lang=en' },
+      { id: 'danke', url: 'https://naveronamel.ch/danke/' },
+    ],
+  },
+  {
     slug: 'rh-haustechnik',
     url: 'https://rh-haustechnik.ch/',
     year: 2026,

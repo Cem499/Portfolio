@@ -501,6 +501,25 @@ export const projekte = {
         }
       }
     },
+    "naveron-amel": {
+      "name": "Naveron Amel",
+      "client": "Uhrenmarke aus der Schweiz",
+      "tagline": "Erste Website, noch vor der ersten Kollektion.",
+      "summary": "Zweisprachige Ankündigungsseite mit Anmeldung für eine neue Schweizer Uhrenmarke, die ihre erste Kollektion vorbereitet.",
+      "situation": "Naveron Amel ist eine neue Uhrenmarke aus der Schweiz und bereitet ihre erste Kollektion vor. Eine Website gab es noch nicht. Wer von der Marke hörte, fand online nichts und konnte sich nirgends vormerken lassen.",
+      "solution": "Eine bewusst reduzierte Seite auf Deutsch und Englisch: der Markenname, ein Satz und ein Feld für die E-Mail-Adresse. Wer sich einträgt, wird benachrichtigt, sobald die Kollektion vorgestellt wird. Die Anmeldung verlangt eine ausdrückliche Einwilligung und ist mit einem unsichtbaren Feld gegen Spam geschützt. Gebaut mit HTML, CSS und JavaScript, die Schrift liegt auf dem eigenen Server, gehostet auf Netlify.",
+      "result": "Die Marke ist online, bevor die erste Uhr vorgestellt ist, und kann vom ersten Tag an Interessenten für den Start sammeln.",
+      "sections": {
+        "englisch": {
+          "title": "Englische Version",
+          "note": "Dieselbe Seite auf Englisch, umschaltbar oben rechts."
+        },
+        "danke": {
+          "title": "Bestätigung",
+          "note": "Nach der Anmeldung folgt eine eigene Bestätigungsseite."
+        }
+      }
+    },
     "rh-haustechnik": {
       "name": "RH Haustechnik",
       "client": "RH Haustechnik GmbH, Urdorf",
