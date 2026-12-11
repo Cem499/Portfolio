@@ -264,6 +264,28 @@
   align-items: flex-start;
 }
 
+.proj-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.proj-fact-value {
+  color: var(--green);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.proj-fact-label {
+  color: var(--gray);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
 /* ── Story ─────────────────────────────────────────────────────────────── */
 
 .proj-story {
