@@ -1,4 +1,5 @@
 import { useParams } from 'react-router-dom'
+import { branchen, branchePath } from './data/branchen.js'
 import { projectPaths, projects } from './data/projects.js'
 
 // Every route is lazy, so each page only pulls in its own CSS chunk.
@@ -20,6 +21,15 @@ const projectRoute = (lang) => ({
     }
   },
 })
+
+// Industry pages: one static route per entry in branchen.js.
+const branchenRoutes = branchen.map(({ slug }) => ({
+  path: branchePath(slug),
+  lazy: async () => {
+    const { default: Branche } = await import('./pages/Branche.jsx')
+    return { Component: () => <Branche slug={slug} /> }
+  },
+}))
 
 export const routes = [
   {
@@ -94,6 +104,7 @@ export const routes = [
       return { Component: () => <WebsiteCheck lang="en" /> }
     },
   },
+  ...branchenRoutes,
   { path: '/agb.html', lazy: async () => ({ Component: (await import('./pages/Agb.jsx')).default }) },
   { path: '/datenschutz.html', lazy: async () => ({ Component: (await import('./pages/Datenschutz.jsx')).default }) },
   { path: '/impressum.html', lazy: async () => ({ Component: (await import('./pages/Impressum.jsx')).default }) },

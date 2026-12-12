@@ -7,6 +7,7 @@
 // sitemap   false keeps the page out of the sitemap (404)
 // js        false means the page ships without the React bundle (no hydration)
 
+import { branchen, branchePath } from './branchen.js'
 import { listPaths, projectPaths, projects } from './projects.js'
 
 export const SITE = 'https://www.sin-digital.com'
@@ -26,6 +27,7 @@ export const pages = [
     priority: '0.7',
     js: false,
   })),
+  ...branchen.map((branche) => ({ id: `branche-${branche.slug}`, de: branchePath(branche.slug), lastmod: '2026-12-12', changefreq: 'monthly', priority: '0.8', js: false })),
   { id: 'webdesign', de: '/webdesign-zuerich.html', lastmod: '2026-03-13', changefreq: 'weekly', priority: '0.8', js: false },
   { id: 'website', de: '/website-zuerich.html', lastmod: '2026-03-13', changefreq: 'weekly', priority: '0.8', js: false },
   { id: 'guenstigeWebsite', de: '/guenstige-website-zuerich.html', lastmod: '2026-03-13', changefreq: 'weekly', priority: '0.8', js: false },
