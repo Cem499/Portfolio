@@ -1285,30 +1285,25 @@ test('Startseite: Prozess-Timeline mit 6 Schritten, Link zur Wartung, HowTo-Sche
   }
 })
 
-test('Startseite: Hero mit Aussage, Fakten aus den Preisdaten und zwei Kundenprojekten, ohne Deko (DE und EN)', async () => {
+test('Startseite: Hero stellt die Firma vor, Profil mit Preisen aus den Preisdaten, ohne Deko (DE und EN)', async () => {
   const s = await open()
-  for (const [path, word, weeks, project] of [['/', 'Zürich', '1 bis 5 Wochen', '/projekte/street-food-compassion/'], ['/en/', 'Zurich', '1 to 5 weeks', '/en/projects/street-food-compassion/']]) {
+  for (const [path, word, price, care, rows] of [['/', 'Zürich', 'ab CHF 990', 'ab CHF 39 pro Monat', 'Leistungen|Standort|Bauweise|Sprachen|Websites|Betreuung'], ['/en/', 'Zurich', 'from CHF 990', 'from CHF 39 per month', 'Services|Based in|How we build|Languages|Websites|Care']]) {
     await goto(s.page, path, { hydrated: false })
-    const r = await s.page.evaluate(() => {
-      const shots = [...document.querySelectorAll('.hero2-shot')]
-      const front = shots[0].querySelector('img')
-      const preload = document.querySelector('link[rel="preload"][as="image"][imagesrcset]')
-      return {
-        h1: document.querySelectorAll('h1').length,
-        title: document.querySelector('h1').textContent,
-        hidden: !!document.querySelector('h1 [aria-hidden]'),
-        facts: document.querySelector('.hero2-facts').textContent,
-        links: shots.map((shot) => shot.querySelector('a').getAttribute('href')),
-        priority: front.getAttribute('fetchpriority'),
-        lazy: [front.loading, shots[1].querySelector('img').loading].join('|'),
-        preloaded: !!preload && front.getAttribute('srcset') === preload.getAttribute('imagesrcset'),
-        alts: shots.every((shot) => shot.querySelector('img').alt.length > 10),
-        deco: document.querySelectorAll('.blob, .hero-scan, .big-number, .big-number-center, .big-number-right, .circle-bg, .rotating-circle, .decorative-box, .contact-big-number, .scroll-indicator').length,
-        doubleTitles: document.querySelectorAll('main .section-title, main .contact-title').length,
-      }
-    })
+    const r = await s.page.evaluate(() => ({
+      h1: document.querySelectorAll('h1').length,
+      title: document.querySelector('h1').textContent,
+      hidden: !!document.querySelector('h1 [aria-hidden]'),
+      rows: [...document.querySelectorAll('.hero2-facts dt')].map((el) => el.textContent).join('|'),
+      facts: document.querySelector('.hero2-facts').textContent,
+      placeholders: /[{}]/.test(document.querySelector('#hero').textContent),
+      about: document.querySelector('.hero2-link').getAttribute('href'),
+      target: !!document.querySelector('#team'),
+      images: document.querySelectorAll('#hero img').length,
+      deco: document.querySelectorAll('.blob, .hero-scan, .big-number, .big-number-center, .big-number-right, .circle-bg, .rotating-circle, .decorative-box, .contact-big-number, .scroll-indicator').length,
+      doubleTitles: document.querySelectorAll('main .section-title, main .contact-title').length,
+    }))
     expect(
-      r.h1 === 1 && r.title.includes(word) && !r.hidden && r.facts.includes('CHF 990') && r.facts.includes(weeks) && r.links.length === 2 && r.links[0] === project && r.priority === 'high' && r.lazy === 'auto|lazy' && r.preloaded && r.alts && r.deco === 0 && r.doubleTitles === 0,
+      r.h1 === 1 && r.title.includes(word) && !r.hidden && r.rows === rows && r.facts.includes(price) && r.facts.includes(care) && !r.placeholders && r.about === '#team' && r.target && r.images === 1 && r.deco === 0 && r.doubleTitles === 0,
       `${path} ${JSON.stringify(r)}`,
     )
   }

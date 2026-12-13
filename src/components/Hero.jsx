@@ -1,24 +1,18 @@
 import { plans } from '../data/maintenance.js'
 import { chf, siteTypes } from '../data/pricing.js'
-import { listPaths, projectBySlug, projectImage, projectPaths } from '../data/projects.js'
-
-// The two client projects shown next to the headline, front one first.
-export const HERO_SHOTS = ['street-food-compassion', 'rh-haustechnik']
-export const HERO_SHOT_SIZES = '(min-width: 1000px) 46vw, calc(100vw - 3rem)'
 
 const fill = (text, values) => text.replace(/\{(\w+)\}/g, (_, key) => values[key])
 
-// Headline, two real client sites and three facts that come from the price data, so they
-// can never contradict the configurator. `projekte`: project texts of the page's language.
-// The front screenshot is the LCP image (preloaded in Home.jsx).
-export default function Hero({ t, projekte, lang, ctaHref }) {
+// Introduces the company: what Sin Digital is and how it works, next to a profile of the
+// agency. The two prices in the profile come from the price data, so they can never
+// contradict the configurator.
+export default function Hero({ t, ctaHref }) {
   const h = t.hero
-  const timed = siteTypes.filter((type) => type.weeks)
-  const facts = [
-    { label: h.facts.price, value: `${h.facts.from} CHF ${chf(Math.min(...siteTypes.map((type) => type.priceFrom)))}` },
-    { label: h.facts.time, value: fill(h.facts.weeks, { min: Math.min(...timed.map((type) => type.weeks.min)), max: Math.max(...timed.map((type) => type.weeks.max)) }) },
-    { label: h.facts.care, value: fill(h.facts.careValue, { price: Math.min(...plans.map((plan) => plan.monthly)) }) },
-  ]
+  const prices = {
+    price: chf(Math.min(...siteTypes.map((type) => type.priceFrom))),
+    care: Math.min(...plans.map((plan) => plan.monthly)),
+  }
+  const rows = Object.entries(h.profile).map(([id, row]) => ({ id, label: row.label, value: fill(row.value, { price: prices[id] }) }))
 
   return (
     <section id="hero" className="hero2" aria-labelledby="hero-heading">
@@ -31,46 +25,21 @@ export default function Hero({ t, projekte, lang, ctaHref }) {
           <p className="hero2-lead">{h.text}</p>
           <div className="hero2-actions">
             <a href={ctaHref} className="btn-primary">{h.cta}</a>
-            <a href={listPaths[lang]} className="hero2-link">{h.projectsLink} →</a>
+            <a href="#team" className="hero2-link">{h.aboutLink} ↓</a>
           </div>
+        </div>
+
+        <aside className="hero2-profile" aria-label={h.profileLabel}>
+          <img className="hero2-profile-logo" src="/assets/Logo_Sin-Digital.webp" alt="Sin Digital" width="1612" height="373" decoding="async" />
           <dl className="hero2-facts">
-            {facts.map((fact) => (
-              <div key={fact.label}>
-                <dt>{fact.label}</dt>
-                <dd>{fact.value}</dd>
+            {rows.map((row) => (
+              <div key={row.id}>
+                <dt>{row.label}</dt>
+                <dd>{row.value}</dd>
               </div>
             ))}
           </dl>
-        </div>
-
-        <ul className="hero2-shots" aria-label={h.shotsLabel}>
-          {HERO_SHOTS.map((slug, i) => {
-            const project = projectBySlug(slug)
-            const texts = projekte.items[slug]
-            const image = projectImage(project.images.after)
-            return (
-              <li key={slug} className={i === 0 ? 'hero2-shot is-front' : 'hero2-shot is-back'}>
-                <a href={projectPaths[lang](slug)} title={`${texts.name}: ${h.shotCaption}`}>
-                  <img
-                    src={image.src}
-                    srcSet={image.srcSet}
-                    sizes={HERO_SHOT_SIZES}
-                    width="1440"
-                    height="900"
-                    alt={`${texts.name}, ${texts.client}`}
-                    fetchpriority={i === 0 ? 'high' : undefined}
-                    loading={i === 0 ? undefined : 'lazy'}
-                    decoding="async"
-                  />
-                  <span className="hero2-shot-caption">
-                    <strong>{texts.name}</strong>
-                    <span>{texts.client}</span>
-                  </span>
-                </a>
-              </li>
-            )
-          })}
-        </ul>
+        </aside>
       </div>
     </section>
   )

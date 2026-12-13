@@ -65,22 +65,39 @@ export const home = {
     "twitterDescription": "Sin Digital, Digitalagentur & Webagentur Zürich. Professionelle Websites ab CHF 990. Fertig in 2 Wochen. Jetzt anfragen!"
   },
   "hero": {
-    "eyebrow": "Sin Digital, Webagentur in Zürich",
-    "title": "Websites für KMU in Zürich,",
-    "titleAccent": "von Hand programmiert.",
-    "text": "Sin Digital plant, gestaltet und programmiert Ihre Website ohne Baukasten. Den Einstiegspreis sehen Sie, bevor Sie anfragen.",
+    "eyebrow": "Sin Digital",
+    "title": "Webagentur aus Zürich.",
+    "titleAccent": "Jede Website selbst programmiert.",
+    "text": "Wir sind eine kleine Agentur und machen Webdesign, Webentwicklung und SEO für KMU, Vereine und neue Marken. Ohne Baukasten, mit offenen Preisen und einem festen Ansprechpartner.",
     "cta": "Preis berechnen",
-    "projectsLink": "Projekte ansehen",
-    "facts": {
-      "price": "Websites",
-      "from": "ab",
-      "time": "Umsetzung",
-      "weeks": "{min} bis {max} Wochen",
-      "care": "Betreuung",
-      "careValue": "optional ab CHF {price} pro Monat"
-    },
-    "shotsLabel": "Zwei Kundenprojekte von Sin Digital",
-    "shotCaption": "Case Study ansehen"
+    "aboutLink": "Wer dahinter steht",
+    "profileLabel": "Sin Digital im Überblick",
+    "profile": {
+      "services": {
+        "label": "Leistungen",
+        "value": "Webdesign, Webentwicklung, SEO"
+      },
+      "location": {
+        "label": "Standort",
+        "value": "Zürich, Schweiz"
+      },
+      "build": {
+        "label": "Bauweise",
+        "value": "Eigener Code, kein Baukasten"
+      },
+      "languages": {
+        "label": "Sprachen",
+        "value": "Deutsch und Englisch"
+      },
+      "price": {
+        "label": "Websites",
+        "value": "ab CHF {price}"
+      },
+      "care": {
+        "label": "Betreuung",
+        "value": "optional ab CHF {price} pro Monat"
+      }
+    }
   },
   "localSeo": {
     "title": "Webdesign und Webentwicklung in Zürich",

@@ -65,22 +65,39 @@ export const home = {
     "twitterDescription": "Sin Digital, digital and web agency in Zurich. Professional and affordable websites from CHF 990. Get your quote today."
   },
   "hero": {
-    "eyebrow": "Sin Digital, web agency in Zurich",
-    "title": "Websites for small businesses in Zurich,",
-    "titleAccent": "coded by hand.",
-    "text": "Sin Digital plans, designs and codes your website without a site builder. You see the starting price before you get in touch.",
+    "eyebrow": "Sin Digital",
+    "title": "Web agency from Zurich.",
+    "titleAccent": "Every website coded in-house.",
+    "text": "We are a small agency doing web design, web development and SEO for small businesses, associations and new brands. No site builder, open prices and one fixed contact person.",
     "cta": "Calculate the price",
-    "projectsLink": "See projects",
-    "facts": {
-      "price": "Websites",
-      "from": "from",
-      "time": "Delivery",
-      "weeks": "{min} to {max} weeks",
-      "care": "Care",
-      "careValue": "optional from CHF {price} per month"
-    },
-    "shotsLabel": "Two client projects by Sin Digital",
-    "shotCaption": "See the case study"
+    "aboutLink": "Who is behind it",
+    "profileLabel": "Sin Digital at a glance",
+    "profile": {
+      "services": {
+        "label": "Services",
+        "value": "Web design, web development, SEO"
+      },
+      "location": {
+        "label": "Based in",
+        "value": "Zurich, Switzerland"
+      },
+      "build": {
+        "label": "How we build",
+        "value": "Our own code, no site builder"
+      },
+      "languages": {
+        "label": "Languages",
+        "value": "German and English"
+      },
+      "price": {
+        "label": "Websites",
+        "value": "from CHF {price}"
+      },
+      "care": {
+        "label": "Care",
+        "value": "optional from CHF {price} per month"
+      }
+    }
   },
   "localSeo": {
     "title": "Web design and web development in Zurich",

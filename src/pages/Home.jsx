@@ -2,7 +2,7 @@ import Breadcrumb from '../components/Breadcrumb.jsx'
 import Clients from '../components/Clients.jsx'
 import Contact from '../components/Contact.jsx'
 import Faq from '../components/Faq.jsx'
-import Hero, { HERO_SHOT_SIZES, HERO_SHOTS } from '../components/Hero.jsx'
+import Hero from '../components/Hero.jsx'
 import LocalSeo from '../components/LocalSeo.jsx'
 import Projects from '../components/Projects.jsx'
 import Reviews from '../components/Reviews.jsx'
@@ -11,7 +11,6 @@ import Showcase from '../components/Showcase.jsx'
 import SiteHeader from '../components/SiteHeader.jsx'
 import Team from '../components/Team.jsx'
 import { configuratorPath } from '../data/navigation.js'
-import { projectBySlug, projectImage } from '../data/projects.js'
 import schema from '../data/schema/home.js'
 import useSmoothScroll from '../hooks/useSmoothScroll.js'
 import { home as deHome, konfigurator as deKonfig, projekte as deProjekte, shared as deShared } from '../i18n/de.js'
@@ -28,8 +27,6 @@ if (import.meta.env.DEV && !import.meta.env.SSR) {
 }
 
 const SITE = 'https://www.sin-digital.com'
-// The front screenshot of the hero is the LCP image.
-const HERO_IMAGE = projectImage(projectBySlug(HERO_SHOTS[0]).images.after)
 const PATHS = { de: '/', en: '/en/' }
 const URLS = { de: `${SITE}${PATHS.de}`, en: `${SITE}${PATHS.en}` }
 
@@ -85,7 +82,6 @@ function HomeHead({ t, lang }) {
       <link rel="apple-touch-icon" href="/assets/ICON-Logo_Sin-Digital.webp" />
       <link rel="manifest" href="/manifest.json" />
       <link rel="preload" href="/assets/Logo_Sin-Digital.webp" as="image" type="image/webp" fetchpriority="high" />
-      <link rel="preload" as="image" href={HERO_IMAGE.src} imageSrcSet={HERO_IMAGE.srcSet} imageSizes={HERO_SHOT_SIZES} fetchpriority="high" />
       <link rel="prefetch" href="/webdesign-zuerich.html" />
       <link rel="prefetch" href="/website-zuerich.html" />
       <link rel="prefetch" href="/seo-agentur-zuerich.html" />
@@ -111,7 +107,7 @@ export default function Home({ lang }) {
 
       <main id="main-content" className="home" role="main" itemScope itemType="https://schema.org/WebPageElement">
         <Breadcrumb homeUrl={URLS[lang]} />
-        <Hero t={t} projekte={projekte} lang={lang} ctaHref={configuratorPath(lang)} />
+        <Hero t={t} ctaHref={configuratorPath(lang)} />
         <Clients t={t} lang={lang} />
         <Showcase t={t} projekte={projekte} lang={lang} />
         <Projects t={t} k={lang === 'en' ? enKonfig : deKonfig} care={shared.care} lang={lang} />

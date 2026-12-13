@@ -1,10 +1,10 @@
 /* Start page additions (inlined into <head> with critical.css by vite.config.js). */
 
-/* ── Hero: headline, facts from the price data and two real client sites ──
-   No decoration behind it. The front screenshot is the LCP image. */
+/* ── Hero: introduces the company, with a profile of the agency next to it ──
+   No decoration and no images besides the logo. */
 
 .hero2 {
-  padding: calc(var(--nav-h) + 4.5rem) 1.5rem 4.5rem;
+  padding: calc(var(--nav-h) + 5rem) 1.5rem 5rem;
 }
 
 .hero2-grid {
@@ -15,21 +15,25 @@
 
 .hero2-eyebrow {
   margin: 0 0 1.25rem;
-  color: var(--gray);
-  font-size: 0.9rem;
+  color: var(--green);
+  font-weight: 700;
 }
 
 .hero2-title {
   margin: 0 0 1.5rem;
-  font-size: clamp(2.4rem, 5.2vw, 4.5rem);
+  font-size: clamp(2.3rem, 4.6vw, 4rem);
   font-weight: 900;
-  line-height: 1.03;
+  line-height: 1.05;
   letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
+.hero2-title .text-green {
+  display: block;
+}
+
 .hero2-lead {
-  max-width: 34rem;
+  max-width: 36rem;
   margin: 0 0 2rem;
   color: var(--gray);
   font-size: 1.1rem;
@@ -55,116 +59,46 @@
   border-color: var(--green);
 }
 
+.hero2-profile {
+  padding: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  background: #0a0a0a;
+}
+
+.hero2-profile-logo {
+  display: block;
+  width: min(15rem, 70%);
+  height: auto;
+  margin-bottom: 1.75rem;
+}
+
 .hero2-facts {
+  margin: 0;
+}
+
+.hero2-facts div {
   display: grid;
-  gap: 0.9rem;
-  margin: 3rem 0 0;
-  padding-top: 1.5rem;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.9rem 0;
   border-top: 1px solid var(--border);
 }
 
 .hero2-facts dt {
   color: var(--gray);
-  font-size: 0.8rem;
+  font-size: 0.85rem;
 }
 
 .hero2-facts dd {
-  margin: 0.15rem 0 0;
-  font-weight: 700;
-}
-
-.hero2-shots {
-  list-style: none;
-  display: grid;
   margin: 0;
-  padding: 0;
-}
-
-.hero2-shot {
-  grid-area: 1 / 1;
-}
-
-.hero2-shot a {
-  display: block;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 12px;
-  background: #0d0d0d;
-  color: var(--white);
-}
-
-.hero2-shot img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: top;
-}
-
-.hero2-shot-caption {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0.25rem 1rem;
-  padding: 0.75rem 1rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  font-size: 0.9rem;
-}
-
-.hero2-shot-caption span {
-  color: var(--gray);
-  font-size: 0.8rem;
-}
-
-.hero2-shot.is-back {
-  display: none;
+  font-weight: 700;
 }
 
 @media (min-width: 1000px) {
   .hero2-grid {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    gap: 4rem;
-  }
-
-  .hero2-facts {
-    grid-template-columns: repeat(3, auto);
-    justify-content: start;
-    gap: 0 2.5rem;
-  }
-
-  .hero2-shot.is-back {
-    display: block;
-    width: 84%;
-    justify-self: end;
-    align-self: start;
-    transition: filter 0.25s;
-    filter: brightness(0.55);
-  }
-
-  .hero2-shot.is-back:hover {
-    filter: none;
-  }
-
-  /* The back card shows only its top part, so its caption moves above the image. */
-  .hero2-shot.is-back a {
-    display: flex;
-    flex-direction: column-reverse;
-  }
-
-  .hero2-shot.is-back .hero2-shot-caption {
-    border-top: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  .hero2-shot.is-front {
-    z-index: 1;
-    width: 86%;
-    justify-self: start;
-    align-self: end;
-    margin-top: 30%;
-    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 5rem;
   }
 }
 
@@ -175,6 +109,14 @@
 
   .hero2-lead {
     font-size: 1rem;
+  }
+
+  .hero2-profile {
+    padding: 1.5rem;
+  }
+
+  .hero2-facts div {
+    grid-template-columns: 6rem minmax(0, 1fr);
   }
 }
 
