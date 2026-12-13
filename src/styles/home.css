@@ -1,10 +1,10 @@
 /* Start page additions (inlined into <head> with critical.css by vite.config.js). */
 
-/* ── Hero: introduces the company, with a profile of the agency next to it ──
-   No decoration and no images besides the logo. */
+/* ── Hero: one promise, one action, and a real Google review as proof ──
+   No decoration and no images. */
 
 .hero2 {
-  padding: calc(var(--nav-h) + 5rem) 1.5rem 5rem;
+  padding: calc(var(--nav-h) + 5.5rem) 1.5rem 5.5rem;
 }
 
 .hero2-grid {
@@ -13,18 +13,12 @@
   align-items: center;
 }
 
-.hero2-eyebrow {
-  margin: 0 0 1.25rem;
-  color: var(--green);
-  font-weight: 700;
-}
-
 .hero2-title {
   margin: 0 0 1.5rem;
-  font-size: clamp(2.3rem, 4.6vw, 4rem);
+  font-size: clamp(2.5rem, 5.4vw, 4.75rem);
   font-weight: 900;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
@@ -33,11 +27,11 @@
 }
 
 .hero2-lead {
-  max-width: 36rem;
-  margin: 0 0 2rem;
+  max-width: 35rem;
+  margin: 0 0 2.25rem;
   color: var(--gray);
-  font-size: 1.1rem;
-  line-height: 1.75;
+  font-size: 1.15rem;
+  line-height: 1.7;
 }
 
 .hero2-actions {
@@ -59,45 +53,71 @@
   border-color: var(--green);
 }
 
-.hero2-profile {
-  padding: 2rem;
+.hero2-trust {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0;
+  margin: 2.25rem 0 0;
+  padding: 0;
+  color: var(--gray);
+  font-size: 0.9rem;
+}
+
+.hero2-trust li + li::before {
+  content: '·';
+  margin: 0 0.75rem;
+  color: var(--green);
+}
+
+.hero2-review {
+  margin: 0;
+  padding: 2.25rem;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 16px;
+  border-left: 3px solid var(--green);
+  border-radius: 0 16px 16px 0;
   background: #0a0a0a;
 }
 
-.hero2-profile-logo {
+.hero2-stars {
   display: block;
-  width: min(15rem, 70%);
-  height: auto;
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.25rem;
+  color: var(--green);
+  font-size: 1.15rem;
+  letter-spacing: 0.2em;
 }
 
-.hero2-facts {
-  margin: 0;
-}
-
-.hero2-facts div {
-  display: grid;
-  grid-template-columns: 7rem minmax(0, 1fr);
-  gap: 1rem;
-  padding: 0.9rem 0;
-  border-top: 1px solid var(--border);
-}
-
-.hero2-facts dt {
-  color: var(--gray);
-  font-size: 0.85rem;
-}
-
-.hero2-facts dd {
-  margin: 0;
+.hero2-review blockquote {
+  margin: 0 0 1.75rem;
+  font-size: clamp(1.2rem, 1.9vw, 1.55rem);
   font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+.hero2-review figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+.hero2-review figcaption a {
+  color: var(--gray);
+  font-size: 0.82rem;
+}
+
+.hero2-review figcaption a:hover {
+  color: var(--green);
 }
 
 @media (min-width: 1000px) {
   .hero2-grid {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
     gap: 5rem;
   }
 }
@@ -108,15 +128,19 @@
   }
 
   .hero2-lead {
-    font-size: 1rem;
+    font-size: 1.02rem;
   }
 
-  .hero2-profile {
+  .hero2-review {
     padding: 1.5rem;
   }
 
-  .hero2-facts div {
-    grid-template-columns: 6rem minmax(0, 1fr);
+  .hero2-trust {
+    flex-direction: column;
+  }
+
+  .hero2-trust li + li::before {
+    content: none;
   }
 }
 

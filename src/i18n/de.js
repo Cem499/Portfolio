@@ -65,39 +65,19 @@ export const home = {
     "twitterDescription": "Sin Digital, Digitalagentur & Webagentur Zürich. Professionelle Websites ab CHF 990. Fertig in 2 Wochen. Jetzt anfragen!"
   },
   "hero": {
-    "eyebrow": "Sin Digital",
-    "title": "Webagentur aus Zürich.",
-    "titleAccent": "Jede Website selbst programmiert.",
-    "text": "Wir sind eine kleine Agentur und machen Webdesign, Webentwicklung und SEO für KMU, Vereine und neue Marken. Ohne Baukasten, mit offenen Preisen und einem festen Ansprechpartner.",
+    "title": "Eine Website, die Ihnen",
+    "titleAccent": "Kunden bringt.",
+    "text": "Sin Digital baut Websites für KMU in Zürich: schnell, fürs Handy gemacht und für Google vorbereitet. Den Preis sehen Sie, bevor Sie anfragen.",
     "cta": "Preis berechnen",
-    "aboutLink": "Wer dahinter steht",
-    "profileLabel": "Sin Digital im Überblick",
-    "profile": {
-      "services": {
-        "label": "Leistungen",
-        "value": "Webdesign, Webentwicklung, SEO"
-      },
-      "location": {
-        "label": "Standort",
-        "value": "Zürich, Schweiz"
-      },
-      "build": {
-        "label": "Bauweise",
-        "value": "Eigener Code, kein Baukasten"
-      },
-      "languages": {
-        "label": "Sprachen",
-        "value": "Deutsch und Englisch"
-      },
-      "price": {
-        "label": "Websites",
-        "value": "ab CHF {price}"
-      },
-      "care": {
-        "label": "Betreuung",
-        "value": "optional ab CHF {price} pro Monat"
-      }
-    }
+    "checkLink": "Kostenloser Website-Check",
+    "trust": [
+      "ab CHF {price}",
+      "Angebot zum Fixpreis",
+      "Antwort innert 24 Stunden"
+    ],
+    "reviewLabel": "Kundenstimme auf Google",
+    "stars": "5 von 5 Sternen",
+    "reviewSource": "Bewertung auf Google"
   },
   "localSeo": {
     "title": "Webdesign und Webentwicklung in Zürich",

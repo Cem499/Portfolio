@@ -65,39 +65,19 @@ export const home = {
     "twitterDescription": "Sin Digital, digital and web agency in Zurich. Professional and affordable websites from CHF 990. Get your quote today."
   },
   "hero": {
-    "eyebrow": "Sin Digital",
-    "title": "Web agency from Zurich.",
-    "titleAccent": "Every website coded in-house.",
-    "text": "We are a small agency doing web design, web development and SEO for small businesses, associations and new brands. No site builder, open prices and one fixed contact person.",
+    "title": "A website that brings you",
+    "titleAccent": "customers.",
+    "text": "Sin Digital builds websites for small businesses in Zurich: fast, made for phones and prepared for Google. You see the price before you get in touch.",
     "cta": "Calculate the price",
-    "aboutLink": "Who is behind it",
-    "profileLabel": "Sin Digital at a glance",
-    "profile": {
-      "services": {
-        "label": "Services",
-        "value": "Web design, web development, SEO"
-      },
-      "location": {
-        "label": "Based in",
-        "value": "Zurich, Switzerland"
-      },
-      "build": {
-        "label": "How we build",
-        "value": "Our own code, no site builder"
-      },
-      "languages": {
-        "label": "Languages",
-        "value": "German and English"
-      },
-      "price": {
-        "label": "Websites",
-        "value": "from CHF {price}"
-      },
-      "care": {
-        "label": "Care",
-        "value": "optional from CHF {price} per month"
-      }
-    }
+    "checkLink": "Free website check",
+    "trust": [
+      "from CHF {price}",
+      "Fixed-price offer",
+      "Reply within 24 hours"
+    ],
+    "reviewLabel": "Client review on Google",
+    "stars": "5 out of 5 stars",
+    "reviewSource": "Review on Google"
   },
   "localSeo": {
     "title": "Web design and web development in Zurich",

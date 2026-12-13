@@ -107,7 +107,7 @@ export default function Home({ lang }) {
 
       <main id="main-content" className="home" role="main" itemScope itemType="https://schema.org/WebPageElement">
         <Breadcrumb homeUrl={URLS[lang]} />
-        <Hero t={t} ctaHref={configuratorPath(lang)} />
+        <Hero t={t} lang={lang} ctaHref={configuratorPath(lang)} />
         <Clients t={t} lang={lang} />
         <Showcase t={t} projekte={projekte} lang={lang} />
         <Projects t={t} k={lang === 'en' ? enKonfig : deKonfig} care={shared.care} lang={lang} />

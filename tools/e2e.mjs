@@ -406,8 +406,8 @@ test('Recht: Website gehört dem Kunden, keine alten Hosting-Regeln in AGB, Date
 test('Preise: Hosting und Wartung ab CHF 39, Websites weiterhin ab CHF 990 (DE und EN)', async () => {
   const problems = []
   const checks = [
-    ['/', [['meta[name="description"]', 'content', ['ab CHF 990', 'ab CHF 39 / Monat']], ['.hero2-facts', 'text', ['ab CHF 990', 'ab CHF 39 pro Monat']], ['.pakete-grid', 'text', ['Ab CHF 39 /']]]],
-    ['/en/', [['meta[name="description"]', 'content', ['from CHF 990', 'from CHF 39 / month']], ['.hero2-facts', 'text', ['from CHF 990', 'from CHF 39 per month']], ['.pakete-grid', 'text', ['From CHF 39 /']]]],
+    ['/', [['meta[name="description"]', 'content', ['ab CHF 990', 'ab CHF 39 / Monat']], ['.hero2-trust', 'text', ['ab CHF 990']], ['.pakete-grid', 'text', ['Ab CHF 39 /']]]],
+    ['/en/', [['meta[name="description"]', 'content', ['from CHF 990', 'from CHF 39 / month']], ['.hero2-trust', 'text', ['from CHF 990']], ['.pakete-grid', 'text', ['From CHF 39 /']]]],
     ['/wartung/', [['title', 'text', ['ab CHF 39 pro Monat']]]],
     ['/en/maintenance/', [['title', 'text', ['from CHF 39 per Month']]]],
     ['/konfigurator/', [['.konfig-notes', 'text', ['ab CHF 39 pro Monat']]]],
@@ -1285,25 +1285,33 @@ test('Startseite: Prozess-Timeline mit 6 Schritten, Link zur Wartung, HowTo-Sche
   }
 })
 
-test('Startseite: Hero stellt die Firma vor, Profil mit Preisen aus den Preisdaten, ohne Deko (DE und EN)', async () => {
+test('Startseite: Hero mit Versprechen, Preis aus den Preisdaten und echter Google-Bewertung, ohne Deko (DE und EN)', async () => {
   const s = await open()
-  for (const [path, word, price, care, rows] of [['/', 'Zürich', 'ab CHF 990', 'ab CHF 39 pro Monat', 'Leistungen|Standort|Bauweise|Sprachen|Websites|Betreuung'], ['/en/', 'Zurich', 'from CHF 990', 'from CHF 39 per month', 'Services|Based in|How we build|Languages|Websites|Care']]) {
+  for (const [path, word, price, check, author] of [['/', 'Zürich', 'ab CHF 990', '/website-check/', 'Kaan Cebeci'], ['/en/', 'Zurich', 'from CHF 990', '/en/website-check/', 'Kaan Cebeci']]) {
     await goto(s.page, path, { hydrated: false })
-    const r = await s.page.evaluate(() => ({
-      h1: document.querySelectorAll('h1').length,
-      title: document.querySelector('h1').textContent,
-      hidden: !!document.querySelector('h1 [aria-hidden]'),
-      rows: [...document.querySelectorAll('.hero2-facts dt')].map((el) => el.textContent).join('|'),
-      facts: document.querySelector('.hero2-facts').textContent,
-      placeholders: /[{}]/.test(document.querySelector('#hero').textContent),
-      about: document.querySelector('.hero2-link').getAttribute('href'),
-      target: !!document.querySelector('#team'),
-      images: document.querySelectorAll('#hero img').length,
-      deco: document.querySelectorAll('.blob, .hero-scan, .big-number, .big-number-center, .big-number-right, .circle-bg, .rotating-circle, .decorative-box, .contact-big-number, .scroll-indicator').length,
-      doubleTitles: document.querySelectorAll('main .section-title, main .contact-title').length,
-    }))
+    const r = await s.page.evaluate(() => {
+      const review = document.querySelector('.hero2-review')
+      const carousel = [...document.querySelectorAll('#reviews .review-text, #reviews blockquote, #reviews p')].map((el) => el.textContent.trim())
+      return {
+        h1: document.querySelectorAll('h1').length,
+        title: document.querySelector('h1').textContent.trim().length,
+        hidden: !!document.querySelector('h1 [aria-hidden]'),
+        lead: document.querySelector('.hero2-lead').textContent,
+        trust: document.querySelector('.hero2-trust').textContent,
+        placeholders: /[{}]/.test(document.querySelector('#hero').textContent),
+        check: document.querySelector('.hero2-link').getAttribute('href'),
+        author: review.querySelector('figcaption strong').textContent,
+        quote: review.querySelector('blockquote').textContent.trim(),
+        inCarousel: carousel.some((text) => text.includes(review.querySelector('blockquote').textContent.trim().slice(0, 40))),
+        google: /^https:\/\/www\.google\.com\/maps\//.test(review.querySelector('a').href) && review.querySelector('a').rel.includes('noopener'),
+        stars: review.querySelector('[role="img"]').getAttribute('aria-label').length > 5,
+        images: document.querySelectorAll('#hero img').length,
+        deco: document.querySelectorAll('.blob, .hero-scan, .big-number, .big-number-center, .big-number-right, .circle-bg, .rotating-circle, .decorative-box, .contact-big-number, .scroll-indicator').length,
+        doubleTitles: document.querySelectorAll('main .section-title, main .contact-title').length,
+      }
+    })
     expect(
-      r.h1 === 1 && r.title.includes(word) && !r.hidden && r.rows === rows && r.facts.includes(price) && r.facts.includes(care) && !r.placeholders && r.about === '#team' && r.target && r.images === 1 && r.deco === 0 && r.doubleTitles === 0,
+      r.h1 === 1 && r.title > 15 && !r.hidden && r.lead.includes(word) && r.trust.includes(price) && !r.placeholders && r.check === check && r.author === author && r.quote.length > 40 && r.inCarousel && r.google && r.stars && r.images === 0 && r.deco === 0 && r.doubleTitles === 0,
       `${path} ${JSON.stringify(r)}`,
     )
   }
