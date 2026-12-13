@@ -406,8 +406,8 @@ test('Recht: Website gehört dem Kunden, keine alten Hosting-Regeln in AGB, Date
 test('Preise: Hosting und Wartung ab CHF 39, Websites weiterhin ab CHF 990 (DE und EN)', async () => {
   const problems = []
   const checks = [
-    ['/', [['meta[name="description"]', 'content', ['ab CHF 990', 'ab CHF 39 / Monat']], ['.hero-trust', 'text', ['Ab CHF 990', 'ab CHF 39 / Monat']], ['.pakete-grid', 'text', ['Ab CHF 39 /']]]],
-    ['/en/', [['meta[name="description"]', 'content', ['from CHF 990', 'from CHF 39 / month']], ['.hero-trust', 'text', ['From CHF 990', 'from CHF 39 / month']], ['.pakete-grid', 'text', ['From CHF 39 /']]]],
+    ['/', [['meta[name="description"]', 'content', ['ab CHF 990', 'ab CHF 39 / Monat']], ['.hero2-facts', 'text', ['ab CHF 990', 'ab CHF 39 pro Monat']], ['.pakete-grid', 'text', ['Ab CHF 39 /']]]],
+    ['/en/', [['meta[name="description"]', 'content', ['from CHF 990', 'from CHF 39 / month']], ['.hero2-facts', 'text', ['from CHF 990', 'from CHF 39 per month']], ['.pakete-grid', 'text', ['From CHF 39 /']]]],
     ['/wartung/', [['title', 'text', ['ab CHF 39 pro Monat']]]],
     ['/en/maintenance/', [['title', 'text', ['from CHF 39 per Month']]]],
     ['/konfigurator/', [['.konfig-notes', 'text', ['ab CHF 39 pro Monat']]]],
@@ -1285,19 +1285,34 @@ test('Startseite: Prozess-Timeline mit 6 Schritten, Link zur Wartung, HowTo-Sche
   }
 })
 
-test('Startseite: Hero-Linie wandert, bei reduced motion steht sie still', async () => {
-  const a = await open()
-  await goto(a.page, '/')
-  const moving = await a.page.evaluate(() => {
-    const el = document.querySelector('#hero .hero-scan')
-    return el && { name: getComputedStyle(el).animationName, hidden: el.getAttribute('aria-hidden'), events: getComputedStyle(el).pointerEvents }
-  })
-  await a.close()
-  const b = await open({ reducedMotion: 'reduce' })
-  await goto(b.page, '/')
-  const still = await b.page.evaluate(() => getComputedStyle(document.querySelector('#hero .hero-scan')).animationName)
-  await b.close()
-  expect(moving?.name === 'hero-scan' && moving.hidden === 'true' && moving.events === 'none' && still === 'none', `${JSON.stringify(moving)} / ${still}`)
+test('Startseite: Hero mit Aussage, Fakten aus den Preisdaten und zwei Kundenprojekten, ohne Deko (DE und EN)', async () => {
+  const s = await open()
+  for (const [path, word, weeks, project] of [['/', 'Zürich', '1 bis 5 Wochen', '/projekte/street-food-compassion/'], ['/en/', 'Zurich', '1 to 5 weeks', '/en/projects/street-food-compassion/']]) {
+    await goto(s.page, path, { hydrated: false })
+    const r = await s.page.evaluate(() => {
+      const shots = [...document.querySelectorAll('.hero2-shot')]
+      const front = shots[0].querySelector('img')
+      const preload = document.querySelector('link[rel="preload"][as="image"][imagesrcset]')
+      return {
+        h1: document.querySelectorAll('h1').length,
+        title: document.querySelector('h1').textContent,
+        hidden: !!document.querySelector('h1 [aria-hidden]'),
+        facts: document.querySelector('.hero2-facts').textContent,
+        links: shots.map((shot) => shot.querySelector('a').getAttribute('href')),
+        priority: front.getAttribute('fetchpriority'),
+        lazy: [front.loading, shots[1].querySelector('img').loading].join('|'),
+        preloaded: !!preload && front.getAttribute('srcset') === preload.getAttribute('imagesrcset'),
+        alts: shots.every((shot) => shot.querySelector('img').alt.length > 10),
+        deco: document.querySelectorAll('.blob, .hero-scan, .big-number, .big-number-center, .big-number-right, .circle-bg, .rotating-circle, .decorative-box, .contact-big-number, .scroll-indicator').length,
+        doubleTitles: document.querySelectorAll('main .section-title, main .contact-title').length,
+      }
+    })
+    expect(
+      r.h1 === 1 && r.title.includes(word) && !r.hidden && r.facts.includes('CHF 990') && r.facts.includes(weeks) && r.links.length === 2 && r.links[0] === project && r.priority === 'high' && r.lazy === 'auto|lazy' && r.preloaded && r.alts && r.deco === 0 && r.doubleTitles === 0,
+      `${path} ${JSON.stringify(r)}`,
+    )
+  }
+  await s.close()
 })
 
 test('Timeline: vorgerendert ohne aktiven Schritt, Linie grau', async () => {

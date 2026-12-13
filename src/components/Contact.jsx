@@ -2,6 +2,7 @@ import { contactAnchor, packages } from '../data/packages.js'
 import useReveal, { revealClass } from '../hooks/useReveal.js'
 import ContactForm from './ContactForm.jsx'
 import Footer from './Footer.jsx'
+import SectionHead from './SectionHead.jsx'
 
 const MAPS_URL = 'https://www.google.com/maps/place/Sin+Digital/@47.4009377,8.4082974,10.9z/data=!4m8!3m7!1s0xfb5425956d5fd7:0x5a64c84bb9485552!8m2!3d47.3774417!4d8.5367356!9m1!1b1!16s%2Fg%2F11z1yv_130?entry=ttu&g_ep=EgoyMDI2MDMwNS4wIKXMDSoASAFQAw%3D%3D'
 
@@ -18,17 +19,10 @@ export default function Contact({ t, shared, lang }) {
       {packages.map((pkg) => (
         <span key={pkg.id} id={contactAnchor(pkg.id)} className="contact-anchor" aria-hidden="true"></span>
       ))}
-      <div className="rotating-circle" aria-hidden="true"></div>
-
       <div className="container">
-        <header ref={headerRef} className={revealClass('contact-header reveal', headerVisible)}>
-          <h2 id="contact-heading" className="contact-title">
-            LET&apos;S<br />
-            <span className="text-green">TALK</span>
-          </h2>
-          <p className="contact-subtitle">{c.subtitle}</p>
-          <p className="contact-details-text" style={{ color: '#9ca3af', fontSize: '0.9rem', lineHeight: '1.7', maxWidth: '40rem', margin: '1rem auto 0' }}>{c.details}</p>
-        </header>
+        <div ref={headerRef} className={revealClass('reveal', headerVisible)}>
+          <SectionHead id="contact-heading" title={c.title} intro={c.subtitle} className="sec-head-large" />
+        </div>
 
         <div className="contact-grid">
           <div ref={formRef} className={revealClass('contact-form-wrapper reveal', formVisible)}>
@@ -98,8 +92,6 @@ export default function Contact({ t, shared, lang }) {
                 </a>
               </nav>
             </div>
-
-            <div className="contact-big-number" aria-hidden="true" inert="">04</div>
           </div>
         </div>
 

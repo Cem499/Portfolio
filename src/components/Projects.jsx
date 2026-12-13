@@ -1,4 +1,5 @@
 import ProcessTimeline from './ProcessTimeline.jsx'
+import SectionHead from './SectionHead.jsx'
 import { plans } from '../data/maintenance.js'
 import { configuratorTypeHref, maintenancePath } from '../data/navigation.js'
 import { contactAnchor, partnerPackage } from '../data/packages.js'
@@ -115,19 +116,10 @@ export default function Projects({ t, k, care, lang }) {
 
   return (
     <section id="projects" className="section projects" aria-label="Leistungen und Webdesign-Pakete" aria-labelledby="projects-heading">
-      <div className="circle-bg" aria-hidden="true"></div>
-
       <div className="container">
 
-        <div ref={headerRef} className={revealClass('services-header reveal', headerVisible)}>
-          <div>
-            <span className="label">{p.label}</span>
-            <h2 id="projects-heading" className="section-title">
-              <span>{p.title1}</span><br />
-              <span className="text-green">{p.title2}</span>
-            </h2>
-          </div>
-          <p className="section-desc-right pakete-intro">{p.intro}</p>
+        <div ref={headerRef} className={revealClass('reveal', headerVisible)}>
+          <SectionHead id="projects-heading" title={p.title} intro={p.intro} />
         </div>
 
         <div ref={gridRef} className={revealClass('pakete-grid reveal reveal-delay-1', gridVisible)} itemScope itemType="https://schema.org/ItemList">
@@ -150,8 +142,6 @@ export default function Projects({ t, k, care, lang }) {
           </div>
           <a href="#contact" className="leistungen-cta-btn">{p.cta.button}</a>
         </div>
-
-        <div className="big-number-center" aria-hidden="true" inert="">02</div>
       </div>
     </section>
   )

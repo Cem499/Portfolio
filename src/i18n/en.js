@@ -65,19 +65,25 @@ export const home = {
     "twitterDescription": "Sin Digital, digital and web agency in Zurich. Professional and affordable websites from CHF 990. Get your quote today."
   },
   "hero": {
-    "label": "Sin Digital, Digital Agency & Web Agency Zürich",
-    "cta": "Start Your Project",
-    "text": "Your digital agency in Zurich for web design, development and SEO, with modern design, fast loading speed and mobile-first layouts. Ready in 2 weeks.",
-    "trust": [
-      "✓ From CHF 990",
-      "✓ Ready in 2 weeks",
-      "✓ SEO included",
-      "✓ Hosting & maintenance optional from CHF 39 / month"
-    ]
+    "eyebrow": "Sin Digital, web agency in Zurich",
+    "title": "Websites for small businesses in Zurich,",
+    "titleAccent": "coded by hand.",
+    "text": "Sin Digital plans, designs and codes your website without a site builder. You see the starting price before you get in touch.",
+    "cta": "Calculate the price",
+    "projectsLink": "See projects",
+    "facts": {
+      "price": "Websites",
+      "from": "from",
+      "time": "Delivery",
+      "weeks": "{min} to {max} weeks",
+      "care": "Care",
+      "careValue": "optional from CHF {price} per month"
+    },
+    "shotsLabel": "Two client projects by Sin Digital",
+    "shotCaption": "See the case study"
   },
   "localSeo": {
-    "title1": "WEB DESIGN ZURICH",
-    "title2": "DIGITAL AGENCY",
+    "title": "Web design and web development in Zurich",
     "desc1": "Sin Digital builds professional and affordable websites in Zurich for SMEs, startups and local businesses. As a web agency in Zurich, we combine web design, development and SEO so your website gets found and generates leads.",
     "desc2": "Looking to have a website built in Zurich? We support you from strategy to launch, clear, efficient and personal.",
     "links": [
@@ -91,20 +97,16 @@ export const home = {
     ]
   },
   "team": {
-    "title1": "THE MIND",
-    "title2": "BEHIND IT",
-    "desc": "Sin Digital is led by one vision: crafting digital experiences for businesses in Zürich that push boundaries and deliver real value.",
-    "role": "Founder, Sin Digital, Digital Agency Zurich",
-    "bio": "As the founder of digital agency Sin Digital, I combine strategic thinking with technical precision. My mission: making businesses in Zürich digitally visible with professional web design and development, honest, efficient and personal."
+    "title": "Who builds your website.",
+    "role": "Founder of Sin Digital",
+    "bio": "I am Cem Sin. I plan, design and code the websites of Sin Digital myself, without a site builder. So you write directly to the person who builds your site."
   },
   "clients": {
-    "label": "Trusted By"
+    "label": "Clients"
   },
   "showcase": {
-    "label": "References",
-    "title1": "BEFORE.",
-    "title2": "AFTER.",
-    "intro": "A real client site, old against new. Drag the handle and switch the section.",
+    "title": "Before and after, on a real project.",
+    "intro": "The old and the new website of Street Food Compassion. Drag the handle and switch the section.",
     "project": "Street Food Compassion",
     "tabsLabel": "Choose a section",
     "homeTab": "Home page",
@@ -112,10 +114,8 @@ export const home = {
     "allLink": "See all projects"
   },
   "projects": {
-    "label": "What We Offer",
-    "title1": "OUR",
-    "title2": "SERVICES",
-    "intro": "Sin Digital develops professional websites for businesses of every industry, from SMEs and startups to established companies in Zürich and across Switzerland. Our solutions help you become visible online, win new clients and create a professional presence that builds trust. Choose the site type that fits where you are and put your project together in the configurator.",
+    "title": "What we build and what it costs.",
+    "intro": "Four kinds of websites, each with a starting price and a time frame. Choose what fits and put your project together in the configurator.",
     "types": {
       "label": "Built in about {weeks}",
       "from": "From",
@@ -130,8 +130,6 @@ export const home = {
     },
     "process": {
       "label": "How We Work at Sin Digital",
-      "title1": "HOW THE",
-      "title2": "PROCESS WORKS",
       "steps": [
         {
           "name": "First call",
@@ -162,16 +160,14 @@ export const home = {
     },
     "request": "Request {name}",
     "cta": {
-      "title": "Ready for your new business website?",
-      "text": "In a no-obligation conversation, Sin Digital will show you exactly what's possible for your business. No sales pitch, just an honest exchange about whether and how we could work together.",
-      "button": "Book a free call with Sin Digital"
+      "title": "Rather talk first?",
+      "text": "In a short call with no obligation we clarify what you need and whether we are the right fit for it.",
+      "button": "Arrange a call"
     }
   },
   "faq": {
-    "label": "FAQ",
-    "title1": "COMMON",
-    "title2": "QUESTIONS",
-    "intro": "Everything you want to know about Sin Digital as a digital and web agency in Zürich.",
+    "title": "Frequently asked questions",
+    "intro": "What people ask most often before a project.",
     "items": [
       {
         "id": 1,
@@ -206,10 +202,8 @@ export const home = {
     ]
   },
   "reviews": {
-    "label": "Google Reviews",
-    "title1": "REAL",
-    "title2": "CLIENT FEEDBACK",
-    "intro": "Directly from clients on Google. Honest feedback about collaboration, quality and results.",
+    "title": "What clients write on Google.",
+    "intro": "Reviews from clients on Google.",
     "items": [
       {
         "text": "Sin Digital really helped me improve my online presence. I saw astonishing results within a week. Mr. Sin was extremely polite from start to finish and always available.",
@@ -231,8 +225,8 @@ export const home = {
     "googleButton": "Read more on Google"
   },
   "contact": {
-    "subtitle": "Ready for your next big project? Sin Digital, your digital agency & web agency in Zürich, looks forward to hearing from you. Let's create something extraordinary together.",
-    "details": "Whether you need a new website for your business, want to modernise an existing design, or are looking for a custom solution, get in touch. We typically reply within 24 hours and provide a no-obligation quote.",
+    "title": "Tell us about your project.",
+    "subtitle": "Write briefly what you need. We usually reply within 24 hours and prepare a non-binding offer.",
     "locationLabel": "Sin Digital, Location Zürich",
     "phoneLabel": "Phone",
     "emailLabel": "Email",

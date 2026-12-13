@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import BeforeAfterSlider from './BeforeAfterSlider.jsx'
+import SectionHead from './SectionHead.jsx'
 import { comparePair, listPaths, projectBySlug, projectPaths, projectSections } from '../data/projects.js'
 import useReveal, { revealClass } from '../hooks/useReveal.js'
 
@@ -25,15 +26,8 @@ export default function Showcase({ t, projekte, lang }) {
   return (
     <section id="work" className="section showcase" aria-labelledby="showcase-heading">
       <div className="container">
-        <div ref={headRef} className={revealClass('showcase-head reveal', headVisible)}>
-          <div>
-            <span className="label">{t.showcase.label}</span>
-            <h2 id="showcase-heading" className="section-title">
-              <span>{t.showcase.title1}</span><br />
-              <span className="text-green">{t.showcase.title2}</span>
-            </h2>
-          </div>
-          <p className="section-desc-right">{t.showcase.intro}</p>
+        <div ref={headRef} className={revealClass('reveal', headVisible)}>
+          <SectionHead id="showcase-heading" title={t.showcase.title} intro={t.showcase.intro} />
         </div>
 
         <div ref={stageRef} className={revealClass('showcase-stage reveal reveal-delay-1', stageVisible)}>

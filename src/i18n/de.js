@@ -65,19 +65,25 @@ export const home = {
     "twitterDescription": "Sin Digital, Digitalagentur & Webagentur Zürich. Professionelle Websites ab CHF 990. Fertig in 2 Wochen. Jetzt anfragen!"
   },
   "hero": {
-    "label": "Sin Digital, Digitalagentur & Webagentur Zürich",
-    "cta": "Projekt starten",
-    "text": "Ihre Digital Agentur Zürich für Webdesign, Webentwicklung & SEO, mit modernem Design, schneller Ladezeit und mobilem Layout. Fertig in 2 Wochen.",
-    "trust": [
-      "✓ Ab CHF 990",
-      "✓ Fertig in 2 Wochen",
-      "✓ SEO inklusive",
-      "✓ Hosting und Wartung optional ab CHF 39 / Monat"
-    ]
+    "eyebrow": "Sin Digital, Webagentur in Zürich",
+    "title": "Websites für KMU in Zürich,",
+    "titleAccent": "von Hand programmiert.",
+    "text": "Sin Digital plant, gestaltet und programmiert Ihre Website ohne Baukasten. Den Einstiegspreis sehen Sie, bevor Sie anfragen.",
+    "cta": "Preis berechnen",
+    "projectsLink": "Projekte ansehen",
+    "facts": {
+      "price": "Websites",
+      "from": "ab",
+      "time": "Umsetzung",
+      "weeks": "{min} bis {max} Wochen",
+      "care": "Betreuung",
+      "careValue": "optional ab CHF {price} pro Monat"
+    },
+    "shotsLabel": "Zwei Kundenprojekte von Sin Digital",
+    "shotCaption": "Case Study ansehen"
   },
   "localSeo": {
-    "title1": "WEBDESIGN ZÜRICH",
-    "title2": "DIGITALE AGENTUR",
+    "title": "Webdesign und Webentwicklung in Zürich",
     "desc1": "Sin Digital erstellt professionelle und günstige Websites in Zürich für KMU, Startups und lokale Unternehmen. Als Webagentur Zürich kombinieren wir Webdesign, Webentwicklung und SEO, damit Ihre Website gefunden wird und Anfragen bringt.",
     "desc2": "Sie möchten eine Website in Zürich erstellen lassen? Wir begleiten Sie von der Strategie bis zum Livegang, klar, effizient und persönlich.",
     "links": [
@@ -91,20 +97,16 @@ export const home = {
     ]
   },
   "team": {
-    "title1": "DER KOPF",
-    "title2": "DAHINTER",
-    "desc": "Sin Digital wird geführt von einer Vision: digitale Erlebnisse für Unternehmen in Zürich zu schaffen, die Grenzen überschreiten und echten Mehrwert liefern.",
-    "role": "Gründer, Sin Digital, Digitalagentur Zürich",
-    "bio": "Als Gründer der Digitalagentur Sin Digital verbinde ich strategisches Denken mit technischer Präzision. Mein Ziel: Unternehmen in Zürich mit professionellem Webdesign und Webentwicklung digital sichtbar zu machen, ehrlich, effizient und persönlich."
+    "title": "Wer Ihre Website baut.",
+    "role": "Gründer von Sin Digital",
+    "bio": "Ich bin Cem Sin. Ich plane, gestalte und programmiere die Websites von Sin Digital selbst, ohne Baukasten. Sie schreiben also direkt mit der Person, die Ihre Seite auch baut."
   },
   "clients": {
-    "label": "Unsere Kunden"
+    "label": "Kunden"
   },
   "showcase": {
-    "label": "Referenzen",
-    "title1": "VORHER.",
-    "title2": "NACHHER.",
-    "intro": "Eine echte Kundenseite, alt gegen neu. Ziehen Sie den Regler und wechseln Sie den Abschnitt.",
+    "title": "Vorher und nachher, am echten Projekt.",
+    "intro": "Die alte und die neue Website von Street Food Compassion. Ziehen Sie den Regler und wechseln Sie den Abschnitt.",
     "project": "Street Food Compassion",
     "tabsLabel": "Abschnitt wählen",
     "homeTab": "Startseite",
@@ -112,10 +114,8 @@ export const home = {
     "allLink": "Alle Projekte ansehen"
   },
   "projects": {
-    "label": "Was wir tun",
-    "title1": "UNSERE",
-    "title2": "LEISTUNGEN",
-    "intro": "Sin Digital entwickelt professionelle Websites für Unternehmen jeder Branche, von KMU und Startups bis hin zu etablierten Firmen in Zürich und der ganzen Schweiz. Unsere Lösungen helfen Ihnen, online sichtbar zu werden, neue Kunden zu gewinnen und einen professionellen Auftritt zu schaffen, der Vertrauen erzeugt. Wählen Sie den Seitentyp, der zu Ihrer Situation passt, und stellen Sie Ihr Projekt im Konfigurator zusammen.",
+    "title": "Was wir bauen und was es kostet.",
+    "intro": "Vier Arten von Websites, jede mit Einstiegspreis und Dauer. Wählen Sie, was zu Ihnen passt, und stellen Sie Ihr Projekt im Konfigurator zusammen.",
     "types": {
       "label": "Umsetzung ca. {weeks}",
       "from": "Ab",
@@ -130,8 +130,6 @@ export const home = {
     },
     "process": {
       "label": "So arbeiten wir bei Sin Digital",
-      "title1": "SO LÄUFT DIE",
-      "title2": "ZUSAMMENARBEIT AB",
       "steps": [
         {
           "name": "Erstgespräch",
@@ -162,16 +160,14 @@ export const home = {
     },
     "request": "{name} anfragen",
     "cta": {
-      "title": "Bereit für Ihre neue Unternehmenswebsite?",
-      "text": "In einem unverbindlichen Gespräch zeigt Sin Digital Ihnen konkret, was für Ihr Unternehmen möglich ist. Kein Verkaufsgespräch, sondern ein ehrlicher Austausch darüber, ob und wie wir zusammenarbeiten können.",
-      "button": "Gespräch mit Sin Digital vereinbaren"
+      "title": "Lieber zuerst reden?",
+      "text": "In einem kurzen, unverbindlichen Gespräch klären wir, was Sie brauchen und ob wir dafür die Richtigen sind.",
+      "button": "Gespräch vereinbaren"
     }
   },
   "faq": {
-    "label": "FAQ",
-    "title1": "HÄUFIGE",
-    "title2": "FRAGEN",
-    "intro": "Alles, was Sie über Sin Digital als Digitalagentur und Webagentur in Zürich wissen möchten.",
+    "title": "Häufige Fragen",
+    "intro": "Was vor einem Projekt am häufigsten gefragt wird.",
     "items": [
       {
         "id": 1,
@@ -206,10 +202,8 @@ export const home = {
     ]
   },
   "reviews": {
-    "label": "Google Bewertungen",
-    "title1": "ECHTE",
-    "title2": "KUNDENSTIMMEN",
-    "intro": "Direkt von Kundinnen und Kunden auf Google. Ehrliches Feedback zu Zusammenarbeit, Qualität und Resultaten.",
+    "title": "Was Kunden auf Google schreiben.",
+    "intro": "Bewertungen von Kundinnen und Kunden auf Google.",
     "items": [
       {
         "text": "Sin Digital hat mir enorm geholfen, meine Online-Präsenz zu verbessern. Schon nach einer Woche habe ich erstaunliche Resultate gesehen. Herr Sin war vom Start bis zum Abschluss extrem höflich und immer erreichbar.",
@@ -231,8 +225,8 @@ export const home = {
     "googleButton": "Mehr auf Google lesen"
   },
   "contact": {
-    "subtitle": "Bereit für Ihr nächstes Projekt? Sin Digital, Ihre Digitalagentur & Webagentur in Zürich, freut sich auf Ihre Anfrage. Lassen Sie uns gemeinsam etwas Ausserordentliches schaffen.",
-    "details": "Ob Sie eine neue Website für Ihr Unternehmen benötigen, ein bestehendes Design modernisieren möchten oder eine massgeschneiderte Lösung suchen, schreiben Sie uns. Wir antworten in der Regel innerhalb von 24 Stunden und erstellen Ihnen ein unverbindliches Angebot.",
+    "title": "Erzählen Sie uns von Ihrem Projekt.",
+    "subtitle": "Schreiben Sie kurz, was Sie brauchen. Wir antworten in der Regel innerhalb von 24 Stunden und erstellen Ihnen ein unverbindliches Angebot.",
     "locationLabel": "Sin Digital, Standort Zürich",
     "phoneLabel": "Telefon",
     "emailLabel": "E-Mail",

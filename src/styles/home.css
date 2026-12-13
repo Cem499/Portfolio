@@ -1,37 +1,367 @@
 /* Start page additions (inlined into <head> with critical.css by vite.config.js). */
 
-/* ── Hero: a thin lime line slowly crossing the stage (compositor-only transform) ──
-   Behind the text (the container sits on z-index 2). Reduced motion: no animation, the line
-   rests at two thirds of the width. */
+/* ── Hero: headline, facts from the price data and two real client sites ──
+   No decoration behind it. The front screenshot is the LCP image. */
 
-.hero-scan {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 1px;
-  background: linear-gradient(to bottom, transparent 0%, rgba(193, 255, 114, 0.9) 35%, rgba(193, 255, 114, 0.9) 65%, transparent 100%);
-  box-shadow: 0 0 14px rgba(193, 255, 114, 0.45);
-  opacity: 0.3;
-  pointer-events: none;
-  will-change: transform;
-  animation: hero-scan 18s linear infinite;
+.hero2 {
+  padding: calc(var(--nav-h) + 4.5rem) 1.5rem 4.5rem;
 }
 
-@keyframes hero-scan {
-  from {
-    transform: translateX(-2vw);
+.hero2-grid {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+}
+
+.hero2-eyebrow {
+  margin: 0 0 1.25rem;
+  color: var(--gray);
+  font-size: 0.9rem;
+}
+
+.hero2-title {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2.4rem, 5.2vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.hero2-lead {
+  max-width: 34rem;
+  margin: 0 0 2rem;
+  color: var(--gray);
+  font-size: 1.1rem;
+  line-height: 1.75;
+}
+
+.hero2-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+}
+
+.hero2-link {
+  color: var(--white);
+  font-weight: 700;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.hero2-link:hover {
+  color: var(--green);
+  border-color: var(--green);
+}
+
+.hero2-facts {
+  display: grid;
+  gap: 0.9rem;
+  margin: 3rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.hero2-facts dt {
+  color: var(--gray);
+  font-size: 0.8rem;
+}
+
+.hero2-facts dd {
+  margin: 0.15rem 0 0;
+  font-weight: 700;
+}
+
+.hero2-shots {
+  list-style: none;
+  display: grid;
+  margin: 0;
+  padding: 0;
+}
+
+.hero2-shot {
+  grid-area: 1 / 1;
+}
+
+.hero2-shot a {
+  display: block;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  background: #0d0d0d;
+  color: var(--white);
+}
+
+.hero2-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+}
+
+.hero2-shot-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.9rem;
+}
+
+.hero2-shot-caption span {
+  color: var(--gray);
+  font-size: 0.8rem;
+}
+
+.hero2-shot.is-back {
+  display: none;
+}
+
+@media (min-width: 1000px) {
+  .hero2-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 4rem;
   }
-  to {
-    transform: translateX(102vw);
+
+  .hero2-facts {
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    gap: 0 2.5rem;
+  }
+
+  .hero2-shot.is-back {
+    display: block;
+    width: 84%;
+    justify-self: end;
+    align-self: start;
+    transition: filter 0.25s;
+    filter: brightness(0.55);
+  }
+
+  .hero2-shot.is-back:hover {
+    filter: none;
+  }
+
+  /* The back card shows only its top part, so its caption moves above the image. */
+  .hero2-shot.is-back a {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .hero2-shot.is-back .hero2-shot-caption {
+    border-top: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .hero2-shot.is-front {
+    z-index: 1;
+    width: 86%;
+    justify-self: start;
+    align-self: end;
+    margin-top: 30%;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-scan {
-    animation: none;
-    transform: translateX(66vw);
-    opacity: 0.22;
+@media (max-width: 767px) {
+  .hero2 {
+    padding: calc(var(--nav-h) + 2.5rem) 1.25rem 3rem;
+  }
+
+  .hero2-lead {
+    font-size: 1rem;
+  }
+}
+
+/* ── Sections of the start page: tighter rhythm, headings as plain sentences ── */
+
+.home .section {
+  padding: 5.5rem 1.5rem;
+}
+
+.home .clients-section {
+  padding: 2.75rem 1.5rem;
+}
+
+.sec-head {
+  display: grid;
+  gap: 1rem 3rem;
+  margin-bottom: 3rem;
+}
+
+.sec-title {
+  margin: 0;
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.sec-title-small {
+  margin-bottom: 2.5rem;
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+}
+
+.sec-head-large .sec-title {
+  font-size: clamp(2.2rem, 5vw, 4rem);
+}
+
+.sec-intro {
+  max-width: 34rem;
+  margin: 0;
+  color: var(--gray);
+  line-height: 1.75;
+}
+
+@media (min-width: 900px) {
+  .sec-head {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: end;
+  }
+}
+
+.home .faq-list {
+  max-width: none;
+  margin: 0;
+}
+
+.home .faq-question [role='heading'] {
+  flex: 1;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.home .contact-grid {
+  margin-bottom: 4rem;
+}
+
+/* ── The person behind the agency ──────────────────────────────────────── */
+
+.team2-card {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+.team2-photo {
+  max-width: 260px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #111;
+}
+
+.team2-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  filter: grayscale(100%);
+}
+
+.team2-bio {
+  max-width: 38rem;
+  margin: 1.5rem 0;
+  color: #d1d5db;
+  font-size: 1.15rem;
+  line-height: 1.7;
+}
+
+.team2-name {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--green);
+  line-height: 1.45;
+}
+
+.team2-name span {
+  color: var(--gray);
+  font-size: 0.85rem;
+}
+
+@media (min-width: 800px) {
+  .team2-card {
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 4rem;
+  }
+}
+
+/* ── Service area text with links to the landing pages ─────────────────── */
+
+.home .local2 {
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.local2-grid {
+  display: grid;
+  gap: 1.25rem 3rem;
+}
+
+.local2-title {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.local2-text p {
+  max-width: 46rem;
+  margin: 0 0 0.9rem;
+  color: var(--gray);
+  font-size: 0.92rem;
+  line-height: 1.75;
+}
+
+.local2-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  font-size: 0.85rem;
+}
+
+.local2-links a {
+  color: var(--gray);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.25);
+  text-underline-offset: 3px;
+}
+
+.local2-links a:hover {
+  color: var(--green);
+}
+
+@media (min-width: 900px) {
+  .local2-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .home .section {
+    padding: 3.75rem 1.25rem;
+  }
+
+  .home .clients-section {
+    padding: 2.25rem 1.25rem;
+  }
+
+  .sec-head {
+    margin-bottom: 2rem;
   }
 }
 
@@ -353,23 +683,6 @@
 
 /* ── References: before/after of the featured project, sections switched with tabs ── */
 
-.showcase {
-  padding-top: 6rem;
-}
-
-.showcase-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  flex-wrap: wrap;
-  gap: 2rem 3rem;
-  margin-bottom: 3rem;
-}
-
-.showcase-head .section-title {
-  margin-bottom: 0;
-}
-
 .showcase-stage {
   padding: 1.25rem;
   border: 1px solid var(--border-green);
@@ -471,10 +784,6 @@
 }
 
 @media (max-width: 767px) {
-  .showcase {
-    padding-top: 4rem;
-  }
-
   .showcase-stage {
     padding: 0.85rem;
     border-radius: 12px;

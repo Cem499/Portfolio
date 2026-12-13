@@ -119,12 +119,7 @@ export default function ProcessTimeline({ t, careHref }) {
 
   return (
     <div ref={revealRef} className={revealClass('prozess-section reveal timeline', visible)}>
-      <span className="prozess-label">{t.label}</span>
-      <h3 className="prozess-title">
-        <span>{t.title1}</span>
-        <br />
-        <span className="text-green">{t.title2}</span>
-      </h3>
+      <h3 className="sec-title sec-title-small">{t.label}</h3>
 
       <ol ref={listRef} className="timeline-list">
         <li ref={fillRef} className="timeline-fill" aria-hidden="true"></li>
