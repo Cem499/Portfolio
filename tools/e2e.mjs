@@ -9,6 +9,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { chromium } from 'playwright-core'
 import { chf, estimate, features, pageTiers, siteTypes } from '../src/data/pricing.js'
+import { plans as carePlans } from '../src/data/maintenance.js'
 import { DIST, ROOT, chromiumPath, pagesToTest, parseArgs, printTable, serveDist, stubThirdParty } from './lib.mjs'
 
 const { flags } = parseArgs()
@@ -406,8 +407,8 @@ test('Recht: Website gehört dem Kunden, keine alten Hosting-Regeln in AGB, Date
 test('Preise: Hosting und Wartung ab CHF 39, Websites weiterhin ab CHF 990 (DE und EN)', async () => {
   const problems = []
   const checks = [
-    ['/', [['meta[name="description"]', 'content', ['ab CHF 990', 'ab CHF 39 / Monat']], ['.hero2-trust', 'text', ['ab CHF 990']], ['.pakete-grid', 'text', ['Ab CHF 39 /']]]],
-    ['/en/', [['meta[name="description"]', 'content', ['from CHF 990', 'from CHF 39 / month']], ['.hero2-trust', 'text', ['from CHF 990']], ['.pakete-grid', 'text', ['From CHF 39 /']]]],
+    ['/', [['meta[name="description"]', 'content', ['ab CHF 990', 'ab CHF 39 / Monat']], ['.hero1-trust', 'text', ['ab CHF 990']], ['.pakete-grid', 'text', ['Ab CHF 39 /']]]],
+    ['/en/', [['meta[name="description"]', 'content', ['from CHF 990', 'from CHF 39 / month']], ['.hero1-trust', 'text', ['from CHF 990']], ['.pakete-grid', 'text', ['From CHF 39 /']]]],
     ['/wartung/', [['title', 'text', ['ab CHF 39 pro Monat']]]],
     ['/en/maintenance/', [['title', 'text', ['from CHF 39 per Month']]]],
     ['/konfigurator/', [['.konfig-notes', 'text', ['ab CHF 39 pro Monat']]]],
@@ -1285,29 +1286,63 @@ test('Startseite: Prozess-Timeline mit 6 Schritten, Link zur Wartung, HowTo-Sche
   }
 })
 
-test('Startseite: klassischer Hero mit Überschrift, zwei Aktionen und Preis aus den Preisdaten, ohne Deko (DE und EN)', async () => {
-  const s = await open()
-  for (const [path, word, price, configurator, projects] of [['/', 'Zürich', 'ab CHF 990', '/konfigurator/', '/projekte/'], ['/en/', 'Zurich', 'from CHF 990', '/en/configurator/', '/en/projects/']]) {
-    await goto(s.page, path, { hydrated: false })
-    const r = await s.page.evaluate(() => ({
-      h1: document.querySelectorAll('h1').length,
-      title: document.querySelector('h1').textContent.trim().length,
-      hidden: !!document.querySelector('h1 [aria-hidden]'),
-      eyebrow: document.querySelector('.hero2-eyebrow').textContent,
-      trust: document.querySelector('.hero2-trust').textContent,
-      items: document.querySelectorAll('.hero2-trust li').length,
-      placeholders: /[{}]/.test(document.querySelector('#hero').textContent),
-      links: [...document.querySelectorAll('.hero2-actions a')].map((a) => a.getAttribute('href')),
-      extras: document.querySelectorAll('#hero img, #hero input, #hero button, #hero figure, #hero aside').length,
-      deco: document.querySelectorAll('.blob, .hero-scan, .big-number, .big-number-center, .big-number-right, .circle-bg, .rotating-circle, .decorative-box, .contact-big-number, .scroll-indicator').length,
-      doubleTitles: document.querySelectorAll('main .section-title, main .contact-title').length,
-    }))
-    expect(
-      r.h1 === 1 && r.title > 15 && !r.hidden && r.eyebrow.includes(word) && r.trust.includes(price) && r.items === 3 && !r.placeholders && r.links.join('|') === `${configurator}|${projects}` && r.extras === 0 && r.deco === 0 && r.doubleTitles === 0,
-      `${path} ${JSON.stringify(r)}`,
-    )
+// "WE CREATE FUTURE" as real, readable h1 text (not aria-hidden), prices from the price data
+// and the care plans, no decoration, no horizontal scrolling at 375 and 1440 px.
+test('Startseite: Hero „We create future“ als echter h1-Text, Preise aus den Daten, ohne Deko (DE und EN)', async () => {
+  const price = chf(Math.min(...siteTypes.map((type) => type.priceFrom)))
+  const care = chf(Math.min(...carePlans.map((plan) => plan.monthly)))
+  const cases = [
+    ['/', 'Zürich', [`ab CHF ${price}`, `ab CHF ${care} / Monat`], '/konfigurator/'],
+    ['/en/', 'Zurich', [`from CHF ${price}`, `from CHF ${care} / month`], '/en/configurator/'],
+  ]
+  for (const [path, word, prices, configurator] of cases) {
+    for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 812 }]) {
+      const s = await open({ viewport })
+      await goto(s.page, path, { hydrated: false })
+      const r = await s.page.evaluate(() => {
+        const h1 = document.querySelector('h1')
+        return {
+          h1: document.querySelectorAll('h1').length,
+          title: h1.textContent.trim(),
+          lang: h1.getAttribute('lang'),
+          hidden: !!h1.closest('[aria-hidden]') || !!h1.querySelector('[aria-hidden]'),
+          eyebrow: document.querySelector('.hero1-eyebrow').textContent,
+          trust: document.querySelector('.hero1-trust').textContent,
+          items: document.querySelectorAll('.hero1-trust li').length,
+          checks: /[✓✔]/.test(document.querySelector('#hero').textContent),
+          placeholders: /[{}]/.test(document.querySelector('#hero').textContent),
+          links: [...document.querySelectorAll('#hero a')].map((a) => a.getAttribute('href')),
+          extras: document.querySelectorAll('#hero img, #hero input, #hero button, #hero figure, #hero aside, #hero svg').length,
+          deco: document.querySelectorAll('.blob, .hero-scan, .line, .big-number, .big-number-center, .big-number-right, .circle-bg, .rotating-circle, .decorative-box, .contact-big-number, .scroll-indicator').length,
+          doubleTitles: document.querySelectorAll('main .section-title, main .contact-title').length,
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          heroOverflow: [...document.querySelectorAll('#hero *')].some((el) => el.getBoundingClientRect().right > document.documentElement.clientWidth + 0.5),
+          overlap: document.querySelector('.hero1-eyebrow').getBoundingClientRect().bottom > h1.getBoundingClientRect().top,
+        }
+      })
+      expect(
+        r.h1 === 1 && r.title.replace(/\s+/g, ' ') === 'We create future' && r.lang === 'en' && !r.hidden && r.eyebrow.includes(word) &&
+          prices.every((p) => r.trust.includes(p)) && r.items === 4 && !r.checks && !r.placeholders && r.links.join('|') === configurator &&
+          r.extras === 0 && r.deco === 0 && r.doubleTitles === 0 && r.overflow === 0 && !r.heroOverflow && !r.overlap,
+        `${path} ${viewport.width} ${JSON.stringify(r)}`,
+      )
+      await s.close()
+    }
   }
-  await s.close()
+})
+
+test('Startseite: Hero ohne Einblenden bei reduced motion, h1 blendet nie ein', async () => {
+  for (const reducedMotion of ['reduce', 'no-preference']) {
+    const s = await open({ reducedMotion })
+    await goto(s.page, '/', { hydrated: false })
+    const r = await s.page.evaluate(() => ({
+      title: getComputedStyle(document.querySelector('.hero1-title')).animationName,
+      side: getComputedStyle(document.querySelector('.hero1-side')).animationName,
+    }))
+    const ok = r.title === 'none' && (reducedMotion === 'reduce' ? r.side === 'none' : r.side !== 'none')
+    expect(ok, `${reducedMotion} ${JSON.stringify(r)}`)
+    await s.close()
+  }
 })
 
 test('Timeline: vorgerendert ohne aktiven Schritt, Linie grau', async () => {

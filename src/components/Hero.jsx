@@ -1,29 +1,44 @@
+import { plans } from '../data/maintenance.js'
 import { chf, siteTypes } from '../data/pricing.js'
-import { listPaths } from '../data/projects.js'
 
-// Classic hero: headline, one sentence, two actions and a line of facts. The entry price
-// in that line comes from the price data.
-export default function Hero({ t, lang, ctaHref }) {
+// "WE CREATE FUTURE": the stacked headline with the action below it, the text and the facts
+// on the right, aligned to its foot. Prices come from the price data (website entry price) and
+// the care plans (cheapest monthly price).
+export default function Hero({ t, ctaHref }) {
   const h = t.hero
-  const price = chf(Math.min(...siteTypes.map((type) => type.priceFrom)))
+  const values = {
+    price: chf(Math.min(...siteTypes.map((type) => type.priceFrom))),
+    carePrice: chf(Math.min(...plans.map((plan) => plan.monthly))),
+  }
+  const fill = (text) => text.replace(/\{(\w+)\}/g, (_, key) => values[key])
 
   return (
-    <section id="hero" className="hero2" aria-labelledby="hero-heading">
-      <div className="container hero2-inner">
-        <p className="hero2-eyebrow">{h.eyebrow}</p>
-        <h1 id="hero-heading" className="hero2-title">
-          {h.title} <span className="text-green">{h.titleAccent}</span>
-        </h1>
-        <p className="hero2-lead">{h.text}</p>
-        <div className="hero2-actions">
-          <a href={ctaHref} className="btn-primary">{h.cta}</a>
-          <a href={listPaths[lang]} className="hero2-secondary">{h.projectsLink}</a>
+    <section id="hero" className="hero1" aria-labelledby="hero-heading">
+      <div className="container hero1-inner">
+        <p className="hero1-eyebrow">{h.eyebrow}</p>
+
+        <div className="hero1-grid">
+          <div className="hero1-main">
+            <h1 id="hero-heading" className="hero1-title" lang="en">
+              {h.title.map((word, i) => (
+                <span key={word} className={i === 1 ? 'hero1-word text-green' : 'hero1-word'}>
+                  {word}
+                  {i < h.title.length - 1 ? ' ' : ''}
+                </span>
+              ))}
+            </h1>
+            <a href={ctaHref} className="btn-primary hero1-cta">{h.cta}</a>
+          </div>
+
+          <div className="hero1-side">
+            <p className="hero1-text">{h.text}</p>
+            <ul className="hero1-trust">
+              {h.trust.map((item) => (
+                <li key={item}>{fill(item)}</li>
+              ))}
+            </ul>
+          </div>
         </div>
-        <ul className="hero2-trust">
-          {h.trust.map((item) => (
-            <li key={item}>{item.replace('{price}', price)}</li>
-          ))}
-        </ul>
       </div>
     </section>
   )

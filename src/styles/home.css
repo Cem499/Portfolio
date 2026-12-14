@@ -1,127 +1,136 @@
 /* Start page additions (inlined into <head> with critical.css by vite.config.js). */
 
-/* ── Hero: headline, one sentence, two actions, one line of facts. Centred. ── */
+/* ── Hero: "WE CREATE FUTURE" stacked, the action below it, text and facts on the right,
+   aligned to the foot of the headline. No decoration, the headline is real text. ── */
 
-.hero2 {
+.hero1 {
   display: flex;
   align-items: center;
-  min-height: min(100svh, 52rem);
-  padding: calc(var(--nav-h) + 4rem) 1.5rem 5rem;
-  text-align: center;
+  min-height: min(100svh, 56rem);
+  padding: 0 1.5rem 4rem;
 }
 
-.hero2-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.hero1-inner {
+  width: 100%;
+  padding-top: clamp(1.5rem, 6vh, 4rem);
 }
 
-.hero2-eyebrow {
-  margin: 0 0 1.5rem;
-  padding: 0.4rem 1rem;
-  border: 1px solid var(--border-green);
-  border-radius: 50px;
+.hero1-eyebrow {
+  margin: 0 0 clamp(1.5rem, 3.5vh, 2.5rem);
   color: var(--green);
-  font-size: 0.85rem;
+  font-size: 0.75rem;
   font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
 }
 
-.hero2-title {
-  max-width: 16ch;
-  margin: 0 0 1.75rem;
-  font-size: clamp(2.6rem, 7vw, 5.75rem);
+.hero1-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 3rem clamp(3rem, 6vw, 6rem);
+}
+
+.hero1-title {
+  margin: 0 0 2.5rem;
+  font-size: clamp(4.5rem, 11vw, 10.5rem);
   font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  text-wrap: balance;
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
 }
 
-.hero2-title .text-green {
+.hero1-word {
   display: block;
 }
 
-.hero2-lead {
-  max-width: 38rem;
-  margin: 0 0 2.5rem;
-  color: var(--gray);
-  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+.hero1-side {
+  padding-bottom: 0.4rem;
+  animation: hero1-in 0.6s ease 0.2s both;
+}
+
+.hero1-text {
+  max-width: 32rem;
+  margin: 0 0 2rem;
+  color: var(--white);
+  font-size: clamp(1.05rem, 1.35vw, 1.2rem);
   line-height: 1.7;
 }
 
-.hero2-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1rem;
-}
-
-.hero2-secondary {
-  display: inline-flex;
-  align-items: center;
-  min-height: 52px;
-  padding: 0 2rem;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 50px;
-  color: var(--white);
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  transition: border-color 0.2s, color 0.2s;
-}
-
-.hero2-secondary:hover {
-  border-color: var(--green);
-  color: var(--green);
-}
-
-.hero2-trust {
+.hero1-trust {
   list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.4rem 0;
-  margin: 2.75rem 0 0;
-  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 1.5rem 0 0;
+  border-top: 1px solid var(--border);
   color: var(--gray);
   font-size: 0.92rem;
+  line-height: 1.5;
 }
 
-.hero2-trust li + li::before {
-  content: '·';
-  margin: 0 0.8rem;
-  color: var(--green);
+.hero1-trust li {
+  display: flex;
+  gap: 0.7rem;
+}
+
+.hero1-trust li::before {
+  content: '';
+  flex-shrink: 0;
+  width: 0.7rem;
+  height: 0.4rem;
+  margin-top: 0.42em;
+  border-bottom: 2px solid var(--green);
+  border-left: 2px solid var(--green);
+  transform: rotate(-45deg);
+}
+
+@keyframes hero1-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@media (max-width: 900px) {
+  .hero1-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 767px) {
-  .hero2 {
+  .hero1 {
     min-height: 0;
-    padding: calc(var(--nav-h) + 3rem) 1.25rem 3.5rem;
+    padding: 0 1.25rem 3.5rem;
   }
 
-  .hero2-actions {
+  .hero1-inner {
+    padding-top: 1.5rem;
+  }
+
+  .hero1-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+  }
+
+  .hero1-title {
+    margin-bottom: 2rem;
+    font-size: clamp(3.5rem, 21vw, 6.5rem);
+  }
+
+  .hero1-cta {
+    display: block;
     width: 100%;
-    flex-direction: column;
   }
 
-  .hero2-actions a {
-    justify-content: center;
-    width: 100%;
-  }
-
-  .hero2-trust {
-    flex-direction: column;
-    gap: 0.35rem;
-  }
-
-  .hero2-trust li + li::before {
-    content: none;
+  .hero1-text {
+    font-size: 1rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero2-secondary {
-    transition: none;
+  .hero1-side {
+    animation: none;
   }
 }
 

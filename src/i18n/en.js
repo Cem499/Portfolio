@@ -65,16 +65,15 @@ export const home = {
     "twitterDescription": "Sin Digital, digital and web agency in Zurich. Professional and affordable websites from CHF 990. Get your quote today."
   },
   "hero": {
-    "eyebrow": "Web agency in Zurich",
-    "title": "A website that brings you",
-    "titleAccent": "customers.",
-    "text": "Sin Digital plans, designs and codes websites for small businesses: fast, made for phones and prepared for Google.",
-    "cta": "Calculate the price",
-    "projectsLink": "See projects",
+    "eyebrow": "Sin Digital, web agency in Zurich",
+    "title": ["We", "create", "future"],
+    "cta": "Start your project",
+    "text": "Sin Digital plans, designs and codes websites for small businesses, tradespeople, non-profits and new brands. No site builder, and you talk directly to the person who builds your site.",
     "trust": [
-      "from CHF {price}",
-      "Fixed-price offer",
-      "Reply within 24 hours"
+      "Websites from CHF {price}",
+      "Fixed-price offer within 24 hours",
+      "Technical SEO included",
+      "Hosting and maintenance optional from CHF {carePrice} / month"
     ]
   },
   "localSeo": {

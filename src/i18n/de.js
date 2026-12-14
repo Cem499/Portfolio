@@ -65,16 +65,15 @@ export const home = {
     "twitterDescription": "Sin Digital, Digitalagentur & Webagentur Zürich. Professionelle Websites ab CHF 990. Fertig in 2 Wochen. Jetzt anfragen!"
   },
   "hero": {
-    "eyebrow": "Webagentur in Zürich",
-    "title": "Eine Website, die Ihnen",
-    "titleAccent": "Kunden bringt.",
-    "text": "Sin Digital plant, gestaltet und programmiert Websites für KMU: schnell, fürs Handy gemacht und für Google vorbereitet.",
-    "cta": "Preis berechnen",
-    "projectsLink": "Projekte ansehen",
+    "eyebrow": "Sin Digital, Webagentur in Zürich",
+    "title": ["We", "create", "future"],
+    "cta": "Projekt starten",
+    "text": "Sin Digital plant, gestaltet und programmiert Websites für KMU, Handwerker, Vereine und neue Marken. Ohne Baukasten, und Sie sprechen direkt mit der Person, die Ihre Seite baut.",
     "trust": [
-      "ab CHF {price}",
-      "Angebot zum Fixpreis",
-      "Antwort innert 24 Stunden"
+      "Websites ab CHF {price}",
+      "Festpreis-Angebot innert 24 Stunden",
+      "Technisches SEO inklusive",
+      "Hosting und Wartung optional ab CHF {carePrice} / Monat"
     ]
   },
   "localSeo": {
