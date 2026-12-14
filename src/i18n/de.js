@@ -65,19 +65,64 @@ export const home = {
     "twitterDescription": "Sin Digital, Digitalagentur & Webagentur Zürich. Professionelle Websites ab CHF 990. Fertig in 2 Wochen. Jetzt anfragen!"
   },
   "hero": {
-    "title": "Eine Website, die Ihnen",
-    "titleAccent": "Kunden bringt.",
-    "text": "Sin Digital baut Websites für KMU in Zürich: schnell, fürs Handy gemacht und für Google vorbereitet. Den Preis sehen Sie, bevor Sie anfragen.",
+    "eyebrow": "Sin Digital, Webagentur in Zürich",
+    "title": "So könnte",
+    "titleAccent": "Ihre Website aussehen.",
+    "text": "Tippen Sie Ihren Firmennamen ein und wählen Sie Ihre Branche. Die echte Seite planen, gestalten und programmieren wir von Hand, ab CHF {price}.",
+    "nameLabel": "Ihr Firmenname",
+    "namePlaceholder": "Zum Beispiel Muster AG",
+    "defaultName": "Ihre Firma",
+    "kindLabel": "Branche",
     "cta": "Preis berechnen",
     "checkLink": "Kostenloser Website-Check",
-    "trust": [
-      "ab CHF {price}",
-      "Angebot zum Fixpreis",
-      "Antwort innert 24 Stunden"
-    ],
-    "reviewLabel": "Kundenstimme auf Google",
-    "stars": "5 von 5 Sternen",
-    "reviewSource": "Bewertung auf Google"
+    "previewLabel": "Vorschau einer Beispiel-Website für {name}",
+    "previewNote": "Vereinfachtes Beispiel. Ihr Name bleibt in Ihrem Browser.",
+    "kinds": {
+      "handwerk": {
+        "label": "Handwerk",
+        "eyebrow": "Sanitär, Heizung, Elektro",
+        "headline": "{name}. Schnell bei Ihnen vor Ort.",
+        "cta": "Offerte anfragen",
+        "nav": [
+          "Leistungen",
+          "Referenzen",
+          "Notfall"
+        ]
+      },
+      "salon": {
+        "label": "Salon",
+        "eyebrow": "Coiffeur und Barber",
+        "headline": "{name}. Ihr Termin in zwei Klicks.",
+        "cta": "Termin buchen",
+        "nav": [
+          "Preise",
+          "Galerie",
+          "Termin"
+        ]
+      },
+      "verein": {
+        "label": "Verein",
+        "eyebrow": "Anlässe und Mitglieder",
+        "headline": "{name}. Alle Anlässe auf einen Blick.",
+        "cta": "Dabei sein",
+        "nav": [
+          "Anlässe",
+          "Verein",
+          "Kontakt"
+        ]
+      },
+      "marke": {
+        "label": "Neue Marke",
+        "eyebrow": "Erste Kollektion",
+        "headline": "{name}. Bald erhältlich.",
+        "cta": "Benachrichtigen",
+        "nav": [
+          "Kollektion",
+          "Geschichte",
+          "Kontakt"
+        ]
+      }
+    }
   },
   "localSeo": {
     "title": "Webdesign und Webentwicklung in Zürich",

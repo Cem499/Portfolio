@@ -65,19 +65,64 @@ export const home = {
     "twitterDescription": "Sin Digital, digital and web agency in Zurich. Professional and affordable websites from CHF 990. Get your quote today."
   },
   "hero": {
-    "title": "A website that brings you",
-    "titleAccent": "customers.",
-    "text": "Sin Digital builds websites for small businesses in Zurich: fast, made for phones and prepared for Google. You see the price before you get in touch.",
+    "eyebrow": "Sin Digital, web agency in Zurich",
+    "title": "This is how",
+    "titleAccent": "your website could look.",
+    "text": "Type in your company name and pick your industry. We plan, design and code the real site by hand, from CHF {price}.",
+    "nameLabel": "Your company name",
+    "namePlaceholder": "For example Sample Ltd",
+    "defaultName": "Your company",
+    "kindLabel": "Industry",
     "cta": "Calculate the price",
     "checkLink": "Free website check",
-    "trust": [
-      "from CHF {price}",
-      "Fixed-price offer",
-      "Reply within 24 hours"
-    ],
-    "reviewLabel": "Client review on Google",
-    "stars": "5 out of 5 stars",
-    "reviewSource": "Review on Google"
+    "previewLabel": "Preview of a sample website for {name}",
+    "previewNote": "Simplified example. Your name stays in your browser.",
+    "kinds": {
+      "handwerk": {
+        "label": "Trades",
+        "eyebrow": "Plumbing, heating, electrics",
+        "headline": "{name}. On site fast.",
+        "cta": "Request a quote",
+        "nav": [
+          "Services",
+          "References",
+          "Emergency"
+        ]
+      },
+      "salon": {
+        "label": "Salon",
+        "eyebrow": "Hairdresser and barber",
+        "headline": "{name}. Your appointment in two clicks.",
+        "cta": "Book now",
+        "nav": [
+          "Prices",
+          "Gallery",
+          "Booking"
+        ]
+      },
+      "verein": {
+        "label": "Association",
+        "eyebrow": "Events and members",
+        "headline": "{name}. All events at a glance.",
+        "cta": "Join in",
+        "nav": [
+          "Events",
+          "About",
+          "Contact"
+        ]
+      },
+      "marke": {
+        "label": "New brand",
+        "eyebrow": "First collection",
+        "headline": "{name}. Coming soon.",
+        "cta": "Notify me",
+        "nav": [
+          "Collection",
+          "Story",
+          "Contact"
+        ]
+      }
+    }
   },
   "localSeo": {
     "title": "Web design and web development in Zurich",
