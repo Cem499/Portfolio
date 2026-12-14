@@ -1,31 +1,39 @@
 /* Start page additions (inlined into <head> with critical.css by vite.config.js). */
 
-/* ── Hero: the visitor types a company name, a sample website builds itself ──
-   The sample (.mock) is drawn with CSS only, sized with container units so it scales as
-   one piece. Each part (.mock-b) first appears as an outline, then fills in. */
+/* ── Hero: headline, one sentence, two actions, one line of facts. Centred. ── */
 
 .hero2 {
-  padding: calc(var(--nav-h) + 4.5rem) 1.5rem 5rem;
+  display: flex;
+  align-items: center;
+  min-height: min(100svh, 52rem);
+  padding: calc(var(--nav-h) + 4rem) 1.5rem 5rem;
+  text-align: center;
 }
 
-.hero2-grid {
-  display: grid;
-  gap: 3rem;
+.hero2-inner {
+  display: flex;
+  flex-direction: column;
   align-items: center;
 }
 
 .hero2-eyebrow {
-  margin: 0 0 1.1rem;
-  color: var(--gray);
-  font-size: 0.9rem;
+  margin: 0 0 1.5rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--border-green);
+  border-radius: 50px;
+  color: var(--green);
+  font-size: 0.85rem;
+  font-weight: 700;
 }
 
 .hero2-title {
-  margin: 0 0 1.4rem;
-  font-size: clamp(2.4rem, 5vw, 4.4rem);
+  max-width: 16ch;
+  margin: 0 0 1.75rem;
+  font-size: clamp(2.6rem, 7vw, 5.75rem);
   font-weight: 900;
-  line-height: 1.03;
-  letter-spacing: -0.035em;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
 }
 
 .hero2-title .text-green {
@@ -33,345 +41,86 @@
 }
 
 .hero2-lead {
-  max-width: 34rem;
-  margin: 0 0 2rem;
+  max-width: 38rem;
+  margin: 0 0 2.5rem;
   color: var(--gray);
-  font-size: 1.1rem;
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
   line-height: 1.7;
-}
-
-.hero2-try {
-  display: grid;
-  gap: 1rem;
-  max-width: 34rem;
-  margin-bottom: 2.25rem;
-}
-
-.hero2-field span {
-  display: block;
-  margin-bottom: 0.45rem;
-  color: var(--gray);
-  font-size: 0.8rem;
-}
-
-.hero2-field input {
-  width: 100%;
-  min-height: 56px;
-  padding: 0 1.1rem;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 10px;
-  background: #0d0d0d;
-  color: var(--white);
-  font: inherit;
-  font-size: 1.15rem;
-  font-weight: 700;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.hero2-field input::placeholder {
-  color: #6b7280;
-  font-weight: 400;
-}
-
-.hero2-field input:focus {
-  outline: none;
-  border-color: var(--green);
-  box-shadow: 0 0 0 3px rgba(193, 255, 114, 0.18);
-}
-
-.hero2-kinds {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
-.hero2-kind {
-  min-height: 42px;
-  padding: 0.5rem 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 50px;
-  background: transparent;
-  color: var(--gray);
-  font: inherit;
-  font-size: 0.9rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: color 0.2s, border-color 0.2s, background 0.2s;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.hero2-kind:hover {
-  color: var(--white);
-  border-color: rgba(193, 255, 114, 0.5);
-}
-
-.hero2-kind.active {
-  border-color: var(--green);
-  background: var(--green);
-  color: #050505;
 }
 
 .hero2-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.hero2-secondary {
+  display: inline-flex;
   align-items: center;
-  gap: 1rem 1.75rem;
-}
-
-.hero2-link {
-  color: var(--white);
-  font-weight: 700;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-  transition: color 0.2s, border-color 0.2s;
-}
-
-.hero2-link:hover {
-  color: var(--green);
-  border-color: var(--green);
-}
-
-.hero2-note {
-  margin: 0.9rem 0 0;
-  color: #6b7280;
-  font-size: 0.78rem;
-  text-align: right;
-}
-
-/* The sample website */
-
-.mock {
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 14px;
-  background: #151515;
-  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.55);
-  container-type: inline-size;
-}
-
-.mock-bar {
-  display: flex;
-  align-items: center;
-  gap: 3cqw;
-  padding: 2.2cqw 3cqw;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.mock-dots {
-  display: flex;
-  gap: 1.1cqw;
-}
-
-.mock-dots i {
-  width: 1.9cqw;
-  height: 1.9cqw;
-  border-radius: 50%;
-  background: #3a3a3a;
-}
-
-.mock-url {
-  flex: 1;
-  overflow: hidden;
-  padding: 1.1cqw 2.4cqw;
+  min-height: 52px;
+  padding: 0 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 50px;
-  background: #0b0b0b;
-  color: #9ca3af;
-  font-size: 2.5cqw;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.mock-page {
-  display: grid;
-  gap: 5cqw;
-  padding: 4cqw 5cqw 5cqw;
-  background: #f6f5f1;
-  color: #141414;
-}
-
-.mock-page.is-dark {
-  background: #14110f;
-  color: #f3efe6;
-}
-
-.mock-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 4cqw;
-}
-
-.mock-logo {
-  overflow: hidden;
-  font-size: 3.4cqw;
-  font-weight: 900;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.mock-links {
-  display: flex;
-  flex-shrink: 0;
-  gap: 3.2cqw;
-  font-size: 2.3cqw;
-  opacity: 0.6;
-}
-
-.mock-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: 4cqw;
-  align-items: center;
-}
-
-.mock-eyebrow {
-  display: block;
-  margin-bottom: 1.6cqw;
-  color: var(--accent);
-  font-size: 2.2cqw;
+  color: var(--white);
+  font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  transition: border-color 0.2s, color 0.2s;
 }
 
-.mock-h {
-  margin: 0 0 3cqw;
-  font-size: 6.2cqw;
-  font-weight: 900;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  overflow-wrap: anywhere;
+.hero2-secondary:hover {
+  border-color: var(--green);
+  color: var(--green);
 }
 
-.mock-page.is-serif .mock-h,
-.mock-page.is-serif .mock-logo {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-weight: 400;
-  letter-spacing: 0;
+.hero2-trust {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 0;
+  margin: 2.75rem 0 0;
+  padding: 0;
+  color: var(--gray);
+  font-size: 0.92rem;
 }
 
-.mock-btn {
-  display: inline-block;
-  padding: 1.7cqw 3.4cqw;
-  border-radius: 50px;
-  background: var(--accent);
-  color: #fff;
-  font-size: 2.4cqw;
-  font-weight: 700;
-}
-
-.mock-page.is-dark .mock-btn {
-  color: #14110f;
-}
-
-.mock-img {
-  aspect-ratio: 4 / 5;
-  border-radius: 2.4cqw;
-  background: linear-gradient(150deg, var(--accent), color-mix(in srgb, var(--accent) 45%, #000));
-}
-
-.mock-cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2.6cqw;
-}
-
-.mock-cards span {
-  height: 11cqw;
-  border-radius: 2cqw;
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
-}
-
-/* Build animation: outline first, then the finished part. */
-
-@keyframes mock-build {
-  0% {
-    opacity: 0;
-    transform: translateY(1.5cqw);
-    outline-color: var(--green);
-  }
-
-  35% {
-    opacity: 1;
-    transform: none;
-    outline-color: var(--green);
-    filter: saturate(0) brightness(1.1);
-  }
-
-  70% {
-    outline-color: var(--green);
-    filter: saturate(0) brightness(1.1);
-  }
-
-  100% {
-    opacity: 1;
-    outline-color: transparent;
-    filter: none;
-  }
-}
-
-.mock-b {
-  outline: 1px dashed transparent;
-  outline-offset: 0.8cqw;
-  animation: mock-build 0.9s both ease-out;
-  animation-delay: calc(var(--i) * 0.11s + 0.15s);
-}
-
-@media (min-width: 1000px) {
-  .hero2-grid {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    gap: 4.5rem;
-  }
-}
-
-/* One column: the sample sits right under the name field, so the visitor sees it change
-   while typing. The buttons follow after it. */
-@media (max-width: 999px) {
-  .hero2-grid {
-    gap: 0;
-  }
-
-  .hero2-text {
-    display: contents;
-  }
-
-  .hero2-preview {
-    order: 1;
-    margin-bottom: 2.25rem;
-  }
-
-  .hero2-actions {
-    order: 2;
-  }
-
-  .hero2-try {
-    margin-bottom: 1.5rem;
-  }
+.hero2-trust li + li::before {
+  content: '·';
+  margin: 0 0.8rem;
+  color: var(--green);
 }
 
 @media (max-width: 767px) {
   .hero2 {
-    padding: calc(var(--nav-h) + 2.25rem) 1.25rem 3rem;
+    min-height: 0;
+    padding: calc(var(--nav-h) + 3rem) 1.25rem 3.5rem;
   }
 
-  .hero2-lead {
-    font-size: 1rem;
+  .hero2-actions {
+    width: 100%;
+    flex-direction: column;
   }
 
-  .hero2-note {
-    text-align: left;
+  .hero2-actions a {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .hero2-trust {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .hero2-trust li + li::before {
+    content: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mock-b {
-    animation: none;
-  }
-
-  .hero2-field input,
-  .hero2-kind,
-  .hero2-link {
+  .hero2-secondary {
     transition: none;
   }
 }

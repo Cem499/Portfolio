@@ -406,8 +406,8 @@ test('Recht: Website gehört dem Kunden, keine alten Hosting-Regeln in AGB, Date
 test('Preise: Hosting und Wartung ab CHF 39, Websites weiterhin ab CHF 990 (DE und EN)', async () => {
   const problems = []
   const checks = [
-    ['/', [['meta[name="description"]', 'content', ['ab CHF 990', 'ab CHF 39 / Monat']], ['.hero2-lead', 'text', ['ab CHF 990']], ['.pakete-grid', 'text', ['Ab CHF 39 /']]]],
-    ['/en/', [['meta[name="description"]', 'content', ['from CHF 990', 'from CHF 39 / month']], ['.hero2-lead', 'text', ['from CHF 990']], ['.pakete-grid', 'text', ['From CHF 39 /']]]],
+    ['/', [['meta[name="description"]', 'content', ['ab CHF 990', 'ab CHF 39 / Monat']], ['.hero2-trust', 'text', ['ab CHF 990']], ['.pakete-grid', 'text', ['Ab CHF 39 /']]]],
+    ['/en/', [['meta[name="description"]', 'content', ['from CHF 990', 'from CHF 39 / month']], ['.hero2-trust', 'text', ['from CHF 990']], ['.pakete-grid', 'text', ['From CHF 39 /']]]],
     ['/wartung/', [['title', 'text', ['ab CHF 39 pro Monat']]]],
     ['/en/maintenance/', [['title', 'text', ['from CHF 39 per Month']]]],
     ['/konfigurator/', [['.konfig-notes', 'text', ['ab CHF 39 pro Monat']]]],
@@ -1285,48 +1285,27 @@ test('Startseite: Prozess-Timeline mit 6 Schritten, Link zur Wartung, HowTo-Sche
   }
 })
 
-test('Startseite: Hero baut eine Beispiel-Website mit dem getippten Firmennamen, Branche wechselt das Beispiel (DE und EN)', async () => {
+test('Startseite: klassischer Hero mit Überschrift, zwei Aktionen und Preis aus den Preisdaten, ohne Deko (DE und EN)', async () => {
   const s = await open()
-  const state = () => s.page.evaluate(() => ({
-    h1: document.querySelectorAll('h1').length,
-    hidden: !!document.querySelector('h1 [aria-hidden]'),
-    eyebrow: document.querySelector('.hero2-eyebrow').textContent,
-    lead: document.querySelector('.hero2-lead').textContent,
-    placeholders: /[{}]/.test(document.querySelector('#hero').textContent),
-    logo: document.querySelector('.mock-logo').textContent,
-    url: document.querySelector('.mock-url').textContent,
-    headline: document.querySelector('.mock-h').textContent,
-    button: document.querySelector('.mock-btn').textContent,
-    label: document.querySelector('.mock').getAttribute('aria-label'),
-    accent: document.querySelector('.mock').style.getPropertyValue('--accent'),
-    dark: document.querySelector('.mock-page').classList.contains('is-dark'),
-    kinds: [...document.querySelectorAll('.hero2-kind')].map((b) => `${b.textContent}:${b.getAttribute('aria-pressed')}`).join('|'),
-    check: document.querySelector('.hero2-link').getAttribute('href'),
-    deco: document.querySelectorAll('.blob, .hero-scan, .big-number, .big-number-center, .big-number-right, .circle-bg, .rotating-circle, .decorative-box, .contact-big-number, .scroll-indicator').length,
-    doubleTitles: document.querySelectorAll('main .section-title, main .contact-title').length,
-  }))
-  for (const [path, word, price, name, kinds, check, headline, brand] of [
-    ['/', 'Zürich', 'ab CHF 990', 'Ihre Firma', 'Handwerk:true|Salon:false|Verein:false|Neue Marke:false', '/website-check/', 'Müller & Söhne AG. Schnell bei Ihnen vor Ort.', 'Müller & Söhne AG. Bald erhältlich.'],
-    ['/en/', 'Zurich', 'from CHF 990', 'Your company', 'Trades:true|Salon:false|Association:false|New brand:false', '/en/website-check/', 'Müller & Söhne AG. On site fast.', 'Müller & Söhne AG. Coming soon.'],
-  ]) {
+  for (const [path, word, price, configurator, projects] of [['/', 'Zürich', 'ab CHF 990', '/konfigurator/', '/projekte/'], ['/en/', 'Zurich', 'from CHF 990', '/en/configurator/', '/en/projects/']]) {
     await goto(s.page, path, { hydrated: false })
-    let r = await state()
-    expect(r.h1 === 1 && !r.hidden && r.eyebrow.includes(word) && r.lead.includes(price) && !r.placeholders && r.logo === name && r.url === 'www.ihre-firma.ch' && r.label.includes(name) && r.kinds === kinds && r.check === check && r.deco === 0 && r.doubleTitles === 0, `${path} vorgerendert ${JSON.stringify(r)}`)
-
-    await goto(s.page, path)
-    await s.page.fill('.hero2-field input', '  Müller & Söhne AG ')
-    r = await state()
-    expect(r.logo === 'Müller & Söhne AG' && r.url === 'www.mueller-soehne-ag.ch' && r.headline === headline && r.label.includes('Müller & Söhne AG') && !r.dark, `${path} Name ${JSON.stringify(r)}`)
-
-    const before = r.accent
-    await s.page.click('.hero2-kind:nth-child(4)')
-    r = await state()
-    expect(r.headline === brand && r.dark && r.accent !== before && r.kinds.endsWith(':true') && r.logo === 'Müller & Söhne AG', `${path} Branche ${JSON.stringify(r)}`)
-
-    await s.page.fill('.hero2-field input', '')
-    r = await state()
-    expect(r.logo === name && r.url === 'www.ihre-firma.ch', `${path} leer ${JSON.stringify(r)}`)
-    expect((await s.page.getAttribute('.hero2-field input', 'maxlength')) === '28', 'maxlength')
+    const r = await s.page.evaluate(() => ({
+      h1: document.querySelectorAll('h1').length,
+      title: document.querySelector('h1').textContent.trim().length,
+      hidden: !!document.querySelector('h1 [aria-hidden]'),
+      eyebrow: document.querySelector('.hero2-eyebrow').textContent,
+      trust: document.querySelector('.hero2-trust').textContent,
+      items: document.querySelectorAll('.hero2-trust li').length,
+      placeholders: /[{}]/.test(document.querySelector('#hero').textContent),
+      links: [...document.querySelectorAll('.hero2-actions a')].map((a) => a.getAttribute('href')),
+      extras: document.querySelectorAll('#hero img, #hero input, #hero button, #hero figure, #hero aside').length,
+      deco: document.querySelectorAll('.blob, .hero-scan, .big-number, .big-number-center, .big-number-right, .circle-bg, .rotating-circle, .decorative-box, .contact-big-number, .scroll-indicator').length,
+      doubleTitles: document.querySelectorAll('main .section-title, main .contact-title').length,
+    }))
+    expect(
+      r.h1 === 1 && r.title > 15 && !r.hidden && r.eyebrow.includes(word) && r.trust.includes(price) && r.items === 3 && !r.placeholders && r.links.join('|') === `${configurator}|${projects}` && r.extras === 0 && r.deco === 0 && r.doubleTitles === 0,
+      `${path} ${JSON.stringify(r)}`,
+    )
   }
   await s.close()
 })
