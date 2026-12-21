@@ -33,7 +33,7 @@ export const pages = [
   { id: 'webentwicklung', de: '/webentwicklung-zuerich.html', lastmod: '2026-03-13', changefreq: 'weekly', priority: '0.8', js: false },
   { id: 'agb', de: '/agb.html', lastmod: '2026-03-13', changefreq: 'yearly', priority: '0.3', noindex: true },
   { id: 'datenschutz', de: '/datenschutz.html', lastmod: '2026-03-13', changefreq: 'yearly', priority: '0.3', noindex: true },
-  { id: 'impressum', de: '/impressum.html', lastmod: '2026-03-13', changefreq: 'yearly', priority: '0.3', noindex: true },
+  { id: 'impressum', de: '/impressum.html', lastmod: '2026-12-21', changefreq: 'yearly', priority: '0.3', noindex: true },
   { id: 'notFound', de: '/404.html', sitemap: false, js: false },
 ]
 

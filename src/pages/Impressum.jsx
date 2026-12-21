@@ -47,6 +47,10 @@ export default function Impressum() {
                 {' '}
                 <span className="legal-address-line">{t("Inhaber: Cem Sin", "Owner: Cem Sin")}</span>
                 {' '}
+                <span className="legal-address-line">Hardhofstrasse 21</span>
+                {' '}
+                <span className="legal-address-line">8424 Embrach</span>
+                {' '}
                 <span className="legal-address-line">{t("Schweiz", "Switzerland")}</span>
               </address>
               <div className="legal-highlight">
@@ -92,7 +96,7 @@ export default function Impressum() {
               <h3>{t("Verantwortlich für redaktionellen Inhalt", "Responsible for editorial content")}</h3>
               <p>Cem Sin</p>
               <p>
-                {t("Verantwortlich für den Inhalt dieser Website gemäss Schweizer Recht: Cem Sin, Sin Digital, Zürich.", "Responsible for the content of this website under Swiss law: Cem Sin, Sin Digital, Zürich.")}
+                {t("Verantwortlich für den Inhalt dieser Website gemäss Schweizer Recht: Cem Sin, Sin Digital, Embrach.", "Responsible for the content of this website under Swiss law: Cem Sin, Sin Digital, Embrach.")}
               </p>
             </div>
           </LegalGrid>
