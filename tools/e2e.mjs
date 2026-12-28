@@ -661,8 +661,7 @@ test('Konfigurator: Auswahl steht in der Adresse, wird gemerkt, ein Link hat Vor
   expect((await type()) === 'business' && s.messages.length === 0, 'kaputter Speicher: ' + s.messages.join())
   await s.close()
 
-  // Storage refuses to read and write: the configurator still works. (Without any access to
-  // localStorage the EmailJS library already fails while loading.)
+  // Storage refuses to read and write: the configurator still works.
   const blocked = await open()
   await blocked.page.addInitScript(() => {
     Storage.prototype.getItem = Storage.prototype.setItem = () => { throw new Error('blocked') }
@@ -671,6 +670,41 @@ test('Konfigurator: Auswahl steht in der Adresse, wird gemerkt, ein Link hat Vor
   await konfig(blocked.page).tile('landingpage')
   expect((await konfig(blocked.page).price()) === '990' && blocked.messages.length === 0, blocked.messages.join())
   await blocked.close()
+})
+
+// "Block all cookies": every access to window.localStorage throws, also the one of the EmailJS
+// library while it loads. The page must hydrate, and the form must still send.
+test('Gesperrter Speicher: Startseite, Konfigurator und Rechtsseiten laufen, das Formular sendet', async () => {
+  const problems = []
+  for (const path of ['/', '/en/', '/konfigurator/', '/agb.html']) {
+    const s = await open({ turnstile: { token: 'tok' } })
+    const sent = mockEmailJs(s.page)
+    await s.page.addInitScript(() =>
+      Object.defineProperty(window, 'localStorage', {
+        configurable: true,
+        get() {
+          throw new DOMException('Access is denied for this document.', 'SecurityError')
+        },
+      }),
+    )
+    await goto(s.page, path)
+    if (await s.page.evaluate(() => /Unexpected Application Error/.test(document.body.textContent))) problems.push(`${path}: Seite abgestürzt`)
+    else if (path !== '/agb.html') {
+      if (path === '/konfigurator/') {
+        await konfig(s.page).tile('landingpage')
+        for (let i = 0; i < 5; i++) await konfig(s.page).next()
+      }
+      await s.page.waitForTimeout(300)
+      await fillValid(s.page)
+      await s.page.click('#contactForm button[type="submit"]')
+      await s.page.waitForTimeout(500)
+      const thanks = await s.page.evaluate(() => (document.querySelector('.konfig-sent') || document.getElementById('form-status')).textContent)
+      if (!thanks.includes('Vielen Dank') || sent.payload?.template_params?.name !== 'Max') problems.push(`${path}: nicht gesendet, „${thanks}“`)
+    }
+    if (s.messages.length) problems.push(`${path}: ${s.messages.join()}`)
+    await s.close()
+  }
+  expect(problems.length === 0, problems.join(' | '))
 })
 
 test('Konfigurator: „Link kopieren“ und „Als PDF speichern“ (Druckansicht zeigt nur die Quittung)', async () => {

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import '../storageGuard.js'
 import emailjs from '@emailjs/browser'
 import { packageFromHash } from '../data/packages.js'
 import { chf } from '../data/pricing.js'
