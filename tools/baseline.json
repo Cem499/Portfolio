@@ -1,21 +1,21 @@
 {
   "note": "Lighthouse mobile, median of several runs on the local Render-like server. Only comparable on the same machine.",
-  "measured": "2026-10-05",
+  "measured": "2026-12-28",
   "runs": 3,
   "pages": {
     "/": {
       "scores": {
-        "performance": 99,
+        "performance": 98,
         "accessibility": 100,
         "best-practices": 96,
         "seo": 100
       },
       "metrics": {
-        "fcp": 907,
-        "lcp": 2257,
+        "fcp": 904,
+        "lcp": 2329,
         "tbt": 0,
         "cls": 0,
-        "si": 907
+        "si": 904
       }
     },
     "/en/": {
@@ -26,11 +26,11 @@
         "seo": 100
       },
       "metrics": {
-        "fcp": 906,
-        "lcp": 2106,
+        "fcp": 904,
+        "lcp": 2254,
         "tbt": 0,
         "cls": 0,
-        "si": 906
+        "si": 904
       }
     },
     "/webdesign-zuerich.html": {
@@ -41,11 +41,11 @@
         "seo": 100
       },
       "metrics": {
-        "fcp": 756,
-        "lcp": 1206,
+        "fcp": 645,
+        "lcp": 902,
         "tbt": 0,
         "cls": 0,
-        "si": 756
+        "si": 645
       }
     },
     "/website-zuerich.html": {
@@ -56,11 +56,11 @@
         "seo": 100
       },
       "metrics": {
-        "fcp": 756,
-        "lcp": 1206,
+        "fcp": 644,
+        "lcp": 902,
         "tbt": 0,
         "cls": 0,
-        "si": 756
+        "si": 644
       }
     },
     "/guenstige-website-zuerich.html": {
@@ -71,11 +71,11 @@
         "seo": 100
       },
       "metrics": {
-        "fcp": 906,
-        "lcp": 1206,
+        "fcp": 652,
+        "lcp": 902,
         "tbt": 0,
         "cls": 0,
-        "si": 906
+        "si": 652
       }
     },
     "/seo-agentur-zuerich.html": {
@@ -86,11 +86,11 @@
         "seo": 100
       },
       "metrics": {
-        "fcp": 755,
-        "lcp": 1205,
+        "fcp": 644,
+        "lcp": 902,
         "tbt": 0,
         "cls": 0,
-        "si": 755
+        "si": 644
       }
     },
     "/webentwicklung-zuerich.html": {
@@ -101,11 +101,11 @@
         "seo": 100
       },
       "metrics": {
-        "fcp": 905,
-        "lcp": 1205,
+        "fcp": 644,
+        "lcp": 902,
         "tbt": 0,
         "cls": 0,
-        "si": 905
+        "si": 644
       }
     },
     "/agb.html": {
@@ -116,11 +116,11 @@
         "seo": 69
       },
       "metrics": {
-        "fcp": 906,
-        "lcp": 1506,
+        "fcp": 754,
+        "lcp": 1354,
         "tbt": 0,
         "cls": 0,
-        "si": 906
+        "si": 754
       }
     },
     "/datenschutz.html": {
@@ -131,11 +131,11 @@
         "seo": 69
       },
       "metrics": {
-        "fcp": 907,
-        "lcp": 1507,
+        "fcp": 754,
+        "lcp": 1204,
         "tbt": 0,
         "cls": 0,
-        "si": 907
+        "si": 754
       }
     },
     "/impressum.html": {
@@ -146,11 +146,11 @@
         "seo": 69
       },
       "metrics": {
-        "fcp": 907,
-        "lcp": 1507,
+        "fcp": 752,
+        "lcp": 1352,
         "tbt": 0,
         "cls": 0,
-        "si": 907
+        "si": 752
       }
     },
     "/404.html": {
@@ -161,11 +161,11 @@
         "seo": 58
       },
       "metrics": {
-        "fcp": 755,
-        "lcp": 1355,
+        "fcp": 619,
+        "lcp": 1201,
         "tbt": 0,
         "cls": 0,
-        "si": 755
+        "si": 619
       }
     },
     "/konfigurator/": {
@@ -176,11 +176,11 @@
         "seo": 100
       },
       "metrics": {
-        "fcp": 908,
-        "lcp": 1658,
+        "fcp": 753,
+        "lcp": 1503,
         "tbt": 0,
         "cls": 0,
-        "si": 908
+        "si": 753
       }
     },
     "/en/configurator/": {
@@ -191,26 +191,26 @@
         "seo": 100
       },
       "metrics": {
-        "fcp": 906,
-        "lcp": 1506,
+        "fcp": 753,
+        "lcp": 1503,
         "tbt": 0,
         "cls": 0,
-        "si": 906
+        "si": 753
       }
     },
     "/projekte/": {
       "scores": {
-        "performance": 99,
+        "performance": 98,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
       },
       "metrics": {
-        "fcp": 909,
-        "lcp": 2034,
+        "fcp": 754,
+        "lcp": 2329,
         "tbt": 0,
         "cls": 0,
-        "si": 950
+        "si": 754
       }
     },
     "/en/projects/": {
@@ -221,26 +221,26 @@
         "seo": 100
       },
       "metrics": {
-        "fcp": 915,
-        "lcp": 2040,
+        "fcp": 753,
+        "lcp": 2253,
         "tbt": 0,
         "cls": 0,
-        "si": 915
+        "si": 753
       }
     },
     "/projekte/street-food-compassion/": {
       "scores": {
-        "performance": 100,
+        "performance": 99,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
       },
       "metrics": {
-        "fcp": 906,
-        "lcp": 1656,
+        "fcp": 753,
+        "lcp": 2103,
         "tbt": 0,
         "cls": 0,
-        "si": 906
+        "si": 753
       }
     },
     "/projekte/rh-haustechnik/": {
@@ -251,11 +251,11 @@
         "seo": 100
       },
       "metrics": {
-        "fcp": 906,
-        "lcp": 1806,
+        "fcp": 752,
+        "lcp": 1727,
         "tbt": 0,
         "cls": 0,
-        "si": 906
+        "si": 752
       }
     },
     "/projekte/coiffeur-zuerich/": {
@@ -266,11 +266,11 @@
         "seo": 100
       },
       "metrics": {
-        "fcp": 906,
-        "lcp": 1806,
+        "fcp": 754,
+        "lcp": 1879,
         "tbt": 0,
         "cls": 0,
-        "si": 906
+        "si": 754
       }
     },
     "/en/projects/street-food-compassion/": {
@@ -281,11 +281,11 @@
         "seo": 100
       },
       "metrics": {
-        "fcp": 909,
-        "lcp": 1659,
+        "fcp": 753,
+        "lcp": 1728,
         "tbt": 0,
         "cls": 0,
-        "si": 909
+        "si": 753
       }
     },
     "/en/projects/rh-haustechnik/": {
@@ -296,26 +296,26 @@
         "seo": 100
       },
       "metrics": {
-        "fcp": 908,
-        "lcp": 1658,
+        "fcp": 752,
+        "lcp": 1727,
         "tbt": 0,
         "cls": 0,
-        "si": 908
+        "si": 752
       }
     },
     "/en/projects/coiffeur-zuerich/": {
       "scores": {
-        "performance": 100,
+        "performance": 99,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
       },
       "metrics": {
-        "fcp": 911,
-        "lcp": 1661,
+        "fcp": 752,
+        "lcp": 2027,
         "tbt": 0,
         "cls": 0,
-        "si": 911
+        "si": 752
       }
     },
     "/website-check/": {
@@ -326,11 +326,11 @@
         "seo": 100
       },
       "metrics": {
-        "fcp": 759,
-        "lcp": 1509,
+        "fcp": 753,
+        "lcp": 1503,
         "tbt": 0,
         "cls": 0,
-        "si": 759
+        "si": 753
       }
     },
     "/en/website-check/": {
@@ -341,11 +341,11 @@
         "seo": 100
       },
       "metrics": {
-        "fcp": 757,
-        "lcp": 1507,
-        "tbt": 3,
+        "fcp": 753,
+        "lcp": 1503,
+        "tbt": 0,
         "cls": 0,
-        "si": 757
+        "si": 753
       }
     },
     "/wartung/": {
@@ -356,11 +356,11 @@
         "seo": 100
       },
       "metrics": {
-        "fcp": 756,
-        "lcp": 1506,
+        "fcp": 752,
+        "lcp": 1502,
         "tbt": 0,
         "cls": 0,
-        "si": 756
+        "si": 752
       }
     },
     "/en/maintenance/": {
@@ -371,11 +371,41 @@
         "seo": 100
       },
       "metrics": {
-        "fcp": 756,
-        "lcp": 1506,
+        "fcp": 752,
+        "lcp": 1502,
         "tbt": 0,
         "cls": 0,
-        "si": 756
+        "si": 752
+      }
+    },
+    "/projekte/naveron-amel/": {
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 752,
+        "lcp": 1727,
+        "tbt": 0,
+        "cls": 0,
+        "si": 752
+      }
+    },
+    "/en/projects/naveron-amel/": {
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 752,
+        "lcp": 1652,
+        "tbt": 0,
+        "cls": 0,
+        "si": 752
       }
     }
   }
