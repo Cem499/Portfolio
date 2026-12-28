@@ -80,7 +80,7 @@ export default function Website() {
             </li>
             <li>
               <strong>Mobile-First:</strong>
-              {" 70% der Zürcher suchen mobil, Ihre Website sieht auf jedem Gerät perfekt aus."}
+              {" Ihre Website sieht auf Handy, Tablet und Desktop gut aus."}
             </li>
             <li>
               <strong>Klarer Ansprechpartner:</strong>

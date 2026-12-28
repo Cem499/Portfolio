@@ -63,7 +63,7 @@ export default function GuenstigeWebsite() {
             Günstig heisst bei uns nicht billig. Es bedeutet: faire Preise für professionelle Arbeit. Sin Digital arbeitet schlank und effizient, klare Pakete, kein unnötiger Overhead, keine aufgeblähten Strukturen. Das spart Kosten, ohne bei der Qualität zu sparen.
           </p>
           <p>
-            {"Während viele Zürcher Webagenturen Preise ab CHF 5'000 aufrufen, erhalten Sie bei Sin Digital eine hochwertige Website, die professionell aussieht, bei Google Zürich sichtbar ist und neue Kunden anzieht, ab CHF 990."}
+            {"Bei Sin Digital erhalten Sie eine hochwertige Website, die professionell aussieht, bei Google Zürich sichtbar ist und neue Kunden anzieht, ab CHF 990."}
           </p>
         </div>
         <div className="card">

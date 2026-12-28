@@ -1785,18 +1785,18 @@ test('Vergleich: Tabelle mit Quellen und Datum, der Baukasten-Fall steht da', as
   await goto(s.page, articlePaths.comparison.de, { hydrated: false })
   const text = await s.page.evaluate(() => document.querySelector('main').textContent)
   const hrefs = await s.page.evaluate(() => [...document.querySelectorAll('.art-links a')].map((a) => a.href))
-  expect(text.includes(`CHF ${builders.jimdo.from} bis ${builders.jimdo.to} pro Monat`) && /Stand \d+\. \S+ 20\d\d/.test(text) && text.includes('Dann nehmen Sie den Baukasten'), text.slice(0, 200))
+  expect(text.includes(`CHF ${builders.jimdo.from} bis ${builders.jimdo.to} pro Monat`) && /Stand \d+\. \S+ 20\d\d/.test(text) && text.includes('Wann ein Baukasten reicht'), text.slice(0, 200))
   expect(builders.sources.every((source) => hrefs.includes(source.href)), hrefs.join(' '))
   await s.close()
 })
 
-test('Neue Seiten: 375 px und 1440 px ohne seitliches Scrollen, keine Strassenadresse', async () => {
+test('Neue Seiten: 375 px und 1440 px ohne seitliches Scrollen, ohne Adresse und Embrach', async () => {
   const problems = []
   for (const width of [375, 1440]) {
     const s = await open({ viewport: { width, height: 800 } })
     for (const url of TEXT_PAGES.flatMap((paths) => [paths.de, paths.en])) {
       await goto(s.page, url, { hydrated: false })
-      const r = await s.page.evaluate(() => ({ over: [...document.querySelectorAll('main *')].filter((el) => el.getBoundingClientRect().right > innerWidth + 1).length, scroll: document.documentElement.scrollWidth - innerWidth, street: /Hardhofstrasse|8424/.test(document.documentElement.outerHTML) }))
+      const r = await s.page.evaluate(() => ({ over: [...document.querySelectorAll('main *')].filter((el) => el.getBoundingClientRect().right > innerWidth + 1).length, scroll: document.documentElement.scrollWidth - innerWidth, street: /Hardhofstrasse|Embrach/.test(document.documentElement.outerHTML) }))
       if (r.over || r.scroll > 0 || r.street) problems.push(`${width} ${url}: ${JSON.stringify(r)}`)
     }
     await s.close()

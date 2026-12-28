@@ -55,7 +55,7 @@ export default function Webdesign() {
         <div className="card">
           <h2>Warum Sie eine professionelle Website in Zürich brauchen</h2>
           <p>
-            Über 80% der Kunden informieren sich online, bevor sie ein lokales Unternehmen kontaktieren. Wenn Ihre Website nicht professionell aussieht, nicht mobil optimiert ist oder bei Google nicht gefunden wird, verlieren Sie täglich potenzielle Kunden an Ihre Konkurrenz.
+            Wenn Ihre Website nicht professionell aussieht, nicht mobil optimiert ist oder bei Google nicht gefunden wird, verlieren Sie täglich potenzielle Kunden an Ihre Konkurrenz.
           </p>
           <p>
             Als Webdesign-Agentur in Zürich versteht Sin Digital die Bedürfnisse von Schweizer Unternehmen. Wir erstellen Websites, die nicht nur gut aussehen, sondern aktiv neue Anfragen generieren, durch strategisches Design, schnelle Ladezeiten und lokale Suchmaschinenoptimierung.

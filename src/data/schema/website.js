@@ -46,7 +46,7 @@ const schema = [
         "name": "Ist die Website mobiloptimiert?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Ja, alle Websites werden Mobile-First entwickelt und für Smartphones, Tablets und Desktop optimiert. Über 70% der Besucher kommen heute über mobile Geräte, daher hat die mobile Darstellung oberste Priorität."
+          "text": "Ja, alle Websites werden Mobile-First entwickelt und für Smartphones, Tablets und Desktop optimiert."
         }
       },
       {

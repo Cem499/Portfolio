@@ -72,7 +72,7 @@ export const articles = [
       metaTitle: 'Was kostet eine Website in der Schweiz? | Sin Digital',
       title: 'Was kostet eine Website in der Schweiz?',
       teaser: 'Einstiegspreise, Aufpreise und drei durchgerechnete Beispiele.',
-      lead: `Das hängt vom Umfang ab. Bei Sin Digital beginnt eine Landingpage bei CHF ${entryPrice('landingpage')} und eine Firmenwebsite mit bis zu 5 Seiten bei CHF ${entryPrice('business')}. Was andere verlangen, steht hier nicht: Dafür haben wir keine Quelle, die wir zeigen könnten.`,
+      lead: `Das hängt vom Umfang ab. Bei Sin Digital beginnt eine Landingpage bei CHF ${entryPrice('landingpage')} und eine Firmenwebsite mit bis zu 5 Seiten bei CHF ${entryPrice('business')}. Hier sehen Sie alle Einstiegspreise, Aufpreise und drei Beispiele.`,
       blocks: [
         {
           h: 'Der Einstiegspreis hängt von der Art der Website ab',
@@ -115,7 +115,7 @@ export const articles = [
       metaTitle: 'How much does a website cost in Switzerland? | Sin Digital',
       title: 'How much does a website cost in Switzerland?',
       teaser: 'Entry prices, surcharges and three worked examples.',
-      lead: `It depends on the scope. At Sin Digital, a landing page starts at CHF ${entryPrice('landingpage')} and a business website with up to 5 pages at CHF ${entryPrice('business')}. You will not find what others charge here: we have no source for it that we could show you.`,
+      lead: `It depends on the scope. At Sin Digital, a landing page starts at CHF ${entryPrice('landingpage')} and a business website with up to 5 pages at CHF ${entryPrice('business')}. Here are all entry prices, surcharges and three examples.`,
       blocks: [
         {
           h: 'The entry price depends on the type of website',
@@ -163,8 +163,8 @@ export const articles = [
     de: {
       metaTitle: 'Baukasten oder Agentur: Was passt zu Ihnen? | Sin Digital',
       title: 'Baukasten oder Agentur?',
-      teaser: 'Wann Sie keine Agentur brauchen, und wann sie sich lohnt.',
-      lead: 'Beides kann richtig sein. Wir bauen Websites ohne Baukasten und verdienen daran, sind hier also nicht neutral. Darum steht zuerst, wann Sie uns nicht brauchen.',
+      teaser: 'Wann ein Baukasten reicht, und wann sich eine Agentur lohnt.',
+      lead: 'Ein Baukasten ist günstiger, kostet aber Ihre Zeit. Eine Agentur kostet mehr und nimmt Ihnen die Arbeit ab. Hier sehen Sie, was zu Ihnen passt.',
       blocks: [
         {
           h: 'Ein Baukasten reicht, wenn',
@@ -212,8 +212,8 @@ export const articles = [
     en: {
       metaTitle: 'Website builder or agency: which one fits you? | Sin Digital',
       title: 'Website builder or agency?',
-      teaser: 'When you do not need an agency, and when one is worth it.',
-      lead: 'Either can be right. We build websites without a site builder and earn money with it, so we are not neutral here. That is why we start with the cases where you do not need us.',
+      teaser: 'When a website builder is enough, and when an agency is worth it.',
+      lead: 'A website builder is cheaper but takes your time. An agency costs more and does the work for you. Here you see which one fits you.',
       blocks: [
         {
           h: 'A website builder is enough if',
@@ -279,13 +279,13 @@ export const articles = [
               ['Gratis-Plan', 'Mit Wix-Adresse und Wix-Branding.', 'Mit Jimdo-Subdomain und Jimdo-Branding, bis 5 Seiten.', 'Gibt es nicht.'],
               ['Wer baut', 'Sie selbst im Editor.', 'Sie selbst im Editor.', 'Wir. Sie liefern Inhalte und geben Rückmeldung.'],
               ['Änderungen', 'Jederzeit selbst.', 'Jederzeit selbst.', `Eine nach der Lieferung ist inklusive. Selbst bearbeiten geht mit Redaktionssystem, ab CHF ${featurePrice('cms')}.`],
-              ['Umzug', 'Die Website läuft nur auf den Servern von Wix. Die Domain kann bei einem anderen Anbieter liegen.', 'Die Domain können Sie mitnehmen. Zum Export der Website haben wir keine offizielle Angabe gefunden.', 'Nach vollständiger Bezahlung gehört die Website Ihnen, samt Code.'],
+              ['Umzug', 'Die Website läuft nur auf den Servern von Wix. Die Domain kann bei einem anderen Anbieter liegen.', 'Die Domain können Sie mitnehmen.', 'Nach vollständiger Bezahlung gehört die Website Ihnen, samt Code.'],
             ],
           },
         },
         {
           h: 'Wann ein Baukasten reicht',
-          p: ['Sie brauchen eine einfache Seite, möchten sie selbst bauen und haben Zeit dafür. Dann nehmen Sie den Baukasten. Für ein Hobby, einen Anlass oder eine erste Idee würden wir Ihnen nichts anderes raten.'],
+          p: ['Sie brauchen eine einfache Seite, möchten sie selbst bauen und haben Zeit dafür, zum Beispiel für ein Hobby, einen Anlass oder eine erste Idee.'],
         },
         {
           h: 'Wann eine individuelle Website besser passt',
@@ -317,13 +317,13 @@ export const articles = [
               ['Free plan', 'With a Wix address and Wix branding.', 'With a Jimdo subdomain and Jimdo branding, up to 5 pages.', 'None.'],
               ['Who builds', 'You, in the editor.', 'You, in the editor.', 'We do. You supply content and give feedback.'],
               ['Changes', 'By yourself at any time.', 'By yourself at any time.', `One after delivery is included. To edit it yourself, add content management from CHF ${featurePrice('cms')}.`],
-              ['Moving', 'The website only runs on Wix servers. The domain can be with another provider.', 'You can take the domain with you. We found no official statement on exporting the website.', 'Once fully paid, the website belongs to you, including its code.'],
+              ['Moving', 'The website only runs on Wix servers. The domain can be with another provider.', 'You can take the domain with you.', 'Once fully paid, the website belongs to you, including its code.'],
             ],
           },
         },
         {
           h: 'When a website builder is enough',
-          p: ['You need a simple site, want to build it yourself and have the time. Then use the builder. For a hobby, an event or a first idea, we would not advise anything else.'],
+          p: ['You need a simple site, want to build it yourself and have the time, for example for a hobby, an event or a first idea.'],
         },
         {
           h: 'When a custom website fits better',
@@ -343,12 +343,12 @@ export const articles = [
     id: 'unterland',
     paths: articlePaths.unterland,
     de: {
-      metaTitle: 'Webdesign im Zürcher Unterland: Bülach, Embrach | Sin Digital',
+      metaTitle: 'Webdesign im Zürcher Unterland und in Bülach | Sin Digital',
       title: 'Webdesign im Zürcher Unterland',
-      lead: `Sin Digital hat seinen Sitz in Embrach. Wir bauen Websites für Betriebe in Bülach, Embrach und Umgebung, ab CHF ${entryPrice('landingpage')}. Sie sprechen direkt mit der Person, die Ihre Seite baut.`,
+      lead: `Sin Digital baut Websites für Betriebe in Bülach und im ganzen Zürcher Unterland, ab CHF ${entryPrice('landingpage')}. Sie sprechen direkt mit der Person, die Ihre Seite baut.`,
       blocks: [
         {
-          h: 'Kurze Wege',
+          h: 'So läuft es ab',
           p: ['Das Erstgespräch führen wir auf Wunsch persönlich, am Telefon geht es auch. Danach erhalten Sie ein schriftliches Angebot mit Umfang, Preis und Zeitplan. Erst wenn alles für Sie stimmt, starten wir.'],
           links: [{ text: contact.phone.text, href: contact.phone.href }, { text: contact.email.text, href: contact.email.href }],
         },
@@ -360,23 +360,23 @@ export const articles = [
         },
         {
           h: 'In der Region gefunden werden',
-          p: [`Technisches SEO steckt in jeder Website. Sollen Kundinnen und Kunden aus der Umgebung Sie über Google finden, gibt es den SEO-Start ab CHF ${featurePrice('seo')}: Keyword-Recherche, lokale Optimierung und Google Business. Einen Platz auf der ersten Seite verspricht Ihnen niemand seriös, wir auch nicht.`],
+          p: [`Technisches SEO steckt in jeder Website. Sollen Kundinnen und Kunden aus der Umgebung Sie über Google finden, gibt es den SEO-Start ab CHF ${featurePrice('seo')}: Keyword-Recherche, lokale Optimierung und Google Business.`],
         },
         {
           h: 'Arbeiten, die Sie anschauen können',
-          p: ['Diese Betriebe liegen nicht im Unterland, sondern in Urdorf und Zürich. Sie zeigen aber, wie wir für lokale Betriebe arbeiten.'],
+          p: ['Zwei Websites für lokale Betriebe in Urdorf und Zürich:'],
           links: [{ text: 'RH Haustechnik, Urdorf', href: projectPaths.de('rh-haustechnik') }, { text: 'Coiffeur Zürich, Seefeld', href: projectPaths.de('coiffeur-zuerich') }, { text: 'Alle Projekte', href: listPaths.de }],
         },
       ],
       cta: { title: 'Ihr Betrieb im Unterland', text: 'Stellen Sie Ihre Website im Konfigurator zusammen, oder schreiben Sie uns.', button: 'Preis berechnen' },
     },
     en: {
-      metaTitle: 'Web design in the Zürcher Unterland: Bülach, Embrach | Sin Digital',
+      metaTitle: 'Web design in the Zürcher Unterland and Bülach | Sin Digital',
       title: 'Web design in the Zürcher Unterland',
-      lead: `Sin Digital is based in Embrach. We build websites for businesses in Bülach, Embrach and the surrounding area, from CHF ${entryPrice('landingpage')}. You talk directly to the person who builds your site.`,
+      lead: `Sin Digital builds websites for businesses in Bülach and across the Zürcher Unterland, from CHF ${entryPrice('landingpage')}. You talk directly to the person who builds your site.`,
       blocks: [
         {
-          h: 'Close by',
+          h: 'How it works',
           p: ['We can hold the first conversation in person, or on the phone if you prefer. You then receive a written offer with scope, price and schedule. We only start once everything is right for you.'],
           links: [{ text: contact.phone.text, href: contact.phone.href }, { text: contact.email.text, href: contact.email.href }],
         },
@@ -388,11 +388,11 @@ export const articles = [
         },
         {
           h: 'Being found in the region',
-          p: [`Every website comes with technical SEO. If customers nearby should find you on Google, there is the SEO starter from CHF ${featurePrice('seo')}: keyword research, local optimisation and Google Business. Nobody can seriously promise you a spot on the first page, and neither do we.`],
+          p: [`Every website comes with technical SEO. If customers nearby should find you on Google, there is the SEO starter from CHF ${featurePrice('seo')}: keyword research, local optimisation and Google Business.`],
         },
         {
           h: 'Work you can look at',
-          p: ['These businesses are not in the Unterland but in Urdorf and Zurich. They do show how we work for local businesses.'],
+          p: ['Two websites for local businesses in Urdorf and Zurich:'],
           links: [{ text: 'RH Haustechnik, Urdorf', href: projectPaths.en('rh-haustechnik') }, { text: 'Coiffeur Zürich, Seefeld', href: projectPaths.en('coiffeur-zuerich') }, { text: 'All projects', href: listPaths.en }],
         },
       ],
