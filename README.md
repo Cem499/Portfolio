@@ -33,7 +33,7 @@ Build, `npm ci` auf Render lädt keinen Browser). Alle Tests laufen gegen `dist/
 | Script | Was passiert |
 | --- | --- |
 | `npm run serve` | `dist/` wie auf Render ausliefern: http://localhost:4173 (exakte Pfade, 404 mit Status 404, gzip) |
-| `npm run test:unit` | Node-Tests ohne Browser: Kontakt-Worker (`worker/`) |
+| `npm run test:unit` | Node-Tests ohne Browser: Kontakt-Worker (`worker/`), Preise, Link und geführter Einstieg des Konfigurators |
 | `npm run test:e2e` | Playwright: FAQ, Menü, Karussell, Formular (auch vor der Hydration), Sprache, Legal-Seiten, 404, Konsole; inklusive Tastatur und `prefers-reduced-motion` |
 | `npm run test:lighthouse` | Lighthouse mobil, Median aus 3 Läufen je Seite, Vergleich mit `tools/baseline.json`. Exit 1, wenn eine bestehende Seite in einer Kategorie einen Punkt verliert oder eine neue Seite unter Performance 95 liegt |
 | `npm run test:lighthouse -- --update-baseline` | Basis neu schreiben, nur bewusst nach einem Review |
@@ -89,24 +89,31 @@ Alle vier sind öffentliche Client-Keys (sie standen vorher im HTML) und werden 
 
 ## Projekt-Konfigurator
 
-`/konfigurator/` führt in vier Schritten (Seitentyp, Umfang, Funktionen, Wunschtermin) zum
-Einstiegspreis des Seitentyps („ab CHF …“) mit Zeitrahmen und übergibt die Auswahl im fünften
-Schritt an das Kontaktformular („Kostenloses Angebot anfordern“). Den Festpreis gibt es mit dem Angebot,
-bei Individuell / Plattform (`firstCall`) nach einem Erstgespräch; der nächste Schritt steht in der
-Zusammenfassung und in der Konfiguration der Anfrage. `?typ=<slug>` (EN `?type=<slug>`) wählt den
-Seitentyp vor, ausser es wurde vor der Hydration schon ein anderer gewählt.
+`/konfigurator/` führt in fünf Schritten (Seitentyp, Umfang, Funktionen, Wartung, Wunschtermin) zu
+einem Projektpreis („ab CHF …“) mit Zeitplan und übergibt die Auswahl im sechsten Schritt an das
+Kontaktformular („Kostenloses Angebot anfordern“). Den Festpreis gibt es mit dem Angebot. Nach dem
+Absenden ersetzt „So geht es weiter“ das Formular.
 Die Zusammenfassung geht als EmailJS-Feld `configuration` mit (Template `template_5mci63d` enthält
 `{{configuration}}`; bei normalen Kontaktanfragen bleibt das Feld leer).
 
-- **Preise anpassen:** `src/data/pricing.js`. Je Seitentyp der Einstiegspreis (`priceFrom`),
-  enthaltene Seiten und Wochen. Staffeln für zusätzliche Seiten und Funktionen haben nur
-  Zusatzwochen, keine Preise (`perLanguage`: pro zusätzlicher Sprache, Anzahl in
-  `LANGUAGE_COUNTS`). Der Wunschtermin (`timings`: so schnell wie möglich, 1 bis 3 Monate,
-  flexibel, individuelles Datum) ändert nichts, kurzfristige Starts regelt das Angebot.
-  `estimate()` liefert Einstiegspreis und Wochen, `tiersFor()` bestimmt, welche Staffeln ein
-  Seitentyp anbietet. Der Typ `custom` und die Staffel `over20` haben keinen Zeitrahmen
-  („Zeitrahmen nach Gespräch“). Der e2e-Test lässt im Konfigurator ausser den vier
-  Einstiegspreisen und „ab CHF 39“ keinen CHF-Betrag zu.
+- **Preise anpassen:** `src/data/pricing.js`. Je Seitentyp der Einstiegspreis, je Staffel und Funktion
+  ein Aufschlag (`priceFrom`) und Zusatzwochen (`perLanguage`: pro zusätzlicher Sprache, Anzahl in
+  `LANGUAGE_COUNTS`). `onRequest` heisst „nach Gespräch“: Eine solche Auswahl (Shop, mehr als
+  10 Seiten, Individuell) genügt, und Preis, Wochen und Zeitplan entfallen. Kachel und Startseite zeigen
+  für Individuell weiterhin den Einstiegspreis. `priceLines()` liefert die Zeilen der Quittung,
+  `estimate()` die Summe. Der Wunschtermin ändert nichts.
+- **Wartung:** Pakete aus `src/data/maintenance.js`. Der Monatsbetrag steht getrennt und wird nie zum
+  Projektpreis gezählt.
+- **Geführter Einstieg:** „Ich weiss nicht, was ich brauche“ stellt drei Fragen (`guideQuestions`),
+  `suggestType()` in `src/data/configuration.js` ordnet die Antworten einem Seitentyp zu.
+- **Link und Merken:** Jede Änderung steht in der Adresse
+  (`?typ=firmenwebsite&pages=upTo10&features=cms&care=basis&timing=soon`, EN `?type=…`) und in
+  `localStorage['sindigital-konfigurator']`. Vorrang: Auswahl vor der Hydration, dann Link, dann
+  gespeicherter Stand. `?typ=<slug>` allein wählt nur den Seitentyp vor. Unbekannte Werte fallen auf
+  den Standard zurück.
+- **Quittung:** `src/components/Receipt.jsx`. „Als PDF speichern“ öffnet den Druckdialog, das
+  Druck-Stylesheet am Ende von `konfigurator.css` lässt nur die Quittung stehen. Der Zeitplan nennt nur
+  die erste und die letzte Woche, weil für Entwurf und Abnahme keine Wochen festgelegt sind.
 - **Texte:** `konfigurator` in `src/i18n/de.js` und `en.js` (Namen und Beschreibungen sind nach den
   IDs aus `pricing.js` verschlüsselt). Das JSON-LD (`OfferCatalog`) entsteht aus beiden Quellen.
 - **Vor der Hydration:** Schritt 1 ist vorgerendert, die Preis-Karte zeigt den Standard
@@ -180,7 +187,7 @@ src/
                          (Head der Unterseiten), PageBreadcrumb, Nav, MobileMenu, LangSwitch, Hero,
                          LocalSeo, Team, Clients, Projects, Faq, Reviews, ReviewsCarousel, Contact,
                          ContactForm, Turnstile, Footer, Breadcrumb, LegalNav, LegalGrid,
-                         ScrollTopButton, Seo, Configurator, AnimatedNumber (rollende Ziffern),
+                         ScrollTopButton, Seo, Configurator, Receipt, AnimatedNumber (rollende Ziffern),
                          ScoreRing (Lighthouse-Ring), BeforeAfterSlider (mit Inline-Script)
   hooks/                 useReveal, useSmoothScroll, useLegalLang, usePendingSubmit (Formular vor der
                          Hydration abgeschickt: Werte übernehmen, nach der Hydration senden)
@@ -189,6 +196,7 @@ src/
                          ihre Texte bündelt
   data/                  pages.js (alle Seiten: URLs, lastmod, Sitemap-Angaben, ohne JS?),
                          navigation.js (Hauptnavigation), pricing.js (Preisliste des Konfigurators),
+                         configuration.js (Link, Speicher, geführter Einstieg),
                          projects.js (Case Studies), measured.js (generierte Messwerte), clients.js
                          (Kundenlogos), schema/ (JSON-LD, statisch oder als Funktion je Sprache)
   styles/                global.css (= Portfolio/styles.min.css; einzige Änderung: Kundenlogos immer

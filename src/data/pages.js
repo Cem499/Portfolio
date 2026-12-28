@@ -12,8 +12,8 @@ import { listPaths, projectPaths, projects } from './projects.js'
 export const SITE = 'https://www.sin-digital.com'
 
 export const pages = [
-  { id: 'home', de: '/', en: '/en/', lastmod: '2026-12-11', changefreq: 'weekly', priority: '1.0' },
-  { id: 'konfigurator', de: '/konfigurator/', en: '/en/configurator/', lastmod: '2026-10-16', changefreq: 'monthly', priority: '0.9' },
+  { id: 'home', de: '/', en: '/en/', lastmod: '2026-12-28', changefreq: 'weekly', priority: '1.0' },
+  { id: 'konfigurator', de: '/konfigurator/', en: '/en/configurator/', lastmod: '2026-12-28', changefreq: 'monthly', priority: '0.9' },
   { id: 'projekte', de: listPaths.de, en: listPaths.en, lastmod: '2026-12-11', changefreq: 'monthly', priority: '0.9', js: false },
   { id: 'websiteCheck', de: '/website-check/', en: '/en/website-check/', lastmod: '2026-10-05', changefreq: 'monthly', priority: '0.8' },
   { id: 'wartung', de: '/wartung/', en: '/en/maintenance/', lastmod: '2026-10-05', changefreq: 'monthly', priority: '0.9', js: false },
@@ -32,7 +32,7 @@ export const pages = [
   { id: 'seoAgentur', de: '/seo-agentur-zuerich.html', lastmod: '2026-03-13', changefreq: 'weekly', priority: '0.8', js: false },
   { id: 'webentwicklung', de: '/webentwicklung-zuerich.html', lastmod: '2026-03-13', changefreq: 'weekly', priority: '0.8', js: false },
   { id: 'agb', de: '/agb.html', lastmod: '2026-03-13', changefreq: 'yearly', priority: '0.3', noindex: true },
-  { id: 'datenschutz', de: '/datenschutz.html', lastmod: '2026-03-13', changefreq: 'yearly', priority: '0.3', noindex: true },
+  { id: 'datenschutz', de: '/datenschutz.html', lastmod: '2026-12-28', changefreq: 'yearly', priority: '0.3', noindex: true },
   { id: 'impressum', de: '/impressum.html', lastmod: '2026-12-21', changefreq: 'yearly', priority: '0.3', noindex: true },
   { id: 'notFound', de: '/404.html', sitemap: false, js: false },
 ]

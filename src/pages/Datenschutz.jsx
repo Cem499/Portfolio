@@ -32,7 +32,7 @@ export default function Datenschutz() {
             <p className="legal-subtitle">
               {t("Transparente Information über die Verarbeitung Ihrer personenbezogenen Daten gemäss Schweizer Datenschutzgesetz (DSG).", "Transparent information about the processing of your personal data in accordance with the Swiss Federal Act on Data Protection (FADP).")}
             </p>
-            <p style={{ color: "#6b7280", marginTop: "1rem", fontSize: "0.85rem", opacity: "0", animation: "fadeSlideUp 0.6s ease forwards 0.5s" }}>{t("Stand: Oktober 2026", "As of: October 2026")}</p>
+            <p style={{ color: "#6b7280", marginTop: "1rem", fontSize: "0.85rem", opacity: "0", animation: "fadeSlideUp 0.6s ease forwards 0.5s" }}>{t("Stand: Dezember 2026", "As of: December 2026")}</p>
           </div>
           <nav className="toc" aria-label="Inhaltsverzeichnis">
             <a href="#verantwortlicher" className="toc-link">{t("Verantwortlicher", "Controller")}</a>
@@ -309,6 +309,10 @@ export default function Datenschutz() {
               <h3>{t("Technisch notwendige Cookies", "Technically Necessary Cookies")}</h3>
               <p>
                 {t("Wir setzen ausschliesslich technisch notwendige Cookies ein, die für den Betrieb der Website unerlässlich sind. Diese Cookies speichern keine personenbezogenen Daten und erfordern keine Einwilligung gemäss Schweizer DSG.", "We use only technically necessary cookies that are essential for the operation of the website. These cookies do not store personal data and do not require consent under Swiss FADP.")}
+              </p>
+              <h3>{t("Lokaler Speicher (Konfigurator)", "Local Storage (Configurator)")}</h3>
+              <p>
+                {t("Der Projekt-Konfigurator speichert Ihre Auswahl (Seitentyp, Umfang, Funktionen, Wartung, Wunschtermin), aber keine Kontaktdaten, im lokalen Speicher Ihres Browsers (localStorage), damit sie beim nächsten Besuch wieder da ist; löschen können Sie sie jederzeit in den Browser-Einstellungen.", "The project configurator stores your selection (site type, scope, features, maintenance, preferred start), but no contact details, in your browser's local storage (localStorage) so that it is still there on your next visit; you can delete it at any time in your browser settings.")}
               </p>
               <h3>{t("Keine Tracking- oder Marketing-Cookies", "No Tracking or Marketing Cookies")}</h3>
               <p>

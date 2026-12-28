@@ -176,7 +176,7 @@ export const home = {
       {
         "id": 6,
         "question": "Does Sin Digital also offer SEO for businesses in Zürich?",
-        "answer": "Yes, every Sin Digital website is search engine optimised from the ground up. This includes technical SEO, local optimisation for Google Maps and Google Business, fast loading times, mobile optimisation and structured data. This ensures your business in Zürich gets found more easily."
+        "answer": "Yes, every Sin Digital website is search engine optimised from the ground up. This includes technical SEO, fast loading times, mobile optimisation and structured data. Keyword research, local optimisation and Google Business are part of the SEO starter, which you can add in the configurator."
       },
       {
         "id": 7,
@@ -231,14 +231,14 @@ export const home = {
 export const konfigurator = {
   "meta": {
     "title": "Project Configurator: What Does Your Website Cost? | Sin Digital",
-    "description": "Choose site type, scope, features and preferred start, see the starting price and time frame and get a free fixed-price offer within 24 hours. No obligation, no sign-up.",
+    "description": "Choose site type, scope, features, maintenance and preferred start, see price and time frame and get a free fixed-price offer within 24 hours. No obligation, no sign-up.",
     "ogTitle": "What does your website cost? Project configurator | Sin Digital"
   },
   "breadcrumb": "Configurator",
   "label": "Project configurator",
   "title1": "WHAT DOES",
   "title2": "YOUR SITE COST?",
-  "intro": "Four decisions, one fixed-price offer. Pick site type, scope, features and preferred start, and you see the starting price and time frame right away. At the end, your configuration goes to us as an enquiry, and you get your fixed-price offer within 24 hours.",
+  "intro": "Five decisions, one fixed-price offer. Pick site type, scope, features, maintenance and preferred start, and price and time frame add up right away. At the end, your configuration goes to us as an enquiry, and you get your fixed-price offer within 24 hours.",
   "stepWord": "Step",
   "ofWord": "of",
   "steps": {
@@ -255,6 +255,11 @@ export const konfigurator = {
       "title": "Features",
       "question": "What should the site be able to do?",
       "hint": "Pick as many as you like, all optional."
+    },
+    "care": {
+      "title": "Maintenance",
+      "question": "Who looks after it afterwards?",
+      "hint": "Optional and monthly. The amount is not added to the project price."
     },
     "timing": {
       "title": "Start",
@@ -315,11 +320,11 @@ export const konfigurator = {
       "desc": "Appointments or reservations around the clock, no phone call needed."
     },
     "cms": {
-      "name": "CMS",
+      "name": "Content management (CMS)",
       "desc": "Edit texts and images yourself, no developer needed."
     },
     "seo": {
-      "name": "SEO package",
+      "name": "SEO starter",
       "desc": "Keyword research, local optimisation and Google Business."
     },
     "branding": {
@@ -329,7 +334,7 @@ export const konfigurator = {
   },
   "languages": {
     "label": "Additional languages",
-    "hint": "Besides the main language. The time applies per language.",
+    "hint": "Besides the main language. Price and time apply per language.",
     "one": "additional language",
     "many": "additional languages"
   },
@@ -365,14 +370,92 @@ export const konfigurator = {
     "duration": "About",
     "week": "week",
     "weeks": "weeks",
-    "weeksOnRequest": "Time frame on request",
+    "weeksOnRequest": "Time frame after a call",
+    "onRequest": "after a call",
+    "included": "included",
     "perLanguage": "per language",
     "selection": "Your selection",
     "notes": [
-      "Starting prices. You get the fixed price with the offer.",
+      "Prices are “from” prices. You get the fixed price with the offer.",
       "One-time prices including setup. Domain and other third-party costs are listed separately in the offer.",
-      "Hosting and maintenance are optional, from CHF 39 per month."
+      "Hosting and maintenance are optional, from CHF {carePrice} per month."
     ]
+  },
+  "care": {
+    "none": {
+      "name": "No maintenance",
+      "desc": "Hosting, updates and backups are up to you."
+    },
+    "perMonth": "per month"
+  },
+  "guide": {
+    "open": "I don't know what I need",
+    "title": "Three questions, one suggestion",
+    "questions": {
+      "goal": {
+        "question": "What should the website do above all?",
+        "options": {
+          "offer": "Promote a single offer, for example a campaign, a course or an event",
+          "company": "Show who we are and what we do",
+          "tool": "Let customers log in or get something done online (portal, web app)"
+        }
+      },
+      "amount": {
+        "question": "How much is there to show?",
+        "options": {
+          "one": "It fits on one page",
+          "several": "Several topics that each need their own page"
+        }
+      },
+      "growth": {
+        "question": "Will more be added later?",
+        "options": {
+          "no": "No, it stays about the same",
+          "yes": "Yes, we want to expand"
+        }
+      }
+    },
+    "submit": "Show suggestion",
+    "cancel": "Choose myself",
+    "missing": "Please answer all three questions.",
+    "result": "Our suggestion: {name}. You can pick something else at any time."
+  },
+  "plan": {
+    "label": "Schedule",
+    "start": "Start",
+    "draft": "Draft",
+    "acceptance": "Acceptance",
+    "online": "online"
+  },
+  "receipt": {
+    "total": "Project price",
+    "once": "one-time",
+    "print": "Save as PDF",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "copyFailed": "Copying did not work. Here is the link:"
+  },
+  "sent": {
+    "title": "What happens next",
+    "thanks": "Thank you! Your message has been sent.",
+    "steps": {
+      "reply": {
+        "name": "Reply within 24 hours",
+        "desc": "We look at your selection and get back to you."
+      },
+      "call": {
+        "name": "First call",
+        "desc": "We work out what you need. You get the fixed price after the call."
+      },
+      "offer": {
+        "name": "Fixed-price offer",
+        "desc": "In writing, with scope, price and schedule."
+      },
+      "start": {
+        "name": "Start",
+        "desc": "We only start once everything is right for you."
+      }
+    }
   },
   "next": "Next",
   "back": "Back",
@@ -389,7 +472,8 @@ export const konfigurator = {
     "none": "none",
     "timing": "Start",
     "startOpen": "Individual date, still open",
-    "price": "Starting price",
+    "care": "Maintenance",
+    "price": "Project price",
     "weeks": "Time frame",
     "next": "Next step"
   }

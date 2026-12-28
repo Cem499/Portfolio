@@ -8,7 +8,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { chromium } from 'playwright-core'
-import { chf, estimate, features, pageTiers, siteTypes } from '../src/data/pricing.js'
+import { DEFAULTS, chf, estimate, features, pageTiers, siteTypes } from '../src/data/pricing.js'
 import { plans as carePlans } from '../src/data/maintenance.js'
 import { DIST, ROOT, chromiumPath, pagesToTest, parseArgs, printTable, serveDist, stubThirdParty } from './lib.mjs'
 
@@ -484,24 +484,26 @@ test('Legal: Scroll-nach-oben ab 400px, Reveal', async () => {
 // ── Configurator ─────────────────────────────────────────────────────────────
 
 const konfig = (page) => ({
-  price: () => page.evaluate(() => document.querySelector('.konfig-summary-main .konfig-sr').textContent),
+  // The figure of the sum, or "nach Gespräch" / "after a call".
+  price: () => page.evaluate(() => (document.querySelector('.konfig-price .konfig-sr') || document.querySelector('.konfig-price')).textContent),
   summary: () =>
     page.evaluate(() => ({
-      from: document.querySelector('.konfig-summary-main .konfig-from').textContent,
+      from: document.querySelector('.konfig-price .konfig-from')?.textContent,
       offer: document.querySelector('.konfig-offer').textContent,
       meta: document.querySelector('.konfig-meta').textContent.trim(),
+      care: document.querySelector('.konfig-care').innerText.trim(),
+      plan: [...document.querySelectorAll('.konfig-plan li')].map((li) => [...li.children].map((el) => el.textContent).join(' ')).join('|'),
     })),
+  lines: () => page.evaluate(() => [...document.querySelectorAll('.konfig-receipt-lines li')].map((li) => [...li.children].map((el) => el.textContent).join('=')).join('|')),
   tilePrices: () => page.evaluate(() => [...document.querySelectorAll('.konfig-step:not([hidden]) .konfig-tile-price')].map((el) => el.textContent)),
-  step: () => page.evaluate(() => [...document.querySelectorAll('.konfig-step')].findIndex((f) => !f.hidden) + 1 || (document.querySelector('.konfig-request') ? 5 : 0)),
-  tile: (value) => page.click(`label.konfig-tile:has(input[value="${value}"])`),
+  step: () => page.evaluate(() => [...document.querySelectorAll('.konfig-step')].findIndex((f) => !f.hidden) + 1 || (document.querySelector('.konfig-request') ? 6 : 0)),
+  tile: (value) => page.click(`.konfig-step:not([hidden]) label.konfig-tile:has(input[value="${value}"])`),
   next: async () => {
     await page.click('.konfig-next')
     await page.waitForTimeout(120)
   },
 })
 
-// The four entry prices are the only project prices of the configurator; besides them only
-// the care price (ab CHF 39) may appear.
 const ENTRY_PRICES = siteTypes.map((type) => chf(type.priceFrom))
 
 test('Konfigurator: Schritt 1 mit Einstiegspreisen und Wochen vorgerendert, noch ohne JavaScript', async () => {
@@ -517,12 +519,12 @@ test('Konfigurator: Schritt 1 mit Einstiegspreisen und Wochen vorgerendert, noch
   expect((await k.price()) === chf(defaults.priceFrom), await k.price())
   const sum = await k.summary()
   expect(
-    sum.from === 'Ab' && sum.offer === 'Ihr Festpreis-Angebot erhalten Sie innert 24 Stunden.' && sum.meta === `Dauer ca. ${defaults.weeks.min} – ${defaults.weeks.max} Wochen`,
+    sum.from === 'ab' && sum.offer === 'Ihr Festpreis-Angebot erhalten Sie innert 24 Stunden.' && sum.meta === `Dauer ca. ${defaults.weeks.min} – ${defaults.weeks.max} Wochen`,
     JSON.stringify(sum),
   )
   const notes = await s.page.evaluate(() => [...document.querySelectorAll('.konfig-notes li')].map((li) => li.textContent))
   expect(
-    notes[0] === 'Einstiegspreise. Den Festpreis erhalten Sie mit dem Angebot.' && notes.some((n) => n.includes('Drittanbieter-Kosten')) && notes.some((n) => n.includes('ab CHF 39 pro Monat')),
+    notes[0] === 'Ab-Preise. Den Festpreis erhalten Sie mit dem Angebot.' && notes.some((n) => n.includes('Drittanbieter-Kosten')) && notes.some((n) => n.includes('ab CHF 39 pro Monat')),
     notes.join(' | '),
   )
   const checked = await s.page.evaluate(() => document.querySelector('input[name=siteType]:checked').value)
@@ -549,51 +551,155 @@ test('Konfigurator vor Hydration: Auswahl bleibt, „Weiter“ wird nachgeholt',
   await s.close()
 })
 
-test('Konfigurator: Schritte 2 bis 4 ohne Preise, Wochen rechnen live, Einstiegspreis bleibt, Zusammenfassung stimmt', async () => {
+test('Konfigurator: Preis und Wochen rechnen mit, Wartung getrennt, Quittung stimmt', async () => {
   const s = await open()
   await goto(s.page, '/konfigurator/')
   const k = konfig(s.page)
   await k.next()
-  await k.tile('upTo10')
   let tiles = await k.tilePrices()
-  expect(tiles.join('|') === '+1 Woche|+2 Wochen|Zeitrahmen nach Gespräch', tiles.join('|'))
+  expect(tiles.join('|') === 'inbegriffen|ab CHF 790 · +1 Woche|nach Gespräch|nach Gespräch', tiles.join('|'))
+  await k.tile('upTo10')
   await k.next()
   tiles = await k.tilePrices()
-  expect(tiles.join('|') === '+1 Woche pro Sprache|+2–3 Wochen|+1 Woche|+1 Woche|+1 Woche', tiles.join('|'))
+  expect(tiles.join('|') === 'ab CHF 590 · +1 Woche, pro Sprache|nach Gespräch|ab CHF 490 · +1 Woche|ab CHF 490 · +1 Woche|ab CHF 390|ab CHF 490 · +1 Woche', tiles.join('|'))
   await k.tile('multilingual')
-  await k.tile('shop')
+  await k.tile('seo')
   await s.page.selectOption('#konfig-languages', '2')
   await s.page.waitForTimeout(100)
-  const expected = estimate({ siteType: 'business', pages: 'upTo10', features: ['multilingual', 'shop'], languages: '2' })
-  const one = estimate({ siteType: 'business', pages: 'upTo10', features: ['multilingual', 'shop'], languages: '1' })
-  expect(expected.weeks.max - one.weeks.max === 1 && expected.priceFrom === 2490 && one.priceFrom === 2490, 'Wochen pro Sprache, Preis fix')
-  expect((await k.price()) === "2'490", await k.price())
-  const meta = (await k.summary()).meta
-  expect(meta === `Dauer ca. ${expected.weeks.min} – ${expected.weeks.max} Wochen`, meta)
+  const expected = estimate({ ...DEFAULTS, pages: 'upTo10', features: ['multilingual', 'seo'], languages: '2' })
+  expect(expected.priceFrom === 2490 + 790 + 2 * 590 + 390 && (await k.price()) === chf(expected.priceFrom), await k.price())
+  let sum = await k.summary()
+  expect(sum.meta === `Dauer ca. ${expected.weeks.min} – ${expected.weeks.max} Wochen` && sum.plan === `Start Woche 1|Entwurf|Abnahme|online Woche ${expected.weeks.min} – ${expected.weeks.max}`, JSON.stringify(sum))
+  expect((await k.lines()) === "Firmenwebsite=CHF 2'490|6 bis 10 Seiten=CHF 790|Mehrsprachig (2 zusätzliche Sprachen)=CHF 1'180|SEO-Start=CHF 390", await k.lines())
+
+  await k.next()
+  tiles = await k.tilePrices()
+  expect(tiles.join('|') === carePlans.map((p) => `CHF ${p.monthly} pro Monat`).join('|'), tiles.join('|'))
+  const none = await s.page.evaluate(() => document.querySelector('input[name=care]:checked').value)
+  expect(none === 'none', none)
+  await k.tile(carePlans[1].id)
+  await s.page.waitForTimeout(100)
+  sum = await k.summary()
+  expect(sum.care.includes('Business') && sum.care.includes(`CHF ${carePlans[1].monthly} pro Monat`) && (await k.price()) === chf(expected.priceFrom), `Wartung verändert den Projektpreis: ${JSON.stringify(sum)}`)
+
   await k.next()
   expect((await k.tilePrices()).length === 0, 'Wunschtermin mit Preis- oder Wochenangabe')
   expect(!(await s.page.$('#konfig-start')), 'Datumsfeld schon vor „Individueller Termin“ sichtbar')
-  await k.tile('asap')
   await k.tile('date')
   await s.page.fill('#konfig-start', '2027-03-15')
   await s.page.waitForTimeout(100)
-  expect((await k.summary()).meta === meta && (await k.price()) === "2'490", 'Wunschtermin ändert Preis oder Wochen')
+  expect((await k.price()) === chf(expected.priceFrom) && (await s.page.evaluate(() => document.querySelector('.konfig-timing').textContent)) === 'Wunschtermin: 15. März 2027', 'Wunschtermin')
   await k.next()
-  expect((await k.step()) === 5, 'Schritt ' + (await k.step()))
-  const config = await s.page.evaluate(() => document.querySelector('.konfig-config').textContent)
-  const lines = [
-    'Seitentyp: Firmenwebsite',
-    'Umfang: 6 bis 10 Seiten',
-    'Funktionen: Mehrsprachig (2 zusätzliche Sprachen), Shop',
-    'Wunschtermin: 15. März 2027',
-    "Einstiegspreis: ab CHF 2'490",
-    `Zeitrahmen: ${expected.weeks.min} – ${expected.weeks.max} Wochen`,
-    'Nächster Schritt: Ihr Festpreis-Angebot erhalten Sie innert 24 Stunden.',
-  ]
-  expect(config === lines.join('\n'), config)
+  expect((await k.step()) === 6, 'Schritt ' + (await k.step()))
   const page = await s.page.evaluate(() => document.body.textContent)
   expect(!/express|zuschlag|surcharge|richtpreis/i.test(page), 'Express, Zuschlag oder Richtpreis noch sichtbar')
   await s.close()
+})
+
+test('Konfigurator: Shop, mehr als 10 Seiten und Individuell zeigen „nach Gespräch“ statt Zahl, ohne Zeitplan', async () => {
+  const s = await open()
+  const k = konfig(s.page)
+  for (const query of ['?typ=firmenwebsite&features=shop,cms', '?typ=firmenwebsite&pages=upTo20', '?typ=firmenwebsite&pages=over20', '?typ=individuell&features=booking']) {
+    await goto(s.page, '/konfigurator/' + query)
+    const sum = await k.summary()
+    expect((await k.price()) === 'nach Gespräch' && sum.plan === '' && sum.meta === 'Zeitrahmen nach Gespräch' && sum.offer.includes('Erstgespräch'), `${query} ${await k.price()} ${JSON.stringify(sum)}`)
+  }
+  // The platform may come with a booking already: no figure on any of its lines.
+  expect(!/CHF/.test(await k.lines()), await k.lines())
+  await s.close()
+})
+
+test('Konfigurator: geführter Einstieg wählt die Website-Art vor (Tastatur, fehlende Antwort, Abbrechen)', async () => {
+  const s = await open()
+  await goto(s.page, '/konfigurator/')
+  const k = konfig(s.page)
+  const type = () => s.page.evaluate(() => document.querySelector('input[name=siteType]:checked').value)
+  await s.page.focus('.konfig-step:not([hidden]) .konfig-hint .konfig-link')
+  await s.page.keyboard.press('Enter')
+  await s.page.waitForTimeout(150)
+  const focused = await s.page.evaluate(() => document.activeElement.className)
+  expect(focused.includes('konfig-guide'), 'Fokus: ' + focused)
+  await k.next()
+  const missing = await s.page.evaluate(() => ({ error: document.querySelector('.konfig-error').textContent, focus: document.activeElement.name }))
+  expect(missing.error === 'Bitte beantworten Sie alle drei Fragen.' && missing.focus === 'guide-goal', JSON.stringify(missing))
+  await k.tile('offer')
+  await k.tile('one')
+  await k.tile('no')
+  await k.next()
+  const hint = await s.page.evaluate(() => document.querySelector('.konfig-step:not([hidden]) .konfig-hint').textContent)
+  expect((await k.step()) === 1 && (await type()) === 'landingpage' && hint.startsWith('Unser Vorschlag: Landingpage.'), `${await type()} ${hint}`)
+  await k.tile('onepager')
+  await s.page.click('.konfig-step:not([hidden]) .konfig-hint .konfig-link')
+  await s.page.click('.konfig-back')
+  await s.page.waitForTimeout(150)
+  expect((await k.step()) === 1 && (await type()) === 'onepager', 'Abbrechen ändert die Auswahl: ' + (await type()))
+  await s.close()
+})
+
+test('Konfigurator: Auswahl steht in der Adresse, wird gemerkt, ein Link hat Vorrang', async () => {
+  const s = await open()
+  const k = konfig(s.page)
+  const type = () => s.page.evaluate(() => document.querySelector('input[name=siteType]:checked').value)
+  await goto(s.page, '/konfigurator/')
+  expect((await s.page.evaluate(() => localStorage.getItem('sindigital-konfigurator'))) === null, 'ohne Auswahl schon gespeichert')
+  await k.tile('onepager')
+  await k.next()
+  await k.next()
+  await k.tile('cms')
+  await s.page.waitForTimeout(100)
+  const search = await s.page.evaluate(() => location.search)
+  expect(search === '?typ=onepager&pages=single&features=cms&care=none&timing=soon', search)
+  const price = chf(estimate({ siteType: 'onepager', pages: 'single', features: ['cms'] }).priceFrom)
+  await goto(s.page, '/konfigurator/')
+  expect((await type()) === 'onepager' && (await k.price()) === price, `nicht geladen: ${await type()} ${await k.price()}`)
+  await goto(s.page, '/en/configurator/')
+  expect((await type()) === 'onepager' && (await k.price()) === price, 'nicht geladen (EN)')
+  await goto(s.page, '/konfigurator/?typ=landingpage')
+  expect((await type()) === 'landingpage' && (await k.price()) === '990', `Link ohne Vorrang: ${await type()} ${await k.price()}`)
+  await s.page.evaluate(() => localStorage.setItem('sindigital-konfigurator', '{kaputt'))
+  await goto(s.page, '/konfigurator/')
+  expect((await type()) === 'business' && s.messages.length === 0, 'kaputter Speicher: ' + s.messages.join())
+  await s.close()
+
+  // Storage refuses to read and write: the configurator still works. (Without any access to
+  // localStorage the EmailJS library already fails while loading.)
+  const blocked = await open()
+  await blocked.page.addInitScript(() => {
+    Storage.prototype.getItem = Storage.prototype.setItem = () => { throw new Error('blocked') }
+  })
+  await goto(blocked.page, '/konfigurator/')
+  await konfig(blocked.page).tile('landingpage')
+  expect((await konfig(blocked.page).price()) === '990' && blocked.messages.length === 0, blocked.messages.join())
+  await blocked.close()
+})
+
+test('Konfigurator: „Link kopieren“ und „Als PDF speichern“ (Druckansicht zeigt nur die Quittung)', async () => {
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 800 }]) {
+    const s = await open({ viewport })
+    await s.page.addInitScript(() => {
+      window.print = () => (window.__printed = true)
+      Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (text) => { if (window.__denied) throw new Error('denied'); window.__copied = text } } })
+    })
+    await goto(s.page, '/konfigurator/?typ=firmenwebsite&features=cms&care=basis')
+    for (let i = 0; i < 5; i++) await konfig(s.page).next()
+    const [copy, print] = await s.page.$$('.konfig-actions button')
+    await copy.click()
+    await s.page.waitForTimeout(100)
+    let r = await s.page.evaluate(() => ({ link: window.__copied, message: document.querySelector('.konfig-copy').textContent }))
+    expect(r.link === `${base}/konfigurator/?typ=firmenwebsite&pages=upTo5&features=cms&care=basis&timing=soon` && r.message === 'Link kopiert', JSON.stringify(r))
+    await s.page.evaluate(() => (window.__denied = true))
+    await copy.click()
+    await s.page.waitForTimeout(100)
+    r = await s.page.evaluate(() => document.querySelector('.konfig-copy-link')?.value)
+    expect(r?.includes('typ=firmenwebsite'), 'Link nach Fehler nicht sichtbar: ' + r)
+    await print.click()
+    expect(await s.page.evaluate(() => window.__printed), 'window.print nicht aufgerufen')
+    await s.page.emulateMedia({ media: 'print' })
+    const text = await s.page.evaluate(() => document.body.innerText)
+    expect(text.includes("CHF 2'490") && text.includes("2'980") && text.includes('CHF 39 pro Monat') && text.includes('Woche 1'), text)
+    expect(!/Impressum|Link kopieren|WAS KOSTET|E-Mail|Schritt/.test(text), 'Druckansicht zeigt mehr als die Quittung: ' + text)
+    await s.close()
+  }
 })
 
 test('Konfigurator: „Kostenloses Angebot anfordern“ schickt alle Auswahlen mit', async () => {
@@ -607,22 +713,29 @@ test('Konfigurator: „Kostenloses Angebot anfordern“ schickt alle Auswahlen m
   await k.next()
   await k.tile('cms')
   await k.next()
+  await k.tile('premium')
+  await k.next()
   await k.next()
   await s.page.waitForTimeout(300)
   const button = await s.page.evaluate(() => document.querySelector('#contactForm button[type="submit"]').textContent)
   expect(button === 'Kostenloses Angebot anfordern', button)
   await fillValid(s.page)
   await s.page.click('#contactForm button[type="submit"]')
-  await s.page.waitForFunction(() => document.getElementById('form-status').style.display === 'block')
-  const status = await s.page.evaluate(() => document.getElementById('form-status').textContent)
-  expect(status.startsWith('Vielen Dank'), status)
+  await s.page.waitForSelector('.konfig-sent')
+  await s.page.waitForTimeout(100)
+  const after = await s.page.evaluate(() => ({ text: document.querySelector('.konfig-sent').innerText, steps: [...document.querySelectorAll('.konfig-sent li strong')].map((el) => el.textContent).join('|'), form: !!document.getElementById('contactForm'), focus: document.activeElement.className }))
+  expect(
+    after.text.includes('Vielen Dank') && after.text.includes('So geht es weiter') && after.steps === 'Antwort innert 24 Stunden|Erstgespräch|Angebot zum Festpreis|Start' && !after.form && after.focus.includes('konfig-sent'),
+    JSON.stringify(after),
+  )
   const p = sent.payload?.template_params
   const lines = [
     'Seitentyp: Individuell / Plattform',
     'Umfang: Mehr als 20 Seiten',
-    'Funktionen: CMS',
+    'Funktionen: Redaktionssystem (CMS)',
+    'Wartung: Premium, CHF 129 pro Monat',
     'Wunschtermin: In den nächsten 1 bis 3 Monaten',
-    "Einstiegspreis: ab CHF 5'900",
+    'Projektpreis: nach Gespräch',
     'Zeitrahmen: Zeitrahmen nach Gespräch',
     'Nächster Schritt: Innert 24 Stunden melden wir uns für ein Erstgespräch. Den Festpreis erhalten Sie nach dem Gespräch.',
   ]
@@ -630,76 +743,77 @@ test('Konfigurator: „Kostenloses Angebot anfordern“ schickt alle Auswahlen m
   await s.close()
 })
 
-test('Konfigurator: ausser den vier Einstiegspreisen und „ab CHF 39“ kein CHF-Betrag (DE und EN, alle Schritte)', async () => {
-  const allowed = new Set([...ENTRY_PRICES, '39'])
+// Every amount on the page comes from the price list: entry prices, surcharges, care plans and
+// the sums estimate() yields. Nothing else may show up next to "CHF".
+test('Konfigurator: nur CHF-Beträge aus den Datendateien (DE und EN, alle Schritte)', async () => {
   const problems = []
   for (const url of ['/konfigurator/', '/en/configurator/']) {
-    const s = await open({ turnstile: { token: 'tok' } })
+    const s = await open()
     await goto(s.page, url)
     const k = konfig(s.page)
-    const seen = []
-    const collect = async () =>
-      seen.push(
-        // All steps, hidden ones included; the rolling digit strips (0–9 per digit, aria-hidden) are left out.
-        await s.page.evaluate(() => {
-          const body = document.body.cloneNode(true)
-          body.querySelectorAll('.konfig-num > [aria-hidden]').forEach((el) => el.remove())
-          return [document.title, ...[...document.querySelectorAll('meta[content]')].map((m) => m.content), body.textContent].join('\n')
-        }),
-      )
+    const allowed = new Set([...siteTypes, ...pageTiers, ...features].filter((item) => item.priceFrom).map((item) => chf(item.priceFrom)))
+    for (const plan of carePlans) allowed.add(chf(plan.monthly))
+    const check = async (choice) => {
+      const { priceFrom } = estimate({ ...DEFAULTS, ...choice })
+      const sums = new Set([...allowed, chf(4 * 590), ...(priceFrom === null ? [] : [chf(priceFrom)])])
+      const text = await s.page.evaluate(() => {
+        const body = document.body.cloneNode(true)
+        body.querySelectorAll('.konfig-num > [aria-hidden]').forEach((el) => el.remove())
+        // text nodes apart from each other, otherwise "CHF 990" and "1 – 2 Wochen" run together
+        const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT)
+        const texts = []
+        while (walker.nextNode()) texts.push(walker.currentNode.data)
+        return [document.title, ...[...document.querySelectorAll('meta[content]')].map((m) => m.content), ...texts].join('\n')
+      })
+      for (const m of text.matchAll(/CHF\s*(\d[\d'’]*)/g)) if (!sums.has(m[1].replace('’', "'"))) problems.push(`${url}: CHF ${m[1]}`)
+      if (/[{}]/.test(await s.page.evaluate(() => document.querySelector('.konfig').textContent))) problems.push(`${url}: Platzhalter sichtbar`)
+    }
     for (const type of siteTypes) {
       await k.tile(type.id)
-      await collect()
+      await check({ siteType: type.id, pages: type.includedPages === 1 ? 'single' : 'upTo5' })
     }
     await k.tile('business')
     await k.next()
-    for (const tier of ['upTo5', 'upTo10', 'upTo20', 'over20']) {
-      await k.tile(tier)
-      await collect()
+    for (const pages of ['upTo5', 'upTo20', 'over20', 'upTo10']) {
+      await k.tile(pages)
+      await check({ pages })
     }
     await k.next()
-    for (const feature of await s.page.evaluate(() => [...document.querySelectorAll('input[name=features]')].map((i) => i.value))) await k.tile(feature)
+    const chosen = features.filter((f) => !f.onRequest).map((f) => f.id)
+    for (const id of chosen) await k.tile(id)
     await s.page.selectOption('#konfig-languages', '4')
-    await collect()
-    await k.next()
-    await k.tile('date')
-    await collect()
-    await k.next()
-    await s.page.waitForTimeout(200)
-    await collect()
-    const text = seen.join('\n')
-    for (const m of text.matchAll(/CHF\s*(\d[\d'’]*)/g)) if (!allowed.has(m[1].replace('’', "'"))) problems.push(`${url}: CHF ${m[1]}`)
-    for (const m of text.matchAll(/CHF\s*39\b/g)) {
-      if (!/(ab|from)\s*$/i.test(text.slice(Math.max(0, m.index - 5), m.index))) problems.push(`${url}: CHF 39 ohne „ab“`)
-    }
+    await check({ pages: 'upTo10', features: chosen, languages: '4' })
     if (url.startsWith('/en/')) {
       const sum = await k.summary()
-      const button = await s.page.evaluate(() => document.querySelector('#contactForm button[type="submit"]').textContent)
-      if (sum.from !== 'From' || sum.offer !== 'You get your fixed-price offer within 24 hours.' || button !== 'Request a free offer') problems.push(`EN: ${JSON.stringify({ ...sum, button })}`)
+      if (sum.from !== 'from' || sum.offer !== 'You get your fixed-price offer within 24 hours.' || !sum.plan.startsWith('Start week 1|Draft|Acceptance|online')) problems.push(`EN: ${JSON.stringify(sum)}`)
     }
     await s.close()
   }
   expect(problems.length === 0, [...new Set(problems)].join(' | '))
 })
 
-// The price logic is gone, not hidden: no ranges and no feature prices in what is shipped.
-test('Konfigurator: keine Preisspannen und Feature-Preise in den Daten und im JavaScript-Bundle', async () => {
-  const leftovers = [...siteTypes, ...pageTiers, ...features].filter((item) => 'price' in item || 'maxPrice' in item).map((item) => item.id)
-  expect(leftovers.length === 0, 'Preise in pricing.js: ' + leftovers.join())
-  const OLD = /price:\s*\{\s*min:|maxPrice|\b(1990|3790|4490)\b/
-  const hits = []
-  const walk = (dir) => {
-    for (const name of fs.readdirSync(dir)) {
-      const file = path.join(dir, name)
-      if (fs.statSync(file).isDirectory()) walk(file)
-      else if (/\.(js|html)$/.test(name)) {
-        const m = OLD.exec(fs.readFileSync(file, 'utf8'))
-        if (m) hits.push(`${path.relative(DIST, file)}: ${m[0]}`)
-      }
+test('Konfigurator: 375 px und 1440 px ohne seitliches Scrollen, in jedem Schritt', async () => {
+  for (const width of [375, 1440]) {
+    const s = await open({ viewport: { width, height: 800 } })
+    await goto(s.page, '/konfigurator/')
+    const k = konfig(s.page)
+    if (width === 375) {
+      await s.page.evaluate(() => document.querySelector('.konfig-tiles').scrollIntoView({ behavior: 'instant' }))
+      await s.page.waitForTimeout(100)
+      const stuck = await s.page.evaluate(() => window.innerHeight - document.querySelector('.konfig-summary').getBoundingClientRect().bottom)
+      expect(Math.abs(stuck) < 1, `Preisleiste klebt nicht unten: ${stuck}`)
     }
+    const wide = () => s.page.evaluate(() => [...document.querySelectorAll('.konfig *')].filter((el) => el.checkVisibility() && el.getBoundingClientRect().right > document.documentElement.clientWidth + 0.5 && !el.closest('.konfig-digit, .konfig-sr')).map((el) => el.className))
+    await s.page.click('.konfig-step:not([hidden]) .konfig-hint .konfig-link')
+    expect((await wide()).length === 0, `${width} geführter Einstieg: ${await wide()}`)
+    await s.page.click('.konfig-back')
+    for (let step = 1; step <= 6; step++) {
+      expect((await k.step()) === step && (await wide()).length === 0, `${width} Schritt ${step}: ${await wide()}`)
+      if (step === 3) await k.tile('multilingual')
+      if (step < 6) await k.next()
+    }
+    await s.close()
   }
-  walk(DIST)
-  expect(hits.length === 0, hits.join(' | '))
 })
 
 test('Konfigurator: Tastatur (Pfeiltasten wählen, Enter geht weiter, Leertaste toggelt)', async () => {
@@ -708,6 +822,7 @@ test('Konfigurator: Tastatur (Pfeiltasten wählen, Enter geht weiter, Leertaste 
   const k = konfig(s.page)
   await s.page.focus('input[name=siteType]:checked')
   await s.page.keyboard.press('ArrowDown')
+  await s.page.waitForTimeout(50)
   const type = await s.page.evaluate(() => document.querySelector('input[name=siteType]:checked').value)
   expect(type === 'custom', type)
   await s.page.keyboard.press('Tab')
@@ -727,7 +842,7 @@ test('Konfigurator: Tastatur (Pfeiltasten wählen, Enter geht weiter, Leertaste 
   await s.page.keyboard.press('Space')
   const chosen = await s.page.evaluate(() => [...document.querySelectorAll('input[name=features]:checked')].map((i) => i.value).join())
   expect(chosen === 'multilingual', chosen)
-  expect((await k.price()) === "5'900", await k.price())
+  expect((await k.price()) === 'nach Gespräch', await k.price())
   await s.close()
 })
 
@@ -739,7 +854,7 @@ test('Konfigurator: Hinweis in Schritt 2 verlinkt die Firmenwebsite', async () =
   await k.next()
   const hint = await s.page.evaluate(() => document.querySelector('.konfig-step:not([hidden]) .konfig-hint')?.textContent)
   expect(hint === 'Mehr als eine Seite? Dann passt die Firmenwebsite.', hint)
-  await s.page.click('.konfig-hint .konfig-link')
+  await s.page.click('.konfig-step:not([hidden]) .konfig-hint .konfig-link')
   await s.page.waitForTimeout(150)
   const type = await s.page.evaluate(() => document.querySelector('input[name=siteType]:checked').value)
   expect((await k.step()) === 1 && type === 'business', `Schritt ${await k.step()}, Typ ${type}`)
@@ -1173,7 +1288,7 @@ test('Startseite → Konfigurator: Typ vorgewählt, Individuell mit Erstgespräc
   r = await s.page.evaluate(() => document.querySelector('input[name=siteType]:checked').value)
   const sum = await k.summary()
   expect(
-    r === 'custom' && (await k.price()) === "5'900" && sum.offer === 'We get in touch within 24 hours to arrange a first call. You get the fixed price after the call.',
+    r === 'custom' && (await k.price()) === 'after a call' && sum.offer === 'We get in touch within 24 hours to arrange a first call. You get the fixed price after the call.',
     `${r} ${JSON.stringify(sum)}`,
   )
   await s.close()

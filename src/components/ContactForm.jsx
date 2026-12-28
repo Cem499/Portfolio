@@ -57,8 +57,9 @@ function prefillFor(f, pkg) {
 
 // `texts` are the form labels (i18n home.contact.form). `configuration` is the summary the
 // project configurator hands over; it goes into its own template field and stays empty for
-// normal contact requests.
-export default function ContactForm({ texts: f, configuration = '' }) {
+// normal contact requests. `onSent` runs after a successful send (the configurator then shows
+// the next steps in place of the form).
+export default function ContactForm({ texts: f, configuration = '', onSent }) {
   // The page is prerendered: start from what a visitor may have typed before hydration.
   const [values, setValues] = useState(() => valuesFromDom('contactForm', EMPTY))
   const [status, setStatus] = useState({ visible: false, message: '', type: null })
@@ -146,6 +147,7 @@ export default function ContactForm({ texts: f, configuration = '' }) {
       showStatus('Vielen Dank! Ihre Nachricht wurde erfolgreich gesendet.', 'success')
       setValues(EMPTY)
       turnstileRef.current?.reset()
+      onSent?.()
     } catch (error) {
       console.error('Contact form error:', error)
       showStatus('Ein Fehler ist aufgetreten. Bitte versuchen Sie es später erneut.', 'error')

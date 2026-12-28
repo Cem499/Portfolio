@@ -176,7 +176,7 @@ export const home = {
       {
         "id": 6,
         "question": "Bietet Sin Digital auch SEO für Unternehmen in Zürich an?",
-        "answer": "Ja, jede Website von Sin Digital wird von Grund auf suchmaschinenoptimiert. Das umfasst technisches SEO, lokale Optimierung für Google Maps und Google Business, schnelle Ladezeiten, mobile Optimierung und strukturierte Daten. So wird Ihr Unternehmen in Zürich besser gefunden."
+        "answer": "Ja, jede Website von Sin Digital wird von Grund auf suchmaschinenoptimiert. Das umfasst technisches SEO, schnelle Ladezeiten, mobile Optimierung und strukturierte Daten. Keyword-Recherche, lokale Optimierung und Google Business gehören zum SEO-Start, den Sie im Konfigurator dazuwählen."
       },
       {
         "id": 7,
@@ -231,14 +231,14 @@ export const home = {
 export const konfigurator = {
   "meta": {
     "title": "Projekt-Konfigurator: Was kostet Ihre Website? | Sin Digital",
-    "description": "Seitentyp, Umfang, Funktionen und Wunschtermin wählen, Einstiegspreis und Zeitrahmen sehen und innert 24 Stunden ein kostenloses Festpreis-Angebot erhalten. Unverbindlich, ohne Anmeldung.",
+    "description": "Seitentyp, Umfang, Funktionen, Wartung und Wunschtermin wählen, Preis und Zeitrahmen sehen und innert 24 Stunden ein kostenloses Festpreis-Angebot erhalten. Unverbindlich, ohne Anmeldung.",
     "ogTitle": "Was kostet Ihre Website? Projekt-Konfigurator | Sin Digital"
   },
   "breadcrumb": "Konfigurator",
   "label": "Projekt-Konfigurator",
   "title1": "WAS KOSTET",
   "title2": "IHRE WEBSITE?",
-  "intro": "Vier Entscheidungen, ein Festpreis-Angebot. Wählen Sie Seitentyp, Umfang, Funktionen und Wunschtermin, Einstiegspreis und Zeitrahmen sehen Sie sofort. Am Ende geht die Konfiguration als Anfrage an uns, Ihr Festpreis-Angebot erhalten Sie innert 24 Stunden.",
+  "intro": "Fünf Entscheidungen, ein Festpreis-Angebot. Wählen Sie Seitentyp, Umfang, Funktionen, Wartung und Wunschtermin, Preis und Zeitrahmen rechnen sofort mit. Am Ende geht die Konfiguration als Anfrage an uns, Ihr Festpreis-Angebot erhalten Sie innert 24 Stunden.",
   "stepWord": "Schritt",
   "ofWord": "von",
   "steps": {
@@ -255,6 +255,11 @@ export const konfigurator = {
       "title": "Funktionen",
       "question": "Was soll die Website können?",
       "hint": "Mehrfachauswahl, alles optional."
+    },
+    "care": {
+      "title": "Wartung",
+      "question": "Wer kümmert sich danach?",
+      "hint": "Freiwillig und monatlich. Der Betrag kommt nicht zum Projektpreis dazu."
     },
     "timing": {
       "title": "Wunschtermin",
@@ -315,11 +320,11 @@ export const konfigurator = {
       "desc": "Termine oder Reservationen rund um die Uhr, ohne Anruf."
     },
     "cms": {
-      "name": "CMS",
+      "name": "Redaktionssystem (CMS)",
       "desc": "Texte und Bilder selbst pflegen, ohne Entwickler."
     },
     "seo": {
-      "name": "SEO-Paket",
+      "name": "SEO-Start",
       "desc": "Keyword-Recherche, lokale Optimierung und Google Business."
     },
     "branding": {
@@ -329,7 +334,7 @@ export const konfigurator = {
   },
   "languages": {
     "label": "Zusätzliche Sprachen",
-    "hint": "Neben der Hauptsprache. Die Dauer gilt pro Sprache.",
+    "hint": "Neben der Hauptsprache. Preis und Dauer gelten pro Sprache.",
     "one": "zusätzliche Sprache",
     "many": "zusätzliche Sprachen"
   },
@@ -366,13 +371,91 @@ export const konfigurator = {
     "week": "Woche",
     "weeks": "Wochen",
     "weeksOnRequest": "Zeitrahmen nach Gespräch",
+    "onRequest": "nach Gespräch",
+    "included": "inbegriffen",
     "perLanguage": "pro Sprache",
     "selection": "Ihre Auswahl",
     "notes": [
-      "Einstiegspreise. Den Festpreis erhalten Sie mit dem Angebot.",
+      "Ab-Preise. Den Festpreis erhalten Sie mit dem Angebot.",
       "Einmalpreise inklusive Einrichtung. Domain und andere Drittanbieter-Kosten weisen wir im Angebot separat aus.",
-      "Hosting und Wartung sind optional, ab CHF 39 pro Monat."
+      "Hosting und Wartung sind optional, ab CHF {carePrice} pro Monat."
     ]
+  },
+  "care": {
+    "none": {
+      "name": "Keine Wartung",
+      "desc": "Hosting, Updates und Backups liegen bei Ihnen."
+    },
+    "perMonth": "pro Monat"
+  },
+  "guide": {
+    "open": "Ich weiss nicht, was ich brauche",
+    "title": "Drei Fragen, ein Vorschlag",
+    "questions": {
+      "goal": {
+        "question": "Was soll die Website vor allem tun?",
+        "options": {
+          "offer": "Ein einzelnes Angebot bekannt machen, zum Beispiel eine Aktion, einen Kurs oder einen Anlass",
+          "company": "Zeigen, wer wir sind und was wir machen",
+          "tool": "Kunden sollen sich einloggen oder online etwas Eigenes erledigen (Portal, Web-App)"
+        }
+      },
+      "amount": {
+        "question": "Wie viel gibt es zu zeigen?",
+        "options": {
+          "one": "Das hat auf einer Seite Platz",
+          "several": "Mehrere Themen, die je eine eigene Seite brauchen"
+        }
+      },
+      "growth": {
+        "question": "Kommt später noch etwas dazu?",
+        "options": {
+          "no": "Nein, das bleibt etwa so",
+          "yes": "Ja, wir wollen ausbauen"
+        }
+      }
+    },
+    "submit": "Vorschlag anzeigen",
+    "cancel": "Selber wählen",
+    "missing": "Bitte beantworten Sie alle drei Fragen.",
+    "result": "Unser Vorschlag: {name}. Sie können jederzeit etwas anderes wählen."
+  },
+  "plan": {
+    "label": "Zeitplan",
+    "start": "Start",
+    "draft": "Entwurf",
+    "acceptance": "Abnahme",
+    "online": "online"
+  },
+  "receipt": {
+    "total": "Projektpreis",
+    "once": "einmalig",
+    "print": "Als PDF speichern",
+    "copy": "Link kopieren",
+    "copied": "Link kopiert",
+    "copyFailed": "Kopieren hat nicht geklappt. Hier ist der Link:"
+  },
+  "sent": {
+    "title": "So geht es weiter",
+    "thanks": "Vielen Dank! Ihre Nachricht wurde erfolgreich gesendet.",
+    "steps": {
+      "reply": {
+        "name": "Antwort innert 24 Stunden",
+        "desc": "Wir schauen Ihre Auswahl an und melden uns bei Ihnen."
+      },
+      "call": {
+        "name": "Erstgespräch",
+        "desc": "Wir klären, was Sie brauchen. Den Festpreis erhalten Sie nach dem Gespräch."
+      },
+      "offer": {
+        "name": "Angebot zum Festpreis",
+        "desc": "Schriftlich, mit Umfang, Preis und Zeitplan."
+      },
+      "start": {
+        "name": "Start",
+        "desc": "Erst wenn alles für Sie stimmt, starten wir."
+      }
+    }
   },
   "next": "Weiter",
   "back": "Zurück",
@@ -389,7 +472,8 @@ export const konfigurator = {
     "none": "keine",
     "timing": "Wunschtermin",
     "startOpen": "Individueller Termin, Datum offen",
-    "price": "Einstiegspreis",
+    "care": "Wartung",
+    "price": "Projektpreis",
     "weeks": "Zeitrahmen",
     "next": "Nächster Schritt"
   }

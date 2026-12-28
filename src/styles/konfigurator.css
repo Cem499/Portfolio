@@ -2,8 +2,10 @@
    native radio/checkbox inputs, the selected state comes from :checked (and .is-selected
    once React runs), the summary is prerendered with the default estimate. */
 
+/* clip, not hidden (.section): hidden makes a scroll container and the summary could not stick. */
 .konfig-section {
   padding-top: 2.5rem;
+  overflow: clip;
 }
 
 .konfig-header {
@@ -35,6 +37,7 @@
 .konfig-steps,
 .konfig-request {
   min-width: 0;
+  scroll-margin-top: calc(var(--nav-h) + 1.5rem);
 }
 
 /* ── Progress rail ─────────────────────────────────────────────────────── */
@@ -177,7 +180,7 @@
   border-radius: 2px;
 }
 
-/* Single fields below the tiles: additional languages (step 3), individual date (step 4). */
+/* Single fields below the tiles: additional languages (step 3), individual date (step 5). */
 .konfig-field {
   display: grid;
   gap: 0.45rem;
@@ -347,130 +350,307 @@
 
 /* ── Request step ──────────────────────────────────────────────────────── */
 
-.konfig-request {
-  scroll-margin-top: calc(var(--nav-h) + 1.5rem);
-}
-
 .konfig-request .konfig-question {
   margin-bottom: 1rem;
-}
-
-.konfig-config {
-  margin: 0 0 1.75rem;
-  padding: 1.1rem 1.25rem;
-  border: 1px solid var(--border-green);
-  border-left: 3px solid var(--green);
-  border-radius: 0 10px 10px 0;
-  background: rgba(193, 255, 114, 0.05);
-  font-family: inherit;
-  font-size: 0.88rem;
-  line-height: 1.7;
-  color: var(--white);
-  white-space: pre-line;
 }
 
 .konfig-request .konfig-back {
   margin-top: 1.5rem;
 }
 
-/* ── Summary ───────────────────────────────────────────────────────────── */
+/* Next steps after sending, in place of the form. */
+.konfig-thanks {
+  margin: 0 0 0.75rem;
+  color: var(--green);
+}
+
+.konfig-sent ol {
+  list-style: none;
+  counter-reset: next;
+  margin: 0;
+  padding: 0;
+}
+
+.konfig-sent li {
+  counter-increment: next;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  padding: 1.1rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.konfig-sent li::before {
+  content: counter(next);
+  grid-row: span 2;
+  color: var(--green);
+  font-weight: 800;
+}
+
+.konfig-sent li span {
+  color: var(--gray);
+  font-size: 0.9rem;
+}
+
+/* ── Guided start ──────────────────────────────────────────────────────── */
+
+.konfig-guide-question {
+  margin: 0 0 1.75rem;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.konfig-guide > .konfig-question {
+  margin-bottom: var(--konfig-block);
+}
+
+.konfig-guide-question legend {
+  margin-bottom: 0.75rem;
+  padding: 0;
+  font-weight: 700;
+}
+
+.konfig-guide-question .konfig-tile-name {
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.konfig-error {
+  color: #ff6464;
+  font-size: 0.85rem;
+}
+
+.konfig-error:empty {
+  display: none;
+}
+
+/* ── Summary: a receipt ────────────────────────────────────────────────── */
 
 .konfig-summary {
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 12px;
-  background: rgba(10, 10, 10, 0.92);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+  --slip: #121212;
+  background: var(--slip);
+  font-variant-numeric: tabular-nums;
 }
 
-.konfig-summary-main {
-  padding: 1.5rem;
+.konfig-receipt-lines {
+  padding: 1.5rem 1.5rem 0;
 }
 
-.konfig-details-title {
-  display: block;
-  margin-bottom: 0.6rem;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+.konfig-receipt-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0 0 0.9rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.3);
+  font-size: 0.85rem;
   color: var(--gray);
 }
 
+.konfig-receipt-head strong {
+  color: var(--white);
+}
+
+.konfig-receipt-lines ul {
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.konfig-receipt-lines li,
+.konfig-total,
+.konfig-care {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.konfig-receipt-lines li > :last-child,
+.konfig-care > :last-child:not(:first-child) {
+  flex: none;
+  color: var(--white);
+}
+
+.konfig-receipt-lines li > :first-child {
+  color: var(--gray);
+}
+
+.konfig-summary-main {
+  margin: 0.9rem 1.5rem 0;
+  padding: 0.9rem 0;
+  border-top: 1px dashed rgba(255, 255, 255, 0.3);
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.3);
+}
+
+.konfig-total {
+  flex-wrap: wrap;
+  column-gap: 0.5rem;
+}
+
+.konfig-total-label {
+  font-weight: 700;
+}
+
+.konfig-total-label small {
+  display: block;
+  color: var(--gray);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
 .konfig-price {
-  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-size: 1.6rem;
   font-weight: 900;
   line-height: 1.1;
   letter-spacing: -0.02em;
   color: var(--green);
-  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 .konfig-from,
 .konfig-currency {
-  font-size: 0.5em;
+  font-size: 0.55em;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
   color: var(--gray);
-  vertical-align: 0.35em;
 }
 
-.konfig-offer {
-  margin: 0.75rem 0 0;
-  font-size: 0.9rem;
-  font-weight: 700;
-  line-height: 1.5;
-  color: var(--white);
-}
-
-.konfig-meta {
-  margin: 0.6rem 0 0;
+.konfig-meta,
+.konfig-care {
+  margin: 0.5rem 0 0;
   font-size: 0.85rem;
-  line-height: 1.6;
+  line-height: 1.5;
   color: var(--gray);
 }
 
 .konfig-summary-details {
-  padding: 1.25rem 1.5rem 1.5rem;
-  border-top: 1px solid var(--border);
+  padding: 1.1rem 1.5rem 1.5rem;
 }
 
-.konfig-selection {
-  list-style: none;
-  margin: 0 0 1.25rem;
-  padding: 0;
-  display: grid;
-  gap: 0.55rem;
+.konfig-details-title {
+  display: block;
+  margin-bottom: 0.75rem;
   font-size: 0.85rem;
+  font-weight: 700;
 }
 
-.konfig-selection li {
+/* Schedule: four points on one line, weeks only where they are known. */
+.konfig-plan ol {
+  list-style: none;
   display: flex;
   justify-content: space-between;
-  gap: 1rem;
+  margin: 0 0 1.1rem;
+  padding: 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.konfig-plan li {
+  position: relative;
+  flex: 1 1 0;
+  padding-top: 1rem;
+}
+
+.konfig-plan li:last-child {
+  flex: 0 0 auto;
+}
+
+.konfig-plan li::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+.konfig-plan li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: calc(0.275rem - 1px);
+  left: 0.55rem;
+  right: 0;
+  height: 2px;
+  background: var(--green);
+  opacity: 0.4;
+}
+
+.konfig-plan li span {
+  display: block;
+}
+
+.konfig-plan li span + span {
   color: var(--gray);
 }
 
-.konfig-selection strong {
-  text-align: right;
-  color: var(--white);
-  font-weight: 600;
+.konfig-timing {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--gray);
+}
+
+.konfig-offer {
+  margin: 0.6rem 0 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.5;
 }
 
 .konfig-notes {
   list-style: none;
+  display: grid;
+  gap: 0.3rem;
   margin: 0;
   padding: 0;
-  display: grid;
-  gap: 0.4rem;
-  font-size: 0.78rem;
-  line-height: 1.6;
+  font-size: 0.75rem;
+  line-height: 1.5;
   color: var(--gray);
 }
 
-.konfig-notes li::before {
-  content: '— ';
+.konfig-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.1rem;
+}
+
+.konfig-actions .konfig-back {
+  flex: 1 1 auto;
+  padding: 0.65rem 0.9rem;
+  border-color: rgba(255, 255, 255, 0.25);
+  color: var(--white);
+  font-size: 0.8rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.konfig-copy {
+  margin: 0.6rem 0 0;
+  font-size: 0.8rem;
   color: var(--green);
+}
+
+.konfig-copy:empty {
+  display: none;
+}
+
+.konfig-copy-link {
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--white);
+  font: inherit;
+  font-size: 0.8rem;
 }
 
 /* ── Rolling digits ────────────────────────────────────────────────────── */
@@ -524,7 +704,7 @@
 
 @media (min-width: 900px) {
   .konfig {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 23rem);
     column-gap: 3rem;
   }
 
@@ -538,29 +718,41 @@
     grid-row: 1 / span 2;
     position: sticky;
     top: calc(var(--nav-h) + 1.5rem);
+    max-height: calc(100vh - var(--nav-h) - 3rem);
+    overflow-y: auto;
   }
 }
 
 @media (max-width: 899px) {
-  /* Compact bar that follows the visitor while choosing. */
-  .konfig-summary {
+  /* While choosing: only the sum, in a bar that follows the visitor. */
+  .konfig-summary:not(.is-final) {
     order: 3;
     position: sticky;
     bottom: 0;
     z-index: 5;
-    border-radius: 12px 12px 0 0;
+    box-shadow: 0 -10px 26px rgba(0, 0, 0, 0.5);
   }
 
-  .konfig-summary-main {
-    padding: 0.9rem 1.1rem 1rem;
-  }
-
-  .konfig-summary-details {
+  .konfig-summary:not(.is-final) .konfig-receipt-lines,
+  .konfig-summary:not(.is-final) .konfig-summary-details,
+  .konfig-summary:not(.is-final) .konfig-total-label small {
     display: none;
+  }
+
+  .konfig-summary:not(.is-final) .konfig-summary-main {
+    margin: 0;
+    padding: 0.8rem 1.1rem;
+    border-bottom: 0;
+  }
+
+  /* Request step: the whole receipt above the form, after sending below the next steps. */
+  .konfig-request:not(.konfig-sent) {
+    order: 1;
   }
 
   .konfig-progress li {
     flex: 0 0 auto;
+    gap: 0.4rem;
   }
 
   .konfig-progress li.is-current {
@@ -573,6 +765,16 @@
 
   .konfig-progress li.is-current .konfig-progress-title {
     display: inline;
+  }
+}
+
+/* Torn-off edge below the receipt, where it stands as a whole. */
+@media (min-width: 900px) {
+  .konfig-summary {
+    --tooth: 0.6rem;
+    padding-bottom: var(--tooth);
+    -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--tooth)) 100%;
+    mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--tooth)) 100%;
   }
 }
 
@@ -589,5 +791,77 @@
   .konfig-next {
     margin-left: 0;
     text-align: center;
+  }
+}
+
+/* ── Print: "Als PDF speichern" ────────────────────────────────────────── */
+
+/* Only the receipt, black on white. Narrow paper counts as a small screen, so the rules of
+   the bar above are undone here as well. */
+@media print {
+  @page {
+    margin: 18mm;
+  }
+
+  body,
+  .site-main,
+  .konfig-section {
+    padding: 0;
+    background: #fff;
+  }
+
+  body *:not(:has(.konfig-summary)):not(.konfig-summary, .konfig-summary *),
+  .konfig-actions,
+  .konfig-copy,
+  .konfig-copy-link,
+  .konfig-num [aria-hidden] {
+    display: none !important;
+  }
+
+  .konfig {
+    display: block;
+  }
+
+  .konfig-summary.konfig-summary {
+    position: static;
+    max-width: 24rem;
+    max-height: none;
+    margin: 0 auto;
+    overflow: visible;
+    background: none;
+    box-shadow: none;
+    -webkit-mask: none;
+    mask: none;
+  }
+
+  .konfig-summary.konfig-summary * {
+    color: #000 !important;
+    border-color: #000 !important;
+  }
+
+  .konfig-summary.konfig-summary .konfig-receipt-lines,
+  .konfig-summary.konfig-summary .konfig-summary-details,
+  .konfig-summary.konfig-summary small {
+    display: block;
+  }
+
+  .konfig-summary.konfig-summary .konfig-summary-main {
+    margin: 0.9rem 1.5rem 0;
+    padding: 0.9rem 0;
+    border-bottom: 1px dashed #000;
+  }
+
+  .konfig-plan li::before,
+  .konfig-plan li::after {
+    background: #000 !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .konfig-sr {
+    position: static;
+    width: auto;
+    height: auto;
+    clip: auto;
   }
 }

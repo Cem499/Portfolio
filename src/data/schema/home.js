@@ -309,7 +309,7 @@ const schema = [
         "name": "Bietet Sin Digital auch SEO für Unternehmen in Zürich an?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Ja, jede Website von Sin Digital wird von Grund auf suchmaschinenoptimiert. Das umfasst technisches SEO, lokale Optimierung für Google Maps und Google Business, schnelle Ladezeiten, mobile Optimierung und strukturierte Daten. So wird Ihr Unternehmen in Zürich besser gefunden."
+          "text": "Ja, jede Website von Sin Digital wird von Grund auf suchmaschinenoptimiert. Das umfasst technisches SEO, schnelle Ladezeiten, mobile Optimierung und strukturierte Daten. Keyword-Recherche, lokale Optimierung und Google Business gehören zum SEO-Start, den Sie im Konfigurator dazuwählen."
         }
       },
       {

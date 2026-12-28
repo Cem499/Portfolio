@@ -36,7 +36,7 @@ export default function Konfigurator({ lang }) {
               </h1>
               <p className="section-desc konfig-intro">{t.intro}</p>
             </header>
-            <Configurator t={t} formTexts={shared.contactForm} />
+            <Configurator lang={lang} t={t} careTexts={shared.care.plans} formTexts={shared.contactForm} />
           </div>
         </section>
       </main>
