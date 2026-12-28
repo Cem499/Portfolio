@@ -1,6 +1,7 @@
 import Seo from '../components/Seo.jsx'
-import { entryPrice } from '../data/pricing.js'
+import { entryPrice, weeksText } from '../data/pricing.js'
 import schema from '../data/schema/webentwicklung.js'
+import { konfigurator } from '../i18n/de.js'
 import '../styles/landing.css'
 import '../styles/landing-tech.css'
 
@@ -114,7 +115,7 @@ export default function Webentwicklung() {
           <ul>
             <li>
               <strong>Dienstleister:</strong>
-              {" Firmenwebsites mit Kontaktformular, Leistungsübersicht und lokaler SEO-Optimierung."}
+              {" Firmenwebsites mit Kontaktformular, Leistungsübersicht und technischer SEO-Basis."}
             </li>
             <li>
               <strong>Gastronomie:</strong>
@@ -158,7 +159,7 @@ export default function Webentwicklung() {
           </p>
           <h3>Wie lange dauert die Entwicklung?</h3>
           <p>
-            Eine Standard-Website ist in ca. 2 Wochen fertig. Web-Apps mit individueller Funktionalität können je nach Umfang 3-6 Wochen dauern.
+            {`Je nach Seitentyp: ${weeksText(konfigurator.siteTypes)}. Bei Web-Apps mit individueller Funktionalität klären wir die Dauer im Gespräch. Verbindlich ist die Frist im Angebot.`}
           </p>
           <h3>Was kostet Webentwicklung bei Sin Digital?</h3>
           <p>

@@ -26,7 +26,7 @@ export default function Agb() {
           <div className="legal-hero">
             <span className="legal-tag">{t("AGB", "T&C")}</span>
             <h1 className="legal-title">{t("Allgemeine Geschäftsbedingungen", "General Terms & Conditions")}</h1>
-            <p className="legal-subtitle">{t("Stand: Oktober 2026", "As of: October 2026")}</p>
+            <p className="legal-subtitle">{t("Stand: Dezember 2026", "As of: December 2026")}</p>
           </div>
           <nav className="toc" aria-label="Inhaltsverzeichnis">
             <a href="#leistungsumfang" className="toc-link">{t("1. Leistungsumfang", "1. Scope of Services")}</a>
@@ -346,7 +346,7 @@ export default function Agb() {
               </p>
               <h3>{t("Entwicklungszeit & Lieferung", "Development Time & Delivery")}</h3>
               <p>
-                {t("Die Entwicklung beginnt nach Eingang der Anzahlung und dauert bis zu 15 Arbeitstage. Der Auftragnehmer informiert rechtzeitig über den Fertigstellungstermin.", "Development begins upon receipt of the deposit and takes up to 15 working days. The contractor will notify the client of the completion date in good time.")}
+                {t("Die Entwicklung beginnt nach Eingang der Anzahlung und dauert maximal die im Angebot genannte Frist. Der Auftragnehmer informiert rechtzeitig über den Fertigstellungstermin.", "Development begins upon receipt of the deposit and takes no longer than the period stated in the offer. The contractor will notify the client of the completion date in good time.")}
               </p>
               <h3>{t("Änderungswünsche", "Change Requests")}</h3>
               <ul>

@@ -1,5 +1,7 @@
 import Seo from '../components/Seo.jsx'
+import { featurePrice, weeksRange, weeksText } from '../data/pricing.js'
 import schema from '../data/schema/website.js'
+import { konfigurator } from '../i18n/de.js'
 import '../styles/landing.css'
 
 // website-zuerich.html: SEO-Landingpage, nur Deutsch, ohne JavaScript ausgeliefert.
@@ -8,7 +10,7 @@ export default function Website() {
     <>
       <Seo htmlAttributes={{ lang: 'de-CH' }} jsonLd={schema}>
         <title>{"Website Zürich erstellen lassen | Professionell ab CHF 990 | Sin Digital"}</title>
-        <meta name="description" content="Website in Zürich erstellen lassen: professionell, schnell und auf Ihr Unternehmen zugeschnitten. Sin Digital begleitet Sie von Strategie bis Livegang. Fertig in 2 Wochen ab CHF 990." />
+        <meta name="description" content={`Website in Zürich erstellen lassen: professionell, schnell und auf Ihr Unternehmen zugeschnitten. Sin Digital begleitet Sie von Strategie bis Livegang. Landingpage in ${weeksRange('landingpage')} Wochen, ab CHF 990.`} />
         <meta name="keywords" content="Website Zürich, Website erstellen Zürich, Website erstellen lassen Zürich, Firmenwebsite Zürich, KMU Website Zürich, Webagentur Zürich, Homepage Zürich, Homepage erstellen lassen Zürich, Unternehmenswebsite Zürich" />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
         <meta name="geo.region" content="CH-ZH" />
@@ -22,7 +24,7 @@ export default function Website() {
         <link rel="manifest" href="/manifest.json" />
         <meta property="og:type" content="website" />
         <meta property="og:title" content="Website Zürich erstellen lassen | Professionell ab CHF 990 | Sin Digital" />
-        <meta property="og:description" content="Firmenwebsite in Zürich professionell umsetzen lassen. Design, Technik und SEO aus einer Hand. In 2 Wochen online." />
+        <meta property="og:description" content={`Firmenwebsite in Zürich professionell umsetzen lassen. Design, Technik und SEO aus einer Hand. In ${weeksRange('business')} Wochen online.`} />
         <meta property="og:url" content="https://www.sin-digital.com/website-zuerich.html" />
         <meta property="og:image" content="https://www.sin-digital.com/assets/ICON-Logo_Sin-Digital.webp" />
         <meta property="og:image:width" content="1200" />
@@ -46,7 +48,7 @@ export default function Website() {
         <p className="lead">
           {"Sie möchten eine "}
           <strong>Website in Zürich erstellen lassen</strong>
-          ? Sin Digital begleitet Sie von der ersten Idee bis zum Livegang. Professionelles Design, saubere Technik, SEO-Basis, alles aus einer Hand, fertig in 2 Wochen.
+          ? Sin Digital begleitet Sie von der ersten Idee bis zum Livegang. Professionelles Design, saubere Technik, SEO-Basis, alles aus einer Hand.
         </p>
         <div className="card">
           <h2>Warum eine professionelle Website für Ihr Unternehmen in Zürich?</h2>
@@ -69,8 +71,8 @@ export default function Website() {
               {" Schnell, sicher und zuverlässig, keine Billig-Templates."}
             </li>
             <li>
-              <strong>SEO-Basis für lokale Sichtbarkeit:</strong>
-              {" Meta-Tags, strukturierte Daten, schnelle Ladezeiten und lokale Optimierung für Zürich."}
+              <strong>Technische SEO-Basis:</strong>
+              {" Saubere Struktur, Meta-Tags, strukturierte Daten und schnelle Ladezeiten."}
             </li>
             <li>
               <strong>Kontaktformular & Google Maps:</strong>
@@ -146,10 +148,10 @@ export default function Website() {
             Im Grunde nur eine Idee. Sin Digital übernimmt alles, vom Konzept über Design und Entwicklung bis zu Texten und SEO. Hosting und Wartung übernehmen wir auf Wunsch, optional ab CHF 39 / Monat: <a href="/wartung/">Wartungspläne</a>.
           </p>
           <h3>Wie schnell ist meine Website online?</h3>
-          <p>In der Regel in ca. 2 Wochen. Bei umfangreicheren Projekten planen wir entsprechend mehr Zeit ein.</p>
+          <p>{`Je nach Seitentyp: ${weeksText(konfigurator.siteTypes)}. Verbindlich ist die Frist im Angebot.`}</p>
           <h3>Bekomme ich SEO, wenn ich eine Website erstellen lasse?</h3>
           <p>
-            Ja. Jede Website von Sin Digital enthält eine solide SEO-Basis für lokale Sichtbarkeit in Zürich und der Schweiz.
+            Ja. Jede Website von Sin Digital enthält eine technische SEO-Basis. {`Keyword-Recherche, lokale Optimierung und Google Business gibt es als SEO-Start ab CHF ${featurePrice('seo')}.`}
           </p>
           <h3>Kann ich die Website später erweitern?</h3>
           <p>

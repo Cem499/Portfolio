@@ -1,6 +1,6 @@
 // JSON-LD von webdesign-zuerich.html, 1:1 aus dem Original übernommen.
 import { konfigurator } from '../../i18n/de.js'
-import { entryPricesText } from '../pricing.js'
+import { entryPricesText, weeksText } from '../pricing.js'
 
 const schema = [
   {
@@ -38,7 +38,7 @@ const schema = [
         "name": "Wie lange dauert ein Webdesign-Projekt in Zürich?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Ein typisches Webdesign-Projekt bei Sin Digital ist in ca. 2 Wochen fertig. Das umfasst Analyse, Designkonzept, Entwicklung und Livegang. Bei komplexeren Projekten planen wir entsprechend mehr Zeit ein."
+          "text": `Das hängt vom Seitentyp ab: ${weeksText(konfigurator.siteTypes)}. Bei komplexeren Projekten planen wir entsprechend mehr Zeit ein. Verbindlich ist die Frist im Angebot.`
         }
       },
       {
@@ -54,7 +54,7 @@ const schema = [
         "name": "Ist SEO im Webdesign von Sin Digital enthalten?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Ja. Jede Website von Sin Digital wird mit einer soliden SEO-Basis erstellt: saubere Seitenstruktur, Meta-Tags, strukturierte Daten, schnelle Ladezeiten und lokale Optimierung für Zürich. So wird Ihr Unternehmen besser gefunden."
+          "text": "Ja. Jede Website von Sin Digital wird mit einer soliden SEO-Basis erstellt: saubere Seitenstruktur, Meta-Tags, strukturierte Daten und schnelle Ladezeiten. Keyword-Recherche, lokale Optimierung und Google Business gehören zum SEO-Start, den Sie dazuwählen können."
         }
       },
       {

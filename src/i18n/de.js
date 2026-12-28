@@ -1,6 +1,8 @@
 // Texte (Deutsch). `shared` gilt für alle Seiten, die anderen Exporte je für eine Seite.
 // Startseiten-Texte 1:1 aus den data-de-Attributen von Portfolio/index.html übernommen.
 
+import { weeksRange } from '../data/pricing.js'
+
 export const shared = {
   "skipLink": "Zum Inhalt springen",
   "nav": {
@@ -17,7 +19,8 @@ export const shared = {
     "imprint": "Impressum",
     "privacy": "Datenschutz",
     "terms": "AGB",
-    "websiteCheck": "Website-Check"
+    "websiteCheck": "Website-Check",
+    "guides": "Ratgeber"
   },
   "pendingSubmitHint": "Einen Moment bitte, das Formular wird vorbereitet …",
   "mobileBar": {
@@ -71,11 +74,11 @@ export const shared = {
 export const home = {
   "meta": {
     "title": "Digitalagentur Zürich | Webdesign & Webentwicklung für KMU | Sin Digital",
-    "description": "Sin Digital, Ihre Digitalagentur in Zürich. Webdesign, Webentwicklung & SEO für KMU ab CHF 990. ✓ Fertig in 2 Wochen ✓ Hosting und Wartung optional ab CHF 39 / Monat ✓ Jetzt kostenlos anfragen!",
+    "description": `Sin Digital, Ihre Digitalagentur in Zürich. Webdesign, Webentwicklung & SEO für KMU ab CHF 990. ✓ Landingpage in ${weeksRange('landingpage')} Wochen ✓ Hosting und Wartung optional ab CHF 39 / Monat ✓ Jetzt kostenlos anfragen!`,
     "ogTitle": "Digitalagentur Zürich | Webdesign & Webentwicklung | Sin Digital",
-    "ogDescription": "Sin Digital, Ihre Digitalagentur in Zürich. Professionelle Websites ab CHF 990. ✓ Fertig in 2 Wochen ✓ SEO inklusive. Webagentur für KMU, Startups & Firmen.",
+    "ogDescription": `Sin Digital, Ihre Digitalagentur in Zürich. Professionelle Websites ab CHF 990. ✓ Landingpage in ${weeksRange('landingpage')} Wochen ✓ Technisches SEO inklusive. Webagentur für KMU, Startups & Firmen.`,
     "twitterTitle": "Digitalagentur Zürich | Webdesign & Webentwicklung | Sin Digital",
-    "twitterDescription": "Sin Digital, Digitalagentur & Webagentur Zürich. Professionelle Websites ab CHF 990. Fertig in 2 Wochen. Jetzt anfragen!"
+    "twitterDescription": `Sin Digital, Digitalagentur & Webagentur Zürich. Professionelle Websites ab CHF 990. Landingpage in ${weeksRange('landingpage')} Wochen. Jetzt anfragen!`
   },
   "hero": {
     "eyebrow": "Sin Digital, Webagentur in Zürich",
@@ -101,7 +104,8 @@ export const home = {
       "SEO Agentur Zürich",
       "Webentwicklung Zürich",
       "Digitale Agentur Zürich",
-      "Webagentur Zürich"
+      "Webagentur Zürich",
+      "Webdesign Zürcher Unterland"
     ]
   },
   "team": {
@@ -185,7 +189,7 @@ export const home = {
       {
         "id": 2,
         "question": "Wie lange dauert ein Webdesign-Projekt bei Sin Digital?",
-        "answer": "Grundsätzlich starten wir innerhalb von 2 Wochen, je nach Umfang und Wunsch kann die Gesamtdauer natürlich individuell variieren. Sin Digital nimmt sich die Zeit, die Ihr Projekt wirklich verdient."
+        "answer": `Grundsätzlich starten wir innerhalb von 2 Wochen. Eine Landingpage dauert dann ca. ${weeksRange('landingpage')} Wochen, ein Onepager ${weeksRange('onepager')} Wochen und eine Firmenwebsite ${weeksRange('business')} Wochen, Zusatzfunktionen kommen dazu. Verbindlich ist die Frist im Angebot.`
       },
       {
         "id": 6,
@@ -953,4 +957,26 @@ export const wartung = {
       "a": "Monatlich oder jährlich per Rechnung, bezahlt per Banküberweisung oder TWINT. Bei jährlicher Abrechnung zahlen Sie 10 statt 12 Monate."
     }
   ]
+}
+
+// Texte der Artikel selbst: src/data/articles.js.
+export const ratgeber = {
+  "metaTitle": "Ratgeber: Website planen, Kosten, Baukasten | Sin Digital",
+  "breadcrumb": "Ratgeber",
+  "title": "Ratgeber",
+  "lead": "Was Sie wissen sollten, bevor Sie eine Website in Auftrag geben oder selbst bauen. Mit unseren eigenen Preisen, gerechnet statt geschätzt.",
+  "contact": "Kontakt aufnehmen"
+}
+
+export const links = {
+  "title": "Links | Sin Digital",
+  "description": "Projekte, Konfigurator, Website-Check und Kontakt von Sin Digital auf einen Blick.",
+  "heading": "Websites für KMU, Vereine und neue Marken.",
+  "otherLanguage": "English",
+  "items": {
+    "projects": { "name": "Projekte", "desc": "Websites, die wir gebaut haben" },
+    "configurator": { "name": "Konfigurator", "desc": "Preis und Dauer Ihrer Website berechnen" },
+    "websiteCheck": { "name": "Website-Check", "desc": "Ihre Website kostenlos messen" },
+    "contact": { "name": "Kontakt", "desc": "Projekt anfragen" }
+  }
 }

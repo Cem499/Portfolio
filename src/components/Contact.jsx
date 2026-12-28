@@ -1,10 +1,9 @@
+import { contact } from '../data/contact.js'
 import { contactAnchor, packages } from '../data/packages.js'
 import useReveal, { revealClass } from '../hooks/useReveal.js'
 import ContactForm from './ContactForm.jsx'
 import Footer from './Footer.jsx'
 import SectionHead from './SectionHead.jsx'
-
-const MAPS_URL = 'https://www.google.com/maps/place/Sin+Digital/@47.4009377,8.4082974,10.9z/data=!4m8!3m7!1s0xfb5425956d5fd7:0x5a64c84bb9485552!8m2!3d47.3774417!4d8.5367356!9m1!1b1!16s%2Fg%2F11z1yv_130?entry=ttu&g_ep=EgoyMDI2MDMwNS4wIKXMDSoASAFQAw%3D%3D'
 
 export default function Contact({ t, shared, lang }) {
   const c = t.contact
@@ -52,7 +51,7 @@ export default function Contact({ t, shared, lang }) {
               </svg>
               <div>
                 <p className="detail-label">{c.phoneLabel}</p>
-                <a href="tel:+41783187887" itemProp="telephone">+41 78 318 78 87</a>
+                <a href={contact.phone.href} itemProp="telephone">{contact.phone.text}</a>
               </div>
             </div>
 
@@ -63,14 +62,14 @@ export default function Contact({ t, shared, lang }) {
               </svg>
               <div>
                 <p className="detail-label">{c.emailLabel}</p>
-                <a href="mailto:info@sin-digital.com" itemProp="email">info@sin-digital.com</a>
+                <a href={contact.email.href} itemProp="email">{contact.email.text}</a>
               </div>
             </div>
 
             <div className="social-section">
               <p className="detail-label">{c.followLabel}</p>
               <nav className="social-links" aria-label="Sin Digital Social Media Links">
-                <a href="https://www.instagram.com/sindigitalarchitects/" className="social-link" title="Sin Digital auf Instagram" rel="noopener noreferrer me" target="_blank" aria-label="Sin Digital auf Instagram">
+                <a href={contact.instagram} className="social-link" title="Sin Digital auf Instagram" rel="noopener noreferrer me" target="_blank" aria-label="Sin Digital auf Instagram">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                     <rect x="2" y="2" width="20" height="20" rx="5"></rect>
                     <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
@@ -78,13 +77,13 @@ export default function Contact({ t, shared, lang }) {
                   </svg>
                 </a>
                 {' '}
-                <a href="https://www.tiktok.com/@sindigitalarchitects?_r=1&_t=ZG-94KWF34B13R" className="social-link" title="Sin Digital auf TikTok" rel="noopener noreferrer me" target="_blank" aria-label="Sin Digital auf TikTok">
+                <a href={contact.tiktok} className="social-link" title="Sin Digital auf TikTok" rel="noopener noreferrer me" target="_blank" aria-label="Sin Digital auf TikTok">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M16.6 5.82c1.15.82 2.49 1.3 3.89 1.38v2.74a8.63 8.63 0 0 1-3.89-.93v5.62a6.16 6.16 0 1 1-6.16-6.16c.32 0 .64.03.95.08v2.79a3.33 3.33 0 1 0 2.37 3.19V3.5h2.84v2.32Z"></path>
                   </svg>
                 </a>
                 {' '}
-                <a href={MAPS_URL} className="social-link" title="Sin Digital auf Google Maps" rel="noopener noreferrer" target="_blank" aria-label="Sin Digital auf Google Maps">
+                <a href={contact.maps} className="social-link" title="Sin Digital auf Google Maps" rel="noopener noreferrer" target="_blank" aria-label="Sin Digital auf Google Maps">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                     <path d="M12 21s-6-4.35-6-10a6 6 0 1 1 12 0c0 5.65-6 10-6 10Z"></path>
                     <circle cx="12" cy="11" r="2.5"></circle>

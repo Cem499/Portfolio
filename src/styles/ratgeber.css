@@ -1,0 +1,249 @@
+/* Text pages: guide overview, guide articles, builder comparison, Zürcher Unterland. */
+
+.art {
+  padding-top: 2.5rem;
+}
+
+.art-head {
+  max-width: 46rem;
+  margin-bottom: 3rem;
+}
+
+.art-title {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.1rem, 5vw, 3.6rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.art-lead {
+  max-width: 42rem;
+  color: #d1d5db;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.art-date {
+  margin-top: 1rem;
+  color: var(--gray);
+  font-size: 0.82rem;
+}
+
+/* Heading on the left, text on the right; one column on phones and tablets. */
+.art-block {
+  padding: 2.25rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.art-block h2 {
+  max-width: 24rem;
+  margin: 0 0 1.1rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.art-body {
+  display: grid;
+  gap: 1.1rem;
+  min-width: 0;
+  color: #d1d5db;
+  line-height: 1.75;
+}
+
+.art-body > p,
+.art-body > ul:not(.art-links),
+.art-body > ol {
+  max-width: 42rem;
+}
+
+.art-body > ul:not(.art-links),
+.art-body > ol {
+  display: grid;
+  gap: 0.6rem;
+  padding-left: 1.25rem;
+}
+
+.art-body li::marker {
+  color: var(--green);
+}
+
+.art-body a,
+.art-cta-actions a:not(.btn-primary) {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.art-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.art-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* ── Tables ────────────────────────────────────────────────────────────── */
+
+.art-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.art-table th,
+.art-table td {
+  padding: 0.85rem 1.25rem 0.85rem 0;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.art-table thead > tr > * {
+  padding-top: 0;
+}
+
+.art-table thead th {
+  color: var(--gray);
+  font-weight: 600;
+}
+
+.art-table tbody th {
+  color: var(--white);
+  font-weight: 700;
+}
+
+@media (max-width: 767px) {
+  .art-table,
+  .art-table tbody,
+  .art-table tr,
+  .art-table th {
+    display: block;
+  }
+
+  .art-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .art-table tr {
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .art-table th,
+  .art-table td {
+    padding: 0.2rem 0;
+    border: 0;
+  }
+
+  .art-table tbody th {
+    font-size: 1rem;
+  }
+
+  .art-table td {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .art-table td::before {
+    content: attr(data-label);
+    color: var(--gray);
+  }
+}
+
+@media (min-width: 1000px) {
+  .art-block {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+    gap: 3rem;
+  }
+}
+
+/* ── Overview ──────────────────────────────────────────────────────────── */
+
+.art-list {
+  list-style: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.art-list li {
+  position: relative;
+  padding: 1.75rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.art-list h2 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.3rem, 2.6vw, 1.9rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.art-list a {
+  color: var(--white);
+}
+
+.art-list a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.art-list li:hover a {
+  color: var(--green);
+}
+
+.art-list p {
+  color: var(--gray);
+}
+
+/* ── Closing link to the configurator ──────────────────────────────────── */
+
+.art-cta {
+  margin-top: 1rem;
+  padding: 2rem;
+  border: 1px solid var(--border-green);
+  border-radius: 12px;
+}
+
+.art-cta h2 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.3rem, 2.4vw, 1.8rem);
+  font-weight: 800;
+}
+
+.art-cta p {
+  margin: 0 0 1.5rem;
+  color: var(--gray);
+  line-height: 1.7;
+}
+
+.art-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+@media (max-width: 767px) {
+  .art-cta {
+    padding: 1.5rem;
+  }
+}

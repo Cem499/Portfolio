@@ -69,6 +69,9 @@ Alle vier sind öffentliche Client-Keys (sie standen vorher im HTML) und werden 
 | `/en/configurator/` | `en/configurator/index.html` | Projekt-Konfigurator Englisch |
 | `/projekte/`, `/projekte/<slug>/` | `projekte/index.html`, `projekte/<slug>/index.html` | Case Studies Deutsch, ohne React (nur Inline-Script für den Slider) |
 | `/en/projects/`, `/en/projects/<slug>/` | `en/projects/…` | Case Studies Englisch |
+| `/ratgeber/`, `/ratgeber/<artikel>/`, `/baukasten-vergleich/`, `/webdesign-zuercher-unterland/` | gleichnamig, `index.html` | Textseiten Deutsch, ohne React |
+| `/en/guides/`, `/en/guides/<article>/`, `/en/website-builder-comparison/`, `/en/web-design-zuercher-unterland/` | gleichnamig, `index.html` | Textseiten Englisch |
+| `/links/`, `/en/links/` | gleichnamig, `index.html` | Linkseite für Instagram und TikTok, `noindex`, nicht in der Sitemap |
 | `/agb.html`, `/datenschutz.html`, `/impressum.html` | gleichnamig | Legal-Seiten, vorgerendert Deutsch, DE/EN per localStorage |
 | `/webdesign-zuerich.html`, `/website-zuerich.html`, `/guenstige-website-zuerich.html`, `/webentwicklung-zuerich.html`, `/seo-agentur-zuerich.html` | gleichnamig | SEO-Landingpages, nur Deutsch, ohne JS |
 | `/404.html` | `404.html` | Fehlerseite, ohne JS |
@@ -174,6 +177,23 @@ misst `www.sin-digital.com` live. Auf der Seite stehen keine festen Messwerte.
   `#verguetung`, `#eigentum` und `#hosting`. Ändern sich diese Ziffern, die Texte in `i18n` mitziehen.
 - **Handy-Leiste** (`MobileBar.jsx`): Startseite, Projekte und Wartung, unter 768 px. Kleines
   Inline-Script ohne React; verschwindet über Seitenkopf, Kontakt, Anfrage-Kasten und Fusszeile.
+
+## Ratgeber, Vergleich und Unterland
+
+Alle Textseiten kommen aus `src/data/articles.js` (Texte DE und EN), ihre Adressen aus
+`src/data/articlePaths.js`. `Artikel.jsx` zeigt eine Seite, `Ratgeber.jsx` die Übersicht (alle mit `teaser`).
+
+- **Neuer Artikel:** Adresse in `articlePaths.js`, Eintrag in `articles.js`. Routen, Sitemap und Tests folgen daraus.
+- **Eigene Preise und Dauer** kommen aus `pricing.js` und `maintenance.js`, die Beispiele rechnet `estimate()`.
+- **Angaben zu Wix und Jimdo:** `src/data/builders.js`, nur von deren eigenen Seiten. Vor einem Deploy
+  prüfen und `checked` anpassen; das Datum steht auf der Vergleichsseite.
+- **`/links/`:** Telefon, Mail und Profile aus `src/data/contact.js`, wie im Kontaktbereich.
+
+## Seitenwechsel und Menü ohne React
+
+- `@view-transition` in `global.css`, `landing.css` und `notfound.css` blendet Seiten weich über.
+  Bei `prefers-reduced-motion` und in Browsern ohne Unterstützung passiert nichts.
+- Seiten mit `js: false` öffnen das Handy-Menü über ein Inline-Script (`STATIC_MENU` in `vite.config.js`).
 
 ## Wartung & Hosting
 

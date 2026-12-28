@@ -351,6 +351,11 @@ export default function Datenschutz() {
                 {"Zum Schutz vor Spam nutzen wir Cloudflare Turnstile (Cloudflare Inc., USA). Datenschutz: "}
                 <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">cloudflare.com/privacypolicy</a>
               </p>
+              <h3>{t("Google PageSpeed Insights (Website-Check)", "Google PageSpeed Insights (Website Check)")}</h3>
+              <p>
+                {t("Wenn Sie den Website-Check starten, sendet Ihr Browser die eingegebene Website-Adresse direkt an die PageSpeed-Insights-Schnittstelle von Google. Google erhält dabei auch technische Daten wie Ihre IP-Adresse. Wir speichern weder die Adresse noch das Ergebnis. Datenschutzerklärung: ", "When you start the website check, your browser sends the website address you entered directly to Google's PageSpeed Insights interface. Google also receives technical data such as your IP address. We store neither the address nor the result. Privacy policy: ")}
+                <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>
+              </p>
               <h3>{t("Google Fonts", "Google Fonts")}</h3>
               <p>
                 {t("Diese Website verwendet keine Google Fonts. Alle Schriftarten werden lokal oder über Systemschriften geladen, um eine Datenübertragung an Google-Server zu vermeiden.", "This website does not use Google Fonts. All fonts are loaded locally or via system fonts to avoid data transmission to Google servers.")}

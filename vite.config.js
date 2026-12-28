@@ -21,6 +21,23 @@ const sharedTexts = { de: deShared, en: enShared }
 // ?lang=de is dropped because "/" is German anyway.
 const LANG_REDIRECT = `<script>(function () { var p = new URLSearchParams(location.search), l = p.get('lang'); if (l === 'en') { location.replace('/en/' + location.hash); } else if (l === 'de') { p.delete('lang'); var q = p.toString(); history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash); } })();</script>`
 
+// Mobile menu of the pages without React, same states as SiteHeader and MobileMenu.
+const STATIC_MENU = `<script>(function () {
+  var button = document.getElementById('hamburger'), menu = document.getElementById('mobile-menu');
+  if (!button || !menu) return;
+  function set(open) {
+    button.classList.toggle('open', open);
+    button.setAttribute('aria-expanded', open);
+    menu.classList.toggle('open', open);
+    menu.setAttribute('aria-hidden', !open);
+    menu.toggleAttribute('inert', !open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  button.addEventListener('click', function () { set(!menu.classList.contains('open')); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+})();</script>`
+
 // Inline loader for the client bundle: waits for "load" and the first paint.
 // Until React has taken over, a form submit must not fall back to a native GET request
 // (it would put the form fields into the URL). Instead the submit is remembered, a short
@@ -145,6 +162,7 @@ function postProcess(route, html, { dev = false, routes } = {}) {
     const open = html.match(/<div id="root"[^>]*>/)
     const close = html.lastIndexOf('</div>', html.indexOf('</body>'))
     html = html.slice(0, open.index) + html.slice(open.index + open[0].length, close) + html.slice(close + '</div>'.length)
+    if (html.includes('id="hamburger"')) html = html.replace('</body>', () => `${STATIC_MENU}</body>`)
   }
   return html
 }

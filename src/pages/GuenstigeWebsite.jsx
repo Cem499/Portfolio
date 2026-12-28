@@ -1,7 +1,7 @@
 import { Fragment } from 'react'
 import Seo from '../components/Seo.jsx'
 import { configuratorPath } from '../data/navigation.js'
-import { chf, entryPrice, siteTypes } from '../data/pricing.js'
+import { chf, entryPrice, siteTypes, weeksText } from '../data/pricing.js'
 import schema from '../data/schema/guenstigeWebsite.js'
 import { konfigurator } from '../i18n/de.js'
 import '../styles/landing.css'
@@ -27,7 +27,7 @@ export default function GuenstigeWebsite() {
         <link rel="manifest" href="/manifest.json" />
         <meta property="og:type" content="website" />
         <meta property="og:title" content="Günstige Website Zürich | Professionell ab CHF 990 | Sin Digital" />
-        <meta property="og:description" content="Günstige und professionelle Website in Zürich erstellen lassen. Faire Preise, starkes Design, SEO inklusive." />
+        <meta property="og:description" content="Günstige und professionelle Website in Zürich erstellen lassen. Faire Preise, starkes Design, technisches SEO inklusive." />
         <meta property="og:url" content="https://www.sin-digital.com/guenstige-website-zuerich.html" />
         <meta property="og:image" content="https://www.sin-digital.com/assets/ICON-Logo_Sin-Digital.webp" />
         <meta property="og:image:width" content="1200" />
@@ -94,8 +94,8 @@ export default function GuenstigeWebsite() {
               {" Saubere Struktur, Meta-Tags, schnelle Ladezeiten und die Basis für Google-Sichtbarkeit."}
             </li>
             <li>
-              <strong>Suchmaschinenoptimierung:</strong>
-              {" Strukturierte Daten, lokale Optimierung für Zürich."}
+              <strong>Strukturierte Daten:</strong>
+              {" Damit Google Ihr Unternehmen und Ihre Angaben richtig zuordnet."}
             </li>
           </ul>
         </div>
@@ -165,7 +165,7 @@ export default function GuenstigeWebsite() {
             Nein. Der Einstiegspreis ab CHF 990 ist einmalig und deckt Design, Entwicklung und SEO-Basis ab, den Festpreis erhalten Sie mit dem Angebot. Domain und andere Drittanbieter-Kosten weisen wir im Angebot separat aus. Hosting und Wartung sind optional, ab CHF 39 / Monat: <a href="/wartung/">Wartungspläne</a>.
           </p>
           <h3>Wie schnell ist meine günstige Website online?</h3>
-          <p>In der Regel in ca. 2 Wochen.</p>
+          <p>{`Je nach Seitentyp: ${weeksText(konfigurator.siteTypes)}. Verbindlich ist die Frist im Angebot.`}</p>
         </div>
         <div className="card">
           <h2>Weitere Leistungen</h2>

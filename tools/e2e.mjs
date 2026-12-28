@@ -9,6 +9,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { chromium } from 'playwright-core'
 import { DEFAULTS, chf, estimate, features, pageTiers, siteTypes } from '../src/data/pricing.js'
+import { articlePaths, guidePaths } from '../src/data/articlePaths.js'
+import { builders } from '../src/data/builders.js'
 import { projects } from '../src/data/projects.js'
 import { plans as carePlans } from '../src/data/maintenance.js'
 import { DIST, ROOT, chromiumPath, pagesToTest, parseArgs, printTable, serveDist, stubThirdParty } from './lib.mjs'
@@ -391,8 +393,8 @@ test('Recht: Website gehört dem Kunden, keine alten Hosting-Regeln in AGB, Date
     for (const pattern of OLD) if (pattern.test(text)) problems.push(`${path} ${storage || ''}: ${pattern}`)
     if (path === '/agb.html') {
       const must = storage === 'en'
-        ? ['As of: October 2026', 'pass to the client', 'free of charge', '10 instead of 12', 'canton of Zurich', 'billed in addition', '§ 15 Communication', '§ 22 Privacy']
-        : ['Stand: Oktober 2026', 'auf den Auftraggeber über', 'kostenlos', '10 statt 12', 'Kanton Zürich', 'zusätzlich verrechnet', '§ 15 Projektkommunikation', '§ 22 Datenschutz']
+        ? ['As of: December 2026', 'pass to the client', 'free of charge', '10 instead of 12', 'canton of Zurich', 'billed in addition', '§ 15 Communication', '§ 22 Privacy']
+        : ['Stand: Dezember 2026', 'auf den Auftraggeber über', 'kostenlos', '10 statt 12', 'Kanton Zürich', 'zusätzlich verrechnet', '§ 15 Projektkommunikation', '§ 22 Datenschutz']
       for (const phrase of must) if (!text.includes(phrase)) problems.push(`${path} ${storage}: fehlt "${phrase}"`)
       if (/\b(19|2[0-6])\. [A-ZÄÖÜ]/.test(text)) problems.push(`${path} ${storage}: Inhaltsverzeichnis zählt noch 19 bis 26`)
     }
@@ -1718,6 +1720,119 @@ test('Timeline 375 px: aktiver Titel nicht abgeschnitten, kein Umbruch, Text dar
 })
 
 // ── Server behaviour ─────────────────────────────────────────────────────────
+
+// ── Guides, comparison, Zürcher Unterland, /links/ ────────────────────────────
+
+const TEXT_PAGES = [guidePaths, ...Object.values(articlePaths), { de: '/links/', en: '/en/links/' }]
+
+test('Dauer und SEO: keine alten Versprechen mehr (Quellen und Build)', async () => {
+  const OLD = /(fertig|online) in (ca\. )?2 Wochen|in 2 Wochen online|in ca\. 2 Wochen|ready in 2 weeks|15 Arbeitstage|15 working days|lokale Optimierung für|SEO als teures Zusatzpaket/i
+  const files = [path.join(ROOT, 'src'), DIST].flatMap((dir) => fs.readdirSync(dir, { recursive: true }).map((name) => path.join(dir, name))).filter((file) => /\.(html|jsx?|xml)$/.test(file))
+  const hits = files.map((file) => [path.relative(ROOT, file), OLD.exec(fs.readFileSync(file, 'utf8'))?.[0]]).filter(([, hit]) => hit)
+  expect(hits.length === 0, JSON.stringify(hits).slice(0, 300))
+})
+
+test('Mobile-Menü auf Seiten ohne React: öffnen, Escape, Tastatur', async () => {
+  const s = await open({ viewport: { width: 375, height: 800 } })
+  for (const url of ['/projekte/', '/en/maintenance/', guidePaths.de]) {
+    await goto(s.page, url, { hydrated: false })
+    await s.page.focus('#hamburger')
+    await s.page.keyboard.press('Enter')
+    let st = await menuState(s.page)
+    expect(st.open && st.hOpen && st.expanded === 'true' && st.hidden === 'false' && !st.inert && st.overflow === 'hidden', `${url} offen: ${JSON.stringify(st)}`)
+    await s.page.keyboard.press('Escape')
+    st = await menuState(s.page)
+    expect(!st.open && st.expanded === 'false' && st.hidden === 'true' && st.inert && st.overflow === '', `${url} zu: ${JSON.stringify(st)}`)
+  }
+  await s.close()
+})
+
+test('Ratgeber: Übersicht, Artikel, Vergleich und Unterland enden beim Konfigurator, Preise aus pricing.js (DE und EN)', async () => {
+  const s = await open()
+  for (const lang of ['de', 'en']) {
+    await goto(s.page, guidePaths[lang], { hydrated: false })
+    const listed = await s.page.evaluate(() => [...document.querySelectorAll('.art-list a')].map((a) => a.getAttribute('href')))
+    expect(JSON.stringify(listed) === JSON.stringify([articlePaths.cost[lang], articlePaths.choice[lang], articlePaths.comparison[lang]]), JSON.stringify(listed))
+    for (const [id, paths] of Object.entries(articlePaths)) {
+      await goto(s.page, paths[lang], { hydrated: false })
+      const r = await s.page.evaluate(() => ({
+        h1: document.querySelectorAll('h1').length,
+        cta: document.querySelector('.art > .container > :last-child .btn-primary')?.getAttribute('href'),
+        prices: [...document.querySelectorAll('.art-table tbody tr')].map((tr) => tr.cells[1].textContent.replaceAll('\u00a0', ' ')),
+        article: [...document.querySelectorAll('script[type="application/ld+json"]')].some((el) => JSON.parse(el.textContent)['@type'] === 'Article'),
+      }))
+      expect(r.h1 === 1 && r.cta === (lang === 'en' ? '/en/configurator/' : '/konfigurator/') && r.article === ['cost', 'choice'].includes(id), `${paths[lang]}: ${JSON.stringify(r)}`)
+      if (['cost', 'unterland'].includes(id)) siteTypes.forEach((type, i) => expect(r.prices[i] === `${lang === 'en' ? 'from' : 'ab'} CHF ${chf(type.priceFrom)}`, `${paths[lang]}: ${r.prices[i]}`))
+    }
+  }
+  await s.close()
+})
+
+test('Ratgeber: die Beispiele öffnen den Konfigurator mit demselben Preis', async () => {
+  const s = await open()
+  await goto(s.page, articlePaths.cost.de, { hydrated: false })
+  const examples = await s.page.evaluate(() => [...document.querySelectorAll('.art-table a')].map((a) => ({ href: a.getAttribute('href'), price: a.closest('tr').cells[1].textContent.replaceAll('\u00a0', ' ') })))
+  expect(examples.length === 3, JSON.stringify(examples))
+  for (const { href, price } of examples) {
+    await goto(s.page, href)
+    await s.page.waitForFunction((text) => document.querySelector('main').textContent.replaceAll('\u00a0', ' ').includes(text), price, { timeout: 4000 }).catch(() => expect(false, `${href}: ${price} fehlt`))
+  }
+  await s.close()
+})
+
+test('Vergleich: Tabelle mit Quellen und Datum, der Baukasten-Fall steht da', async () => {
+  const s = await open()
+  await goto(s.page, articlePaths.comparison.de, { hydrated: false })
+  const text = await s.page.evaluate(() => document.querySelector('main').textContent)
+  const hrefs = await s.page.evaluate(() => [...document.querySelectorAll('.art-links a')].map((a) => a.href))
+  expect(text.includes(`CHF ${builders.jimdo.from} bis ${builders.jimdo.to} pro Monat`) && /Stand \d+\. \S+ 20\d\d/.test(text) && text.includes('Dann nehmen Sie den Baukasten'), text.slice(0, 200))
+  expect(builders.sources.every((source) => hrefs.includes(source.href)), hrefs.join(' '))
+  await s.close()
+})
+
+test('Neue Seiten: 375 px und 1440 px ohne seitliches Scrollen, keine Strassenadresse', async () => {
+  const problems = []
+  for (const width of [375, 1440]) {
+    const s = await open({ viewport: { width, height: 800 } })
+    for (const url of TEXT_PAGES.flatMap((paths) => [paths.de, paths.en])) {
+      await goto(s.page, url, { hydrated: false })
+      const r = await s.page.evaluate(() => ({ over: [...document.querySelectorAll('main *')].filter((el) => el.getBoundingClientRect().right > innerWidth + 1).length, scroll: document.documentElement.scrollWidth - innerWidth, street: /Hardhofstrasse|8424/.test(document.documentElement.outerHTML) }))
+      if (r.over || r.scroll > 0 || r.street) problems.push(`${width} ${url}: ${JSON.stringify(r)}`)
+    }
+    await s.close()
+  }
+  expect(problems.length === 0, problems.join(' | '))
+})
+
+test('/links/: noindex, nicht in der Sitemap, dieselben Kontakt-Links wie der Kontaktbereich', async () => {
+  const s = await open({ viewport: { width: 375, height: 800 } })
+  await goto(s.page, '/')
+  const fromContact = await s.page.evaluate(() => [...document.querySelectorAll('.contact-info a')].map((a) => a.getAttribute('href')))
+  for (const url of ['/links/', '/en/links/']) {
+    await goto(s.page, url, { hydrated: false })
+    const r = await s.page.evaluate(() => ({ robots: document.querySelector('meta[name="robots"]').content, hrefs: [...document.querySelectorAll('.links a')].map((a) => a.getAttribute('href')), low: [...document.querySelectorAll('.links ul a')].filter((a) => a.getBoundingClientRect().height < 44).length }))
+    expect(r.robots === 'noindex' && r.low === 0 && fromContact.length === 5 && fromContact.every((href) => r.hrefs.includes(href)), JSON.stringify(r))
+    const own = r.hrefs.filter((href) => href.startsWith('/'))
+    for (const href of own) expect((await s.page.request.get(base + href)).status() === 200, href)
+  }
+  expect(!fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8').includes('/links/'), 'steht in der Sitemap')
+  await s.close()
+})
+
+test('Seitenwechsel: weich per View Transition, bei reduced motion ohne', async () => {
+  for (const [reducedMotion, expected] of [['no-preference', true], ['reduce', false]]) {
+    const s = await open({ reducedMotion })
+    await s.page.addInitScript(() => addEventListener('pagereveal', (e) => (window.__transition = Boolean(e.viewTransition))))
+    for (const [from, selector] of [['/projekte/', 'a.nav-logo'], [guidePaths.de, '.footer-links a'], ['/webdesign-zuerich.html', '.breadcrumb a']]) {
+      await goto(s.page, from, { hydrated: false })
+      await Promise.all([s.page.waitForURL((url) => url.pathname !== from), s.page.click(selector)])
+      await s.page.waitForLoadState('load')
+      const seen = await s.page.evaluate(() => window.__transition)
+      expect(seen === expected, `${reducedMotion}, ab ${from}: ${seen}`)
+    }
+    await s.close()
+  }
+})
 
 test('404: unbekannter Pfad liefert Status 404 mit 404.html', async () => {
   const s = await open()

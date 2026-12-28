@@ -26,12 +26,26 @@ export const TYPE_PARAM = { de: 'typ', en: 'type' }
 // Entry price of one site type, Swiss format: entryPrice('business') -> "2'490".
 export const entryPrice = (id) => chf(siteTypes.find((type) => type.id === id).priceFrom)
 
+// Surcharge of one feature: featurePrice('seo') -> "390".
+export const featurePrice = (id) => chf(features.find((feature) => feature.id === id).priceFrom)
+
 // "Landingpage ab CHF 990, Onepager ab CHF 1'290, Firmenwebsite ab CHF 2'490 und Individuell /
 // Plattform ab CHF 5'900", for texts and JSON-LD outside the configurator. `names`: i18n
 // konfigurator.siteTypes of the language.
 export function entryPricesText(names, { from = 'ab', and = 'und' } = {}) {
   const items = siteTypes.map((type) => `${names[type.id].name} ${from} CHF ${chf(type.priceFrom)}`)
   return `${items.slice(0, -1).join(', ')} ${and} ${items.at(-1)}`
+}
+
+// Time frame of one site type for texts outside the configurator: weeksRange('business') -> "3 bis 5".
+export function weeksRange(id, to = 'bis') {
+  const { min, max } = siteTypes.find((type) => type.id === id).weeks
+  return `${min} ${to} ${max}`
+}
+
+// "Landingpage 1 bis 2 Wochen, Onepager 2 bis 3 Wochen, Firmenwebsite 3 bis 5 Wochen", like entryPricesText.
+export function weeksText(names, { to = 'bis', unit = 'Wochen' } = {}) {
+  return siteTypes.filter((type) => type.weeks).map((type) => `${names[type.id].name} ${weeksRange(type.id, to)} ${unit}`).join(', ')
 }
 
 // Scope step. Single-page types only offer `single`; `business` and `custom` offer the tiers.

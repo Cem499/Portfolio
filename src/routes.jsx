@@ -1,4 +1,5 @@
 import { useParams } from 'react-router-dom'
+import { articlePaths } from './data/articlePaths.js'
 import { projectPaths, projects } from './data/projects.js'
 
 // Every route is lazy, so each page only pulls in its own CSS chunk.
@@ -18,6 +19,14 @@ const projectRoute = (lang) => ({
         return <Projekt lang={lang} slug={slug} />
       },
     }
+  },
+})
+
+const articleRoute = (id, lang) => ({
+  path: articlePaths[id][lang],
+  lazy: async () => {
+    const { default: Artikel } = await import('./pages/Artikel.jsx')
+    return { Component: () => <Artikel lang={lang} id={id} /> }
   },
 })
 
@@ -94,6 +103,35 @@ export const routes = [
       return { Component: () => <WebsiteCheck lang="en" /> }
     },
   },
+  {
+    path: '/ratgeber/',
+    lazy: async () => {
+      const { default: Ratgeber } = await import('./pages/Ratgeber.jsx')
+      return { Component: () => <Ratgeber lang="de" /> }
+    },
+  },
+  {
+    path: '/en/guides/',
+    lazy: async () => {
+      const { default: Ratgeber } = await import('./pages/Ratgeber.jsx')
+      return { Component: () => <Ratgeber lang="en" /> }
+    },
+  },
+  {
+    path: '/links/',
+    lazy: async () => {
+      const { default: Links } = await import('./pages/Links.jsx')
+      return { Component: () => <Links lang="de" /> }
+    },
+  },
+  {
+    path: '/en/links/',
+    lazy: async () => {
+      const { default: Links } = await import('./pages/Links.jsx')
+      return { Component: () => <Links lang="en" /> }
+    },
+  },
+  ...Object.keys(articlePaths).flatMap((id) => [articleRoute(id, 'de'), articleRoute(id, 'en')]),
   { path: '/agb.html', lazy: async () => ({ Component: (await import('./pages/Agb.jsx')).default }) },
   { path: '/datenschutz.html', lazy: async () => ({ Component: (await import('./pages/Datenschutz.jsx')).default }) },
   { path: '/impressum.html', lazy: async () => ({ Component: (await import('./pages/Impressum.jsx')).default }) },

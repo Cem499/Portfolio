@@ -5,7 +5,7 @@
 import { home, konfigurator } from '../../i18n/de.js'
 import { configuratorTypeHref } from '../navigation.js'
 import { plans } from '../maintenance.js'
-import { entryPrice, entryPricesText, siteTypes } from '../pricing.js'
+import { entryPrice, entryPricesText, siteTypes, weeksRange } from '../pricing.js'
 
 const steps = home.projects.process.steps
 
@@ -42,7 +42,7 @@ const schema = [
       "Sin Digital Internetagentur",
       "Sin Digital, Digital Agency Zurich"
     ],
-    "description": "Sin Digital, Ihre Digitalagentur in Zürich. Webdesign, Webentwicklung & SEO für KMU, Startups und Unternehmen. Professionelle Websites ab CHF 990, fertig in 2 Wochen.",
+    "description": `Sin Digital, Ihre Digitalagentur in Zürich. Webdesign, Webentwicklung & SEO für KMU, Startups und Unternehmen. Professionelle Websites ab CHF 990, Landingpage in ${weeksRange('landingpage')} Wochen.`,
     "url": "https://www.sin-digital.com",
     "email": "info@sin-digital.com",
     "foundingDate": "2026",
@@ -277,7 +277,7 @@ const schema = [
         "name": "Wie lange dauert ein Webdesign-Projekt bei Sin Digital?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Grundsätzlich starten wir innerhalb von 2 Wochen. Je nach Umfang kann die Gesamtdauer individuell variieren. Wir nehmen uns die Zeit, die Ihr Projekt wirklich verdient."
+          "text": `Grundsätzlich starten wir innerhalb von 2 Wochen. Eine Landingpage dauert dann ca. ${weeksRange('landingpage')} Wochen, ein Onepager ${weeksRange('onepager')} Wochen und eine Firmenwebsite ${weeksRange('business')} Wochen, Zusatzfunktionen kommen dazu. Verbindlich ist die Frist im Angebot.`
         }
       },
       {
@@ -365,7 +365,7 @@ const schema = [
         "name": "Kann ich eine Website in Zürich günstig erstellen lassen?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Ja. Bei Sin Digital erhalten Sie eine günstige Website in Zürich ab CHF 990, inklusive professionellem Design, technischer Umsetzung und SEO-Basis für lokale Sichtbarkeit."
+          "text": "Ja. Bei Sin Digital erhalten Sie eine günstige Website in Zürich ab CHF 990, inklusive professionellem Design, technischer Umsetzung und technischer SEO-Basis."
         }
       }
     ]
@@ -376,7 +376,7 @@ const schema = [
     "@id": "https://www.sin-digital.com/#webpage",
     "url": "https://www.sin-digital.com/",
     "name": "Digitalagentur Zürich | Webdesign & Webentwicklung für KMU | Sin Digital",
-    "description": "Sin Digital, Ihre Digitalagentur in Zürich. Webdesign, Webentwicklung & SEO für KMU ab CHF 990. Fertig in 2 Wochen. Hosting und Wartung optional ab CHF 39 pro Monat.",
+    "description": `Sin Digital, Ihre Digitalagentur in Zürich. Webdesign, Webentwicklung & SEO für KMU ab CHF 990. Landingpage in ${weeksRange('landingpage')} Wochen. Hosting und Wartung optional ab CHF 39 pro Monat.`,
     "inLanguage": [
       "de-CH",
       "en"

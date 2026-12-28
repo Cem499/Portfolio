@@ -1,0 +1,69 @@
+/* /links/: one column, thumb-sized targets. */
+
+.links {
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 2rem;
+}
+
+.links-logo {
+  display: inline-block;
+}
+
+.links h1 {
+  margin: 1.75rem 0 1.5rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.links ul {
+  list-style: none;
+}
+
+.links-pages {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.links-pages a {
+  display: block;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border-green);
+  border-radius: 10px;
+  color: var(--white);
+}
+
+.links-pages a:hover {
+  border-color: var(--green);
+}
+
+.links-pages strong {
+  display: block;
+  font-size: 1.05rem;
+}
+
+.links-pages span {
+  color: var(--gray);
+  font-size: 0.88rem;
+}
+
+.links-profiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.links-profiles a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.links + .site-footer {
+  padding: 0 1.25rem 2rem;
+}

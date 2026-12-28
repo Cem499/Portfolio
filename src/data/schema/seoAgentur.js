@@ -43,7 +43,7 @@ const schema = [
         "name": "Ist SEO bei jeder Website von Sin Digital inklusive?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Ja. Jede Website von Sin Digital wird mit einer soliden SEO-Basis geliefert: saubere Seitenstruktur, Meta-Tags, strukturierte Daten, schnelle Ladezeiten, Mobile-Optimierung und lokale Optimierung für Zürich."
+          "text": "Ja. Jede Website von Sin Digital wird mit einer soliden SEO-Basis geliefert: saubere Seitenstruktur, Meta-Tags, strukturierte Daten, schnelle Ladezeiten und Mobile-Optimierung. Keyword-Recherche, lokale Optimierung und Google Business gehören zum SEO-Start, den Sie dazuwählen können."
         }
       },
       {

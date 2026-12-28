@@ -111,3 +111,6 @@
       margin-top: 2rem;
       text-align: center;
     }
+
+/* Soft change between pages, only where motion is welcome. */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}

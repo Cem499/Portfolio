@@ -6,7 +6,7 @@ const OG_IMAGE = `${SITE}/assets/ICON-Logo_Sin-Digital.webp`
 // <head> of the subpages: the same meta set as the start page, canonical and hreflang
 // from `paths` ({ de, en }), JSON-LD blocks via `jsonLd`. `image` ({ src, srcSet, sizes })
 // is used for Open Graph and preloaded as the LCP image, unless `preload` names another one.
-export default function PageSeo({ lang, paths, title, description, ogTitle = title, jsonLd = [], image, preload = image }) {
+export default function PageSeo({ lang, paths, title, description, ogTitle = title, jsonLd = [], image, preload = image, noindex = false }) {
   const url = SITE + paths[lang]
   return (
     <Seo htmlAttributes={{ lang: lang === 'en' ? 'en' : 'de-CH', prefix: 'og: https://ogp.me/ns#' }} jsonLd={jsonLd}>
@@ -15,7 +15,7 @@ export default function PageSeo({ lang, paths, title, description, ogTitle = tit
       <meta name="author" content="Sin Digital, Digitalagentur Zürich" />
       <meta name="geo.region" content="CH-ZH" />
       <meta name="geo.placename" content="Zurich" />
-      <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+      <meta name="robots" content={noindex ? 'noindex' : 'index, follow, max-snippet:-1, max-image-preview:large'} />
       <meta name="theme-color" content="#050505" />
       <link rel="canonical" href={url} />
       <link rel="alternate" hrefLang="de-CH" href={SITE + paths.de} />

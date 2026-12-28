@@ -1,6 +1,8 @@
 // Texts (English). `shared` is used on every page, the other exports belong to one page each.
 // Start page texts taken over 1:1 from the data-en attributes of Portfolio/index.html.
 
+import { weeksRange } from '../data/pricing.js'
+
 export const shared = {
   "skipLink": "Skip to content",
   "nav": {
@@ -17,7 +19,8 @@ export const shared = {
     "imprint": "Imprint",
     "privacy": "Privacy Policy",
     "terms": "T&C",
-    "websiteCheck": "Website check"
+    "websiteCheck": "Website check",
+    "guides": "Guides"
   },
   "pendingSubmitHint": "One moment please, the form is being prepared …",
   "mobileBar": {
@@ -71,9 +74,9 @@ export const shared = {
 export const home = {
   "meta": {
     "title": "Digital Agency Zurich | Web Design & Development for SMEs | Sin Digital",
-    "description": "Sin Digital, your digital agency in Zurich. Web design, development & SEO for SMEs from CHF 990. ✓ Ready in 2 weeks ✓ Hosting & maintenance optional from CHF 39 / month ✓ Get your free quote!",
+    "description": `Sin Digital, your digital agency in Zurich. Web design, development & SEO for SMEs from CHF 990. ✓ Landing page in ${weeksRange('landingpage', 'to')} weeks ✓ Hosting & maintenance optional from CHF 39 / month ✓ Get your free quote!`,
     "ogTitle": "Digital Agency Zurich | Web Design & Development | Sin Digital",
-    "ogDescription": "Sin Digital, your digital agency in Zurich. Professional websites from CHF 990. Ready in 2 weeks. SEO included. Web agency for SMEs, startups and local businesses.",
+    "ogDescription": `Sin Digital, your digital agency in Zurich. Professional websites from CHF 990. Landing page in ${weeksRange('landingpage', 'to')} weeks. Technical SEO included. Web agency for SMEs, startups and local businesses.`,
     "twitterTitle": "Digital Agency Zurich | Web Design & Development | Sin Digital",
     "twitterDescription": "Sin Digital, digital and web agency in Zurich. Professional and affordable websites from CHF 990. Get your quote today."
   },
@@ -101,7 +104,8 @@ export const home = {
       "SEO Agency Zurich",
       "Web Development Zurich",
       "Digital Agency Zurich",
-      "Web Agency Zurich"
+      "Web Agency Zurich",
+      "Web Design Zürcher Unterland"
     ]
   },
   "team": {
@@ -185,7 +189,7 @@ export const home = {
       {
         "id": 2,
         "question": "How long does a project with Sin Digital take?",
-        "answer": "Generally, Sin Digital gets started within 2 weeks, depending on the scope, the total duration can of course vary. We take the time your project truly deserves."
+        "answer": `Generally, Sin Digital gets started within 2 weeks. A landing page then takes about ${weeksRange('landingpage', 'to')} weeks, a one-pager ${weeksRange('onepager', 'to')} weeks and a business website ${weeksRange('business', 'to')} weeks; extra features add to that. The deadline in the offer is binding.`
       },
       {
         "id": 6,
@@ -953,4 +957,26 @@ export const wartung = {
       "a": "Monthly or yearly by invoice, paid by bank transfer or TWINT. With yearly billing you pay 10 instead of 12 months."
     }
   ]
+}
+
+// Texts of the articles themselves: src/data/articles.js.
+export const ratgeber = {
+  "metaTitle": "Guides: planning a website, costs, site builders | Sin Digital",
+  "breadcrumb": "Guides",
+  "title": "Guides",
+  "lead": "What to know before you commission a website or build one yourself. With our own prices, calculated rather than guessed.",
+  "contact": "Get in touch"
+}
+
+export const links = {
+  "title": "Links | Sin Digital",
+  "description": "Projects, configurator, website check and contact of Sin Digital at a glance.",
+  "heading": "Websites for small businesses, non-profits and new brands.",
+  "otherLanguage": "Deutsch",
+  "items": {
+    "projects": { "name": "Projects", "desc": "Websites we have built" },
+    "configurator": { "name": "Configurator", "desc": "Calculate price and duration of your website" },
+    "websiteCheck": { "name": "Website check", "desc": "Measure your website for free" },
+    "contact": { "name": "Contact", "desc": "Request a project" }
+  }
 }

@@ -14,3 +14,6 @@ html:has(.mobile-bar:not([hidden])){scroll-padding-bottom:5rem}
 @keyframes mobile-bar-in{from{transform:translateY(100%)}}
 }
 @media (prefers-reduced-motion:reduce){.mobile-bar:not([hidden]){animation:none}}
+
+/* Soft change between pages, only where motion is welcome. */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}

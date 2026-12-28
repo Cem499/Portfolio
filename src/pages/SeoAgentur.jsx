@@ -1,4 +1,5 @@
 import Seo from '../components/Seo.jsx'
+import { featurePrice } from '../data/pricing.js'
 import schema from '../data/schema/seoAgentur.js'
 import '../styles/landing.css'
 
@@ -120,7 +121,7 @@ export default function SeoAgentur() {
         <div className="card">
           <h2>SEO ist bei jeder Sin Digital Website inklusive</h2>
           <p>
-            Anders als viele Agenturen, die SEO als teures Zusatzpaket verkaufen, ist die SEO-Basis bei Sin Digital in jedem Website-Paket ab CHF 990 enthalten. Denn eine schöne Website ohne SEO ist wie ein Schaufenster in einer Seitengasse, niemand sieht es.
+            Die technische SEO-Basis ist bei Sin Digital in jeder Website ab CHF 990 enthalten. Denn eine schöne Website ohne SEO ist wie ein Schaufenster in einer Seitengasse, niemand sieht es.
           </p>
           <p>Was in der Basis enthalten ist:</p>
           <ul>
@@ -128,7 +129,7 @@ export default function SeoAgentur() {
             <li>Optimierte Meta-Tags für alle Seiten</li>
             <li>Strukturierte Daten (Schema.org)</li>
             <li>Schnelle Ladezeiten und Mobile-Optimierung</li>
-            <li>Lokale Optimierung für Zürich</li>
+            <li>{`Dazuwählbar als SEO-Start ab CHF ${featurePrice('seo')}: Keyword-Recherche, lokale Optimierung und Google Business`}</li>
             <li>XML-Sitemap und robots.txt</li>
           </ul>
         </div>

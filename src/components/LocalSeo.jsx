@@ -1,3 +1,4 @@
+import { articlePaths } from '../data/articlePaths.js'
 import { selfCheckHref } from '../data/navigation.js'
 import useReveal, { revealClass } from '../hooks/useReveal.js'
 
@@ -31,6 +32,9 @@ export default function LocalSeo({ t, lang }) {
                   <a href={link.href} title={link.title}>{t.localSeo.links[i]}</a>
                 </li>
               ))}
+              <li>
+                <a href={articlePaths.unterland[lang]}>{t.localSeo.links[LINKS.length]}</a>
+              </li>
             </ul>
             <a className="local2-check" href={selfCheckHref(lang)}>{t.localSeo.selfCheck}</a>
           </div>

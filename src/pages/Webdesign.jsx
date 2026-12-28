@@ -1,7 +1,7 @@
 import { Fragment } from 'react'
 import Seo from '../components/Seo.jsx'
 import { configuratorPath } from '../data/navigation.js'
-import { chf, entryPricesText, siteTypes } from '../data/pricing.js'
+import { chf, entryPricesText, featurePrice, siteTypes, weeksRange, weeksText } from '../data/pricing.js'
 import schema from '../data/schema/webdesign.js'
 import { konfigurator } from '../i18n/de.js'
 import '../styles/landing.css'
@@ -12,7 +12,7 @@ export default function Webdesign() {
     <>
       <Seo htmlAttributes={{ lang: 'de-CH' }} jsonLd={schema}>
         <title>{"Webdesign Zürich | Professionelle Website für KMU ab CHF 990 | Sin Digital"}</title>
-        <meta name="description" content="Professionelles Webdesign in Zürich für KMU, Startups und lokale Unternehmen. Moderne, schnelle und SEO-optimierte Websites ab CHF 990. Fertig in 2 Wochen. Jetzt anfragen." />
+        <meta name="description" content={`Professionelles Webdesign in Zürich für KMU, Startups und lokale Unternehmen. Moderne, schnelle und SEO-optimierte Websites ab CHF 990. Landingpage in ${weeksRange('landingpage')} Wochen. Jetzt anfragen.`} />
         <meta name="keywords" content="Webdesign Zürich, Webdesigner Zürich, Website Zürich, Webagentur Zürich, professionelle Website Zürich, KMU Website Zürich, Webdesign Agentur Zürich, responsive Webdesign Zürich, modernes Webdesign Zürich" />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
         <meta name="geo.region" content="CH-ZH" />
@@ -26,7 +26,7 @@ export default function Webdesign() {
         <link rel="manifest" href="/manifest.json" />
         <meta property="og:type" content="website" />
         <meta property="og:title" content="Webdesign Zürich | Professionelle Website für KMU ab CHF 990 | Sin Digital" />
-        <meta property="og:description" content="Professionelles Webdesign in Zürich: moderne Websites für KMU und lokale Unternehmen. Mobile-First, SEO-optimiert, fertig in 2 Wochen." />
+        <meta property="og:description" content={`Professionelles Webdesign in Zürich: moderne Websites für KMU und lokale Unternehmen. Mobile-First, SEO-optimiert, Landingpage in ${weeksRange('landingpage')} Wochen.`} />
         <meta property="og:url" content="https://www.sin-digital.com/webdesign-zuerich.html" />
         <meta property="og:image" content="https://www.sin-digital.com/assets/ICON-Logo_Sin-Digital.webp" />
         <meta property="og:image:width" content="1200" />
@@ -37,7 +37,7 @@ export default function Webdesign() {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@sindigital" />
         <meta name="twitter:title" content="Webdesign Zürich | Sin Digital" />
-        <meta name="twitter:description" content="Professionelles Webdesign in Zürich ab CHF 990. Mobile-First, SEO-optimiert, fertig in 2 Wochen." />
+        <meta name="twitter:description" content={`Professionelles Webdesign in Zürich ab CHF 990. Mobile-First, SEO-optimiert, Landingpage in ${weeksRange('landingpage')} Wochen.`} />
         <meta name="twitter:image" content="https://www.sin-digital.com/assets/ICON-Logo_Sin-Digital.webp" />
       </Seo>
       <main className="wrap">
@@ -78,7 +78,7 @@ export default function Webdesign() {
             </li>
             <li>
               <strong>SEO von Anfang an:</strong>
-              {" Saubere Seitenstruktur, Meta-Tags, strukturierte Daten und lokale Optimierung für Google Zürich."}
+              {" Saubere Seitenstruktur, Meta-Tags, strukturierte Daten und schnelle Ladezeiten."}
             </li>
             <li>
               <strong>Transparente Preise:</strong>
@@ -137,10 +137,10 @@ export default function Webdesign() {
             {`Bei Sin Digital starten professionelle Websites ab CHF 990: ${entryPricesText(konfigurator.siteTypes)}. Der Festpreis hängt vom Umfang und den gewünschten Funktionen ab, Sie erhalten ihn mit dem Angebot.`}
           </p>
           <h3>Wie lange dauert ein Webdesign-Projekt?</h3>
-          <p>In der Regel ist Ihre Website in ca. 2 Wochen fertig, von der ersten Analyse bis zum Livegang.</p>
+          <p>{`Je nach Seitentyp: ${weeksText(konfigurator.siteTypes)}. Verbindlich ist die Frist im Angebot.`}</p>
           <h3>Ist die SEO-Optimierung im Preis inbegriffen?</h3>
           <p>
-            Ja. Jede Website wird mit SEO-Basis geliefert: saubere Struktur, Meta-Tags, schnelle Ladezeiten und lokale Optimierung für Zürich.
+            Ja. Jede Website wird mit SEO-Basis geliefert: saubere Struktur, Meta-Tags, strukturierte Daten und schnelle Ladezeiten. {`Keyword-Recherche, lokale Optimierung und Google Business gibt es als SEO-Start ab CHF ${featurePrice('seo')}.`}
           </p>
           <h3>Kann ich die Website später erweitern?</h3>
           <p>
