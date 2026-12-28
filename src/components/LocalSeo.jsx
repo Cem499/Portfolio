@@ -1,3 +1,4 @@
+import { selfCheckHref } from '../data/navigation.js'
 import useReveal, { revealClass } from '../hooks/useReveal.js'
 
 // Short text about the service area with links to the SEO landing pages, placed near the
@@ -13,7 +14,7 @@ const LINKS = [
   { href: '/website-zuerich.html', title: 'Webagentur Zürich' },
 ]
 
-export default function LocalSeo({ t }) {
+export default function LocalSeo({ t, lang }) {
   const [ref, visible] = useReveal()
 
   return (
@@ -31,6 +32,7 @@ export default function LocalSeo({ t }) {
                 </li>
               ))}
             </ul>
+            <a className="local2-check" href={selfCheckHref(lang)}>{t.localSeo.selfCheck}</a>
           </div>
         </div>
       </div>

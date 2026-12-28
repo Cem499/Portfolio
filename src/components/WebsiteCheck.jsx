@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { DEFAULT_TIMEOUT_MS, displayHost, fetchPageSpeed, normalizeUrl } from '../data/pagespeed.js'
+import { SELF_CHECK_HASH } from '../data/navigation.js'
 import usePendingSubmit, { valuesFromDom } from '../hooks/usePendingSubmit.js'
 import ScoreRing from './ScoreRing.jsx'
 
+const SELF = 'www.sin-digital.com'
 const SCORE_IDS = ['performance', 'accessibility', 'bestPractices', 'seo']
 // Seconds at which the progress text moves to the next phase.
 const PHASE_AT = [0, 3, 15, 40]
@@ -45,9 +47,23 @@ export default function WebsiteCheck({ t, contactHref, configuratorHref }) {
 
   useEffect(() => () => abortRef.current?.abort(), [])
 
-  async function onSubmit(e) {
+  // Coming from "measure this site yourself" on the start page.
+  useEffect(() => {
+    if (window.location.hash === SELF_CHECK_HASH) checkSelf()
+  }, [])
+
+  function checkSelf() {
+    setValues({ url: SELF })
+    run(SELF)
+  }
+
+  function onSubmit(e) {
     e.preventDefault()
-    const url = normalizeUrl(values.url)
+    run(values.url)
+  }
+
+  async function run(input) {
+    const url = normalizeUrl(input)
     if (!url) {
       setStatus({ state: 'invalid' })
       return
@@ -106,6 +122,9 @@ export default function WebsiteCheck({ t, contactHref, configuratorHref }) {
             {t.form.invalid}
           </p>
         )}
+        <button type="button" className="wc-again wc-self" onClick={checkSelf} disabled={loading}>
+          {t.form.selfCheck}
+        </button>
       </form>
 
       {loading && (

@@ -26,3 +26,7 @@ export function navHref(item, lang, isHome) {
   if (item.path) return item.path[lang]
   return isHome ? `#${item.anchor}` : `${homePath(lang)}#${item.anchor}`
 }
+
+// Opens the website check, which then measures www.sin-digital.com (WebsiteCheck.jsx reads the hash).
+export const SELF_CHECK_HASH = '#nachmessen'
+export const selfCheckHref = (lang) => `${lang === 'en' ? '/en/website-check/' : '/website-check/'}${SELF_CHECK_HASH}`

@@ -1,10 +1,12 @@
+import { Fragment } from 'react'
 import BeforeAfterSlider, { BEFORE_AFTER_SCRIPT } from '../components/BeforeAfterSlider.jsx'
+import MobileBar from '../components/MobileBar.jsx'
 import PageBreadcrumb from '../components/PageBreadcrumb.jsx'
 import PageSeo from '../components/PageSeo.jsx'
 import SiteFooter from '../components/SiteFooter.jsx'
 import SiteHeader from '../components/SiteHeader.jsx'
 import { configuratorPath } from '../data/navigation.js'
-import { comparePair, listPaths, projectBySlug, projectImage, projectPaths, projectSections, projects } from '../data/projects.js'
+import { comparePair, listPaths, projectBySlug, projectDevices, projectImage, projectPaths, projectSections, projects } from '../data/projects.js'
 import { projectSchema } from '../data/schema/projekte.js'
 import { projekte as deTexts, shared as deShared } from '../i18n/de.js'
 import { projekte as enTexts, shared as enShared } from '../i18n/en.js'
@@ -15,6 +17,7 @@ import '../styles/projekte.css'
 
 const IMAGE_SIZES = '(min-width: 1360px) 1280px, calc(100vw - 3rem)'
 const TOUR_SIZES = '(min-width: 1360px) 820px, (min-width: 900px) 62vw, calc(100vw - 3rem)'
+const DEVICE_SIZES = { phone: '(min-width: 900px) 320px, 240px', tablet: '(min-width: 900px) 480px, 352px', desktop: '(min-width: 1104px) 1056px, calc(100vw - 3rem)' }
 const CARD_SIZES = '(min-width: 1360px) 620px, (min-width: 700px) 48vw, calc(100vw - 3rem)'
 
 // /projekte/<slug>/: one case study, prerendered per language, served without React.
@@ -32,6 +35,7 @@ export default function Projekt({ lang, slug }) {
   const pairSizes = pair && pair.width !== 1440 ? `(min-width: ${pair.width + 48}px) ${pair.width}px, calc(100vw - 3rem)` : IMAGE_SIZES
   const home = lang === 'en' ? '/en/' : '/'
   const tour = projectSections(project)
+  const devices = projectDevices(project)
 
   return (
     <>
@@ -199,6 +203,23 @@ export default function Projekt({ lang, slug }) {
               </section>
             )}
 
+            <section className="proj-devices" aria-labelledby="proj-devices-title">
+              <h2 id="proj-devices-title" className="proj-h2">{t.devices.title}</h2>
+              <div className="proj-device-tabs" role="radiogroup" aria-label={t.devices.label}>
+                {devices.map((device, i) => (
+                  <Fragment key={device.id}>
+                    <input type="radio" name="device" id={`device-${device.id}`} defaultChecked={i === 0} />
+                    <label htmlFor={`device-${device.id}`}>{t.devices[device.id]}</label>
+                  </Fragment>
+                ))}
+              </div>
+              <div className="proj-device-stage">
+                {devices.map((device) => (
+                  <img key={device.id} data-device={device.id} src={device.src} srcSet={device.srcSet} sizes={DEVICE_SIZES[device.id]} width={device.width} height={device.height} alt={t.devices.alt.replace('{name}', texts.name).replace('{device}', t.devices[device.id])} loading="lazy" decoding="async" />
+                ))}
+              </div>
+            </section>
+
             {(pair || tour.compared.length > 0) && <script dangerouslySetInnerHTML={{ __html: BEFORE_AFTER_SCRIPT }} />}
 
             <nav className="proj-next" aria-label={t.next}>
@@ -219,6 +240,8 @@ export default function Projekt({ lang, slug }) {
       </main>
 
       <SiteFooter shared={shared} lang={lang} />
+
+      <MobileBar lang={lang} shared={shared} />
     </>
   )
 }

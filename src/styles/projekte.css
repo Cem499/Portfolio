@@ -581,3 +581,102 @@
     align-self: center;
   }
 }
+
+/* ── Device switch: radios read with :has(), no JavaScript ─────────────── */
+
+.proj-devices {
+  margin: 5rem 0 3.5rem;
+  padding-top: 3.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.proj-device-tabs {
+  display: flex;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.proj-device-tabs input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.proj-device-tabs label {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: -1px;
+  padding: 0 1rem;
+  border-bottom: 2px solid transparent;
+  color: var(--gray);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.proj-device-tabs label:hover,
+.proj-device-tabs input:checked + label {
+  color: var(--white);
+}
+
+.proj-device-tabs input:checked + label {
+  border-bottom-color: var(--green);
+}
+
+.proj-device-tabs input:focus-visible + label {
+  outline: 2px solid var(--green);
+  outline-offset: -2px;
+}
+
+/* One height for all views, so the text below does not jump. */
+.proj-device-stage {
+  display: grid;
+  place-items: center;
+  min-height: 33rem;
+}
+
+.proj-device-stage img {
+  display: none;
+  height: auto;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  background: #0d0d0d;
+}
+
+.proj-devices:has(#device-phone:checked) [data-device='phone'],
+.proj-devices:has(#device-tablet:checked) [data-device='tablet'],
+.proj-devices:has(#device-desktop:checked) [data-device='desktop'] {
+  display: block;
+}
+
+[data-device='phone'] {
+  width: min(15rem, 100%);
+}
+
+[data-device='tablet'] {
+  width: min(22rem, 100%);
+}
+
+[data-device='desktop'] {
+  width: min(66rem, 100%);
+}
+
+@media (min-width: 900px) {
+  .proj-device-stage {
+    min-height: 43.5rem;
+  }
+
+  [data-device='phone'] {
+    width: 20rem;
+  }
+
+  [data-device='tablet'] {
+    width: 30rem;
+  }
+}

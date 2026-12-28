@@ -1,3 +1,4 @@
+import MobileBar from '../components/MobileBar.jsx'
 import PageBreadcrumb from '../components/PageBreadcrumb.jsx'
 import PageSeo from '../components/PageSeo.jsx'
 import SiteFooter from '../components/SiteFooter.jsx'
@@ -85,6 +86,8 @@ export default function Projekte({ lang }) {
       </main>
 
       <SiteFooter shared={shared} lang={lang} />
+
+      <MobileBar lang={lang} shared={shared} />
     </>
   )
 }

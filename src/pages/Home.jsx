@@ -4,6 +4,7 @@ import Contact from '../components/Contact.jsx'
 import Faq from '../components/Faq.jsx'
 import Hero from '../components/Hero.jsx'
 import LocalSeo from '../components/LocalSeo.jsx'
+import MobileBar from '../components/MobileBar.jsx'
 import Projects from '../components/Projects.jsx'
 import Reviews from '../components/Reviews.jsx'
 import Seo from '../components/Seo.jsx'
@@ -114,9 +115,11 @@ export default function Home({ lang }) {
         <Team t={t} />
         <Reviews t={t} />
         <Faq t={t} />
-        <LocalSeo t={t} />
+        <LocalSeo t={t} lang={lang} />
         <Contact t={t} shared={shared} lang={lang} />
       </main>
+
+      <MobileBar lang={lang} shared={shared} isHome />
     </>
   )
 }

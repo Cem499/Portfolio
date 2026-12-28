@@ -20,6 +20,10 @@ export const shared = {
     "websiteCheck": "Website-Check"
   },
   "pendingSubmitHint": "Einen Moment bitte, das Formular wird vorbereitet …",
+  "mobileBar": {
+    "label": "Schnellzugriff",
+    "request": "Projekt anfragen"
+  },
   "contactForm": {
     "nameLabel": "Name *",
     "emailLabel": "E-Mail *",
@@ -32,6 +36,15 @@ export const shared = {
     "privacyLink": "Datenschutzerklärung",
     "privacyAfter": " gelesen und bin damit einverstanden. *",
     "submit": "Nachricht senden",
+    "promises": {
+      "label": "Darauf können Sie sich verlassen",
+      "link": "AGB",
+      "items": {
+        "price": "Den Festpreis erhalten Sie mit dem Angebot.",
+        "ownership": "Nach vollständiger Bezahlung gehört die Website Ihnen.",
+        "care": "Hosting und Wartung sind optional."
+      }
+    },
     "prefill": {
       "subject": "Anfrage Paket {name}",
       "message": "Guten Tag\nIch interessiere mich für das Partner-Paket, Hosting und Wartung ab CHF {price} pro Monat.\nKurz zu meiner Website:\n"
@@ -80,6 +93,7 @@ export const home = {
     "title": "Webdesign und Webentwicklung in Zürich",
     "desc1": "Sin Digital erstellt professionelle und günstige Websites in Zürich für KMU, Startups und lokale Unternehmen. Als Webagentur Zürich kombinieren wir Webdesign, Webentwicklung und SEO, damit Ihre Website gefunden wird und Anfragen bringt.",
     "desc2": "Sie möchten eine Website in Zürich erstellen lassen? Wir begleiten Sie von der Strategie bis zum Livegang, klar, effizient und persönlich.",
+    "selfCheck": "Diese Seite selbst nachmessen",
     "links": [
       "Website Zürich",
       "Günstige Website Zürich",
@@ -514,6 +528,14 @@ export const projekte = {
     "after": "Nachher",
     "handle": "Vergleich verschieben"
   },
+  "devices": {
+    "title": "Ansicht je Gerät",
+    "label": "Gerät wählen",
+    "phone": "Handy",
+    "tablet": "Tablet",
+    "desktop": "Desktop",
+    "alt": "{name} in der Ansicht {device}"
+  },
   "tour": {
     "label": "Rundgang",
     "comparedTitle": "Abschnitt für Abschnitt",
@@ -663,6 +685,7 @@ export const websiteCheck = {
     "placeholder": "www.ihre-website.ch",
     "submit": "Website prüfen",
     "checking": "Wird geprüft …",
+    "selfCheck": "Diese Seite selbst nachmessen",
     "invalid": "Bitte geben Sie eine gültige Adresse ein, zum Beispiel www.ihre-website.ch."
   },
   "progress": {

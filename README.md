@@ -142,6 +142,9 @@ nur der Slider hat ein kleines Inline-Script. Die Kundenlogos der Startseite ver
 - **Referenzen auf der Startseite:** `src/components/Showcase.jsx` zeigt die Vergleiche des Projekts `FEATURED`
   (Startseite plus alle Abschnitte mit `beforeUrl`) hinter einem Slider mit Tabs. Der Slider-Stil liegt in
   `src/styles/before-after.css` und wird auf der Startseite mit dem kritischen CSS inline ausgeliefert.
+- **Geräte-Umschalter:** Handy (390 px), Tablet (820 px) und Desktop der Live-Startseite. Bilder
+  `<bildname>-phone-<breite>.webp` und `-tablet-…` entstehen mit `npm run measure:projects -- --devices`,
+  Desktop ist das Titelbild. Mit `skipShots` in `projects.js` lässt ein Projekt eine Ansicht weg.
 - **Neues Projekt:** Eintrag in `projects.js`, Texte in beiden Sprachen, `npm run measure:projects`,
   optional Logo auf der Startseite (`clients.js` mit `project: '<slug>'`). Routen, Sitemap und Tests
   folgen automatisch aus `projects.js`.
@@ -161,6 +164,16 @@ vier Scores als Ringe plus drei Tipps. Nichts wird gespeichert.
   `Lighthouse returned error`), Rate-Limit (429), Timeout, sonstiges.
 - **Proxy statt Key im Browser:** Wenn das Kontingent missbraucht wird, einen Cloudflare Worker
   vorschalten und in `fetchPageSpeed` nur `ENDPOINT` auf die Worker-URL umstellen.
+
+«Diese Seite selbst nachmessen» (Startseite und Check-Seite) öffnet `/website-check/#nachmessen` und
+misst `www.sin-digital.com` live. Auf der Seite stehen keine festen Messwerte.
+
+## Versprechen und Handy-Leiste
+
+- **Versprechen** (`Promises.jsx`): drei Aussagen unter dem Absendeknopf, verlinkt auf die AGB-Ziffern
+  `#verguetung`, `#eigentum` und `#hosting`. Ändern sich diese Ziffern, die Texte in `i18n` mitziehen.
+- **Handy-Leiste** (`MobileBar.jsx`): Startseite, Projekte und Wartung, unter 768 px. Kleines
+  Inline-Script ohne React; verschwindet über Seitenkopf, Kontakt, Anfrage-Kasten und Fusszeile.
 
 ## Wartung & Hosting
 
@@ -199,8 +212,9 @@ src/
                          configuration.js (Link, Speicher, geführter Einstieg),
                          projects.js (Case Studies), measured.js (generierte Messwerte), clients.js
                          (Kundenlogos), schema/ (JSON-LD, statisch oder als Funktion je Sprache)
-  styles/                global.css (= Portfolio/styles.min.css; einzige Änderung: Kundenlogos immer
-                         farbig, Hover nur noch Vergrössern), critical.css (Inline-Style
+  styles/                global.css (= Portfolio/styles.min.css; Änderungen: Kundenlogos immer
+                         farbig, Hover nur noch Vergrössern; am Ende Versprechen und
+                         Handy-Leiste), critical.css (Inline-Style
                          der Startseite), site.css (Unterseiten), konfigurator.css, projekte.css,
                          agb/datenschutz/impressum.css, landing*.css, notfound.css, lang-switch.css
 public/                  assets/ (Logos, Portrait, projects/ mit den Case-Study-Screenshots),

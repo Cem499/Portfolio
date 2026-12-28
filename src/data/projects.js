@@ -83,6 +83,8 @@ const list = [
     firstSite: true,
     tech: ['HTML5', 'CSS3', 'Vanilla JavaScript', 'Cloudflare Turnstile', 'Google Sheets', 'Netlify'],
     hide: ['#cookieBanner'],
+    // The menu of the live site is cut off between 820 and 1024 px (seen 2026-12-28).
+    skipShots: ['tablet'],
     facts: [{ id: 'languages', value: 'DE / EN' }],
     images: { after: 'coiffeur-zuerich' },
     sections: [
@@ -92,6 +94,16 @@ const list = [
     ],
   },
 ]
+
+// Views of the device switch on the case studies: viewport of the shot and saved widths. Files are
+// named <images.after>-<id>-<width>.webp; the desktop view is the cover image. A project leaves
+// a view out with `skipShots`.
+const deviceShots = [
+  { id: 'phone', width: 390, height: 844, scale: 2, mobile: true, widths: [320, 640] },
+  { id: 'tablet', width: 820, height: 1180, scale: 2, mobile: true, widths: [480, 960] },
+]
+
+export const projectShots = (project) => deviceShots.filter((shot) => !project.skipShots?.includes(shot.id))
 
 export const projects = list
 
@@ -121,6 +133,15 @@ export function comparePair(project) {
   }
   if (!images.before) return null
   return { width: 1440, height: 900, before: projectImage(images.before), after: projectImage(images.after) }
+}
+
+// Phone, tablet and desktop view of the live start page, as far as the project has them.
+export function projectDevices(project) {
+  const name = project.images.after
+  return [
+    ...projectShots(project).map(({ id, width, height, widths }) => ({ id, width, height, ...projectImage(`${name}-${id}`, widths) })),
+    { id: 'desktop', width: 1440, height: 900, ...projectImage(name) },
+  ]
 }
 
 // The "section by section" tour: entries with a previous version (slider pairs) and entries

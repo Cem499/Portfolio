@@ -763,3 +763,21 @@
     transition: none;
   }
 }
+
+/* "Measure this page yourself" in the local SEO section */
+.local2-check {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 1.5rem;
+  padding: 0 1.1rem;
+  border: 1px solid var(--border-green);
+  border-radius: 6px;
+  color: var(--green);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.local2-check:hover {
+  border-color: var(--green);
+}

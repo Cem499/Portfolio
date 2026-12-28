@@ -9,6 +9,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { chromium } from 'playwright-core'
 import { DEFAULTS, chf, estimate, features, pageTiers, siteTypes } from '../src/data/pricing.js'
+import { projects } from '../src/data/projects.js'
 import { plans as carePlans } from '../src/data/maintenance.js'
 import { DIST, ROOT, chromiumPath, pagesToTest, parseArgs, printTable, serveDist, stubThirdParty } from './lib.mjs'
 
@@ -1180,6 +1181,115 @@ test('Website-Check: Enter sendet, reduced motion ohne Animation, EN-Seite', asy
   const r = await s.page.evaluate(() => ({ lang: document.documentElement.lang, title: document.title, label: document.querySelector('.wc-label').textContent, footer: document.querySelector('.footer-links a').getAttribute('href') }))
   expect(r.lang === 'en' && r.title.startsWith('Website Check') && r.label === 'Address of your website' && r.footer === '/en/website-check/', JSON.stringify(r))
   await s.close()
+})
+
+test('Website-Check: „Diese Seite selbst nachmessen“ startet mit www.sin-digital.com (Knopf und Link der Startseite, DE und EN)', async () => {
+  for (const [home, label] of [['/', 'Diese Seite selbst nachmessen'], ['/en/', 'Measure this site yourself']]) {
+    const s = await open()
+    const measured = []
+    await s.page.route(PSI, (route) => {
+      measured.push(new URL(route.request().url()).searchParams.get('url'))
+      fulfillJson(route, 200, psiResult, 200)
+    })
+    await goto(s.page, home)
+    const link = s.page.locator('.local2-check')
+    expect((await link.textContent()) === label, await link.textContent())
+    await link.click()
+    await s.page.waitForSelector('.wc-result', { timeout: 15000 })
+    expect((await s.page.inputValue('#wc-url')) === 'www.sin-digital.com', 'Feld nicht ausgefüllt')
+    await s.page.click('.wc-self')
+    await s.page.waitForSelector('.wc-progress')
+    await s.page.waitForSelector('.wc-result')
+    expect(measured.length === 2 && measured.every((url) => /^https:\/\/www\.sin-digital\.com\/?$/.test(url)), measured.join())
+    await s.close()
+  }
+  const s = await open()
+  let calls = 0
+  await s.page.route(PSI, (route) => (calls++, fulfillJson(route, 200, psiResult)))
+  await goto(s.page, '/website-check/')
+  await s.page.waitForTimeout(300)
+  expect(calls === 0, 'misst ohne Klick')
+  await s.close()
+})
+
+// ── Commitments, request bar, device switch ──────────────────────────────────
+
+test('Versprechen: drei Aussagen im Kontaktbereich und im Konfigurator, Links treffen die AGB-Ziffern', async () => {
+  const s = await open()
+  const read = () => s.page.evaluate(() => [...document.querySelectorAll('.contact-form .promises li')].map((li) => [li.firstChild.textContent, li.querySelector('a').getAttribute('href')]))
+  await goto(s.page, '/konfigurator/?typ=landingpage')
+  for (let i = 0; i < 5; i++) await konfig(s.page).next()
+  const inConfigurator = await read()
+  await goto(s.page, '/en/')
+  const english = await read()
+  await goto(s.page, '/')
+  const german = await read()
+  expect(german.length === 3 && JSON.stringify(german) === JSON.stringify(inConfigurator) && english.length === 3 && english[2][0].includes('optional'), JSON.stringify([german, inConfigurator, english]))
+  await goto(s.page, '/agb.html')
+  const clauses = await s.page.evaluate((links) => links.map((href) => document.querySelector(href.slice(href.indexOf('#')))?.textContent || ''), german.map((item) => item[1]))
+  expect(clauses[0].includes('gemäss Angebot') && clauses[1].includes('Nach vollständiger Bezahlung gehen die Rechte') && clauses[2].includes('Hosting und Wartung sind optional'), JSON.stringify(clauses.map((c) => c.slice(0, 80))))
+  await s.close()
+})
+
+test('Handy-Leiste: erst nach dem Hero, weg im Kontaktbereich, im Menü verdeckt, nie am Desktop', async () => {
+  const s = await open({ viewport: { width: 375, height: 812 }, reducedMotion: 'reduce' })
+  const shown = () => s.page.locator('#mobile-bar').isVisible()
+  const scrollTo = async (selector) => {
+    await s.page.evaluate((sel) => window.scrollTo({ top: document.querySelector(sel).getBoundingClientRect().top + window.scrollY, behavior: 'instant' }), selector)
+    await s.page.waitForTimeout(250)
+  }
+  for (const [path, middle, end] of [['/', '#projects', '#contact'], ['/en/', '#faq', '#contact'], ['/projekte/rh-haustechnik/', '.proj-story', '.proj-cta'], ['/projekte/', '.proj-row:nth-child(2)', '.proj-cta'], ['/wartung/', '.care-faq', '.site-footer']]) {
+    await goto(s.page, path, { hydrated: path === '/' || path === '/en/' })
+    await s.page.waitForTimeout(200)
+    expect(!(await shown()), `${path}: schon am Seitenanfang sichtbar`)
+    await scrollTo(middle)
+    expect(await shown(), `${path}: fehlt bei ${middle}`)
+    const links = await s.page.evaluate(() => [...document.querySelectorAll('#mobile-bar a')].map((a) => [a.getAttribute('href'), a.offsetHeight >= 44]))
+    expect(links[0][0].endsWith('#contact') && links[1][0].includes('konfigurator') !== path.startsWith('/en/') && links.every((l) => l[1]), JSON.stringify(links))
+    await scrollTo(end)
+    expect(!(await shown()), `${path}: verdeckt ${end}`)
+  }
+  await goto(s.page, '/')
+  await scrollTo('#projects')
+  await s.page.click('#hamburger')
+  const top = await s.page.evaluate(() => !!document.elementFromPoint(100, 790).closest('#mobile-menu'))
+  expect(top, 'Leiste liegt über dem Menü')
+  await s.page.keyboard.press('Escape')
+  await s.page.click('#mobile-bar .btn-primary')
+  await s.page.waitForTimeout(1500)
+  expect(!(await shown()) && (await s.page.evaluate(() => Math.abs(document.querySelector('#contact').getBoundingClientRect().top - 70) < 2)), 'Knopf führt nicht zum Kontakt')
+  await goto(s.page, '/konfigurator/')
+  expect((await s.page.locator('#mobile-bar').count()) === 0, 'Leiste im Konfigurator')
+  await s.page.setViewportSize({ width: 1440, height: 900 })
+  await goto(s.page, '/')
+  await scrollTo('#projects')
+  expect(!(await shown()), 'am Desktop sichtbar')
+  await s.close()
+})
+
+test('Projekt: Geräte-Umschalter mit echten Bildern je Projekt (Klick, Tastatur, ohne React)', async () => {
+  for (const width of [375, 1440]) {
+    const s = await open({ viewport: { width, height: 812 } })
+    for (const { slug } of projects) {
+      await goto(s.page, `/projekte/${slug}/`, { hydrated: false })
+      const visible = async () => {
+        const img = s.page.locator('.proj-device-stage img:visible')
+        await img.scrollIntoViewIfNeeded()
+        await s.page.waitForFunction(() => [...document.querySelectorAll('.proj-device-stage img')].find((i) => i.offsetWidth)?.naturalWidth > 0)
+        return img.evaluate((i) => ({ id: i.dataset.device, file: i.currentSrc.split('/').pop(), ratio: Math.abs(i.offsetWidth / i.offsetHeight - i.naturalWidth / i.naturalHeight) < 0.02, fits: document.documentElement.scrollWidth <= innerWidth }))
+      }
+      const seen = [await visible()]
+      await s.page.click('label[for="device-phone"]')
+      const views = slug === 'coiffeur-zuerich' ? ['phone', 'desktop'] : ['phone', 'tablet', 'desktop']
+      for (let i = 1; i < views.length; i++) {
+        await s.page.keyboard.press('ArrowRight')
+        seen.push(await visible())
+      }
+      expect((await s.page.locator('.proj-device-tabs label').count()) === views.length && seen.map((v) => v.id).join() === views.join() && seen.every((v) => v.id === 'desktop' || v.file.includes(`-${v.id}-`)) && seen.every((v) => v.ratio && v.fits), `${slug} ${width}: ${JSON.stringify(seen)}`)
+    }
+    expect(s.messages.length === 0, s.messages.join())
+    await s.close()
+  }
 })
 
 // ── Maintenance ──────────────────────────────────────────────────────────────

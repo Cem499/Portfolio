@@ -20,6 +20,10 @@ export const shared = {
     "websiteCheck": "Website check"
   },
   "pendingSubmitHint": "One moment please, the form is being prepared …",
+  "mobileBar": {
+    "label": "Quick access",
+    "request": "Request a project"
+  },
   "contactForm": {
     "nameLabel": "Name *",
     "emailLabel": "Email *",
@@ -32,6 +36,15 @@ export const shared = {
     "privacyLink": "Privacy Policy",
     "privacyAfter": ". *",
     "submit": "Send message",
+    "promises": {
+      "label": "What you can rely on",
+      "link": "Terms",
+      "items": {
+        "price": "You receive the fixed price with the offer.",
+        "ownership": "Once paid in full, the website is yours.",
+        "care": "Hosting and maintenance are optional."
+      }
+    },
     "prefill": {
       "subject": "Enquiry: {name} package",
       "message": "Hello\nI am interested in the Partner package, hosting and care from CHF {price} per month.\nA few words about my website:\n"
@@ -80,6 +93,7 @@ export const home = {
     "title": "Web design and web development in Zurich",
     "desc1": "Sin Digital builds professional and affordable websites in Zurich for SMEs, startups and local businesses. As a web agency in Zurich, we combine web design, development and SEO so your website gets found and generates leads.",
     "desc2": "Looking to have a website built in Zurich? We support you from strategy to launch, clear, efficient and personal.",
+    "selfCheck": "Measure this site yourself",
     "links": [
       "Website Zurich",
       "Affordable Website Zurich",
@@ -514,6 +528,14 @@ export const projekte = {
     "after": "After",
     "handle": "Move comparison"
   },
+  "devices": {
+    "title": "View by device",
+    "label": "Choose a device",
+    "phone": "Phone",
+    "tablet": "Tablet",
+    "desktop": "Desktop",
+    "alt": "{name}, {device} view"
+  },
   "tour": {
     "label": "Tour",
     "comparedTitle": "Section by section",
@@ -663,6 +685,7 @@ export const websiteCheck = {
     "placeholder": "www.your-website.ch",
     "submit": "Check website",
     "checking": "Checking …",
+    "selfCheck": "Measure this site yourself",
     "invalid": "Please enter a valid address, for example www.your-website.ch."
   },
   "progress": {

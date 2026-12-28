@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import '../storageGuard.js'
+import Promises from './Promises.jsx'
 import emailjs from '@emailjs/browser'
 import { packageFromHash } from '../data/packages.js'
 import { chf } from '../data/pricing.js'
@@ -199,6 +200,7 @@ export default function ContactForm({ texts: f, configuration = '', onSent }) {
           {sending ? 'Wird gesendet...' : f.submit}
         </button>
       </div>
+      <Promises t={f.promises} />
     </form>
   )
 }

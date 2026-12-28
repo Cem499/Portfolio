@@ -11,12 +11,13 @@
 //   node tools/measure-projects.mjs                 everything
 //   node tools/measure-projects.mjs --only coiffeur  one project (slug substring)
 //   --no-lighthouse / --no-shots                      skip a part
+//   --devices                                         only the phone and tablet views (no Lighthouse)
 import fs from 'node:fs'
 import path from 'node:path'
 import lighthouse from 'lighthouse'
 import * as chromeLauncher from 'chrome-launcher'
 import { chromium } from 'playwright-core'
-import { projects } from '../src/data/projects.js'
+import { projectShots, projects } from '../src/data/projects.js'
 import { ROOT, chromiumPath, parseArgs, printTable } from './lib.mjs'
 
 const { flags } = parseArgs()
@@ -34,7 +35,7 @@ const DEFAULT_SHOT = { width: 1440, height: 900, scale: 1, widths: [1440, 720] }
 
 // `scrollTo`: selector the page scrolls to before the shot (kept clear of a sticky header).
 async function screenshotWebp(browser, url, name, hide = [], shot = DEFAULT_SHOT, scrollTo) {
-  const context = await browser.newContext({ viewport: { width: shot.width, height: shot.height }, deviceScaleFactor: shot.scale, locale: 'de-CH' })
+  const context = await browser.newContext({ viewport: { width: shot.width, height: shot.height }, deviceScaleFactor: shot.scale, isMobile: !!shot.mobile, hasTouch: !!shot.mobile, locale: 'de-CH' })
   const page = await context.newPage()
   await page.goto(url, { waitUntil: 'load', timeout: 90000 })
   await page.waitForLoadState('networkidle', { timeout: 30000 }).catch(() => {})
@@ -111,7 +112,8 @@ if (!flags['no-shots']) {
         shots.push([section.url, name, undefined, section.scrollTo])
         if (section.beforeUrl) shots.push([section.beforeUrl, `${name}-before`])
       }
-      for (const [url, name, shot, scrollTo] of shots) {
+      const deviceViews = projectShots(project).map((device) => [project.url, `${project.images.after}-${device.id}`, device])
+      for (const [url, name, shot, scrollTo] of flags.devices ? deviceViews : [...shots, ...deviceViews]) {
         // The Wayback Machine rate-limits; a failed shot must not stop the rest.
         try {
           await screenshotWebp(browser, url, name, project.hide, shot, scrollTo)
@@ -125,7 +127,7 @@ if (!flags['no-shots']) {
   }
 }
 
-if (!flags['no-lighthouse']) {
+if (!flags['no-lighthouse'] && !flags.devices) {
   const chrome = await chromeLauncher.launch({ chromePath: chromiumPath(), chromeFlags: ['--headless=new', '--no-first-run'] })
   try {
     for (const project of selected) {
