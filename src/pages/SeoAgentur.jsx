@@ -64,7 +64,7 @@ export default function SeoAgentur() {
           <ul>
             <li>
               <strong>Ladezeit-Optimierung:</strong>
-              {" Schnelle Websites ranken besser. Wir optimieren Code, Bilder und Server für Ladezeiten unter 2 Sekunden."}
+              {" Schnelle Websites ranken besser. Wir optimieren Code, Bilder und Server für schnelle Ladezeiten."}
             </li>
             <li>
               <strong>Mobile-First:</strong>

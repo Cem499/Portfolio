@@ -61,7 +61,7 @@ export default function Webentwicklung() {
           <ul>
             <li>
               <strong>Performance:</strong>
-              {" Jede Sekunde Ladezeit kostet Sie 7% Conversion. Schnelle Websites verkaufen mehr."}
+              {" Schnelle Websites verkaufen mehr."}
             </li>
             <li>
               <strong>Sicherheit:</strong>
@@ -89,7 +89,7 @@ export default function Webentwicklung() {
           </p>
           <h3>Performance-Optimierung</h3>
           <p>
-            Durch Code-Optimierung, Bildkomprimierung, Lazy Loading und intelligentes Caching laden unsere Websites in unter 2 Sekunden. Das verbessert Rankings, Nutzererfahrung und Conversion-Rate.
+            Durch Code-Optimierung, Bildkomprimierung, Lazy Loading und intelligentes Caching laden unsere Websites schnell. Das verbessert Rankings, Nutzererfahrung und Conversion-Rate.
           </p>
           <h3>Hosting & Infrastruktur</h3>
           <p>

@@ -51,7 +51,7 @@ const schema = [
         "name": "Wie schnell sind von Sin Digital entwickelte Websites?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Durch optimierten Code, komprimierte Bilder, Lazy Loading und performante Hosting-Lösungen laden Sin Digital Websites in unter 2 Sekunden. Google bewertet Ladezeit als direkten Ranking-Faktor, jede Sekunde Verzögerung kostet durchschnittlich 7% Conversion. Wir optimieren gezielt die Core Web Vitals (LCP, FID, CLS) für maximale Performance sowohl für Nutzer als auch für Google."
+          "text": "Durch optimierten Code, komprimierte Bilder, Lazy Loading und performante Hosting-Lösungen laden Websites von Sin Digital schnell. Google bewertet Ladezeit als Ranking-Faktor. Wir optimieren gezielt die Core Web Vitals (LCP, FID, CLS) für maximale Performance sowohl für Nutzer als auch für Google."
         }
       },
       {

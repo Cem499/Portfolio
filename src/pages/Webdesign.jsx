@@ -74,7 +74,7 @@ export default function Webdesign() {
             </li>
             <li>
               <strong>Schnelle Ladezeiten:</strong>
-              {" Optimierter Code und komprimierte Bilder sorgen für Ladezeiten unter 2 Sekunden."}
+              {" Optimierter Code und komprimierte Bilder halten die Seite schlank."}
             </li>
             <li>
               <strong>SEO von Anfang an:</strong>
