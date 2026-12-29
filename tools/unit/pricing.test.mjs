@@ -8,7 +8,7 @@ const choose = (choice) => estimate({ ...DEFAULTS, ...choice })
 
 test('Preisliste: Einstiegspreise und Aufschläge', () => {
   const prices = (list) => Object.fromEntries(list.map((item) => [item.id, item.onRequest ? null : item.priceFrom]))
-  assert.deepEqual(siteTypes.map((type) => type.priceFrom), [990, 1290, 2490, 5900])
+  assert.deepEqual(siteTypes.map((type) => type.priceFrom), [990, 1290, 2490, 4199])
   assert.deepEqual(prices(pageTiers), { single: 0, upTo5: 0, upTo10: 790, upTo20: null, over20: null })
   assert.deepEqual(prices(features), { multilingual: 590, shop: null, booking: 490, cms: 490, seo: 390, branding: 490 })
 })

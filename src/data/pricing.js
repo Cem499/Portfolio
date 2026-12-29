@@ -17,7 +17,7 @@ export const siteTypes = [
   { id: 'onepager', slug: { de: 'onepager', en: 'one-pager' }, priceFrom: 1290, includedPages: 1, weeks: { min: 2, max: 3 } },
   { id: 'business', slug: { de: 'firmenwebsite', en: 'business-website' }, priceFrom: 2490, includedPages: 5, weeks: { min: 3, max: 5 } },
   // The tile and the start page show the entry price, the estimate is "nach Gespräch".
-  { id: 'custom', slug: { de: 'individuell', en: 'custom' }, priceFrom: 5900, onRequest: true },
+  { id: 'custom', slug: { de: 'individuell', en: 'custom' }, priceFrom: 4199, onRequest: true },
 ]
 
 // /konfigurator/?typ=firmenwebsite, /en/configurator/?type=business-website
@@ -30,7 +30,7 @@ export const entryPrice = (id) => chf(siteTypes.find((type) => type.id === id).p
 export const featurePrice = (id) => chf(features.find((feature) => feature.id === id).priceFrom)
 
 // "Landingpage ab CHF 990, Onepager ab CHF 1'290, Firmenwebsite ab CHF 2'490 und Individuell /
-// Plattform ab CHF 5'900", for texts and JSON-LD outside the configurator. `names`: i18n
+// Plattform ab CHF 4'199", for texts and JSON-LD outside the configurator. `names`: i18n
 // konfigurator.siteTypes of the language.
 export function entryPricesText(names, { from = 'ab', and = 'und' } = {}) {
   const items = siteTypes.map((type) => `${names[type.id].name} ${from} CHF ${chf(type.priceFrom)}`)

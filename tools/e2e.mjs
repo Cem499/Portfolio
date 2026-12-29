@@ -514,9 +514,9 @@ test('Konfigurator: Schritt 1 mit Einstiegspreisen und Wochen vorgerendert, noch
   await s.page.goto(base + '/konfigurator/')
   const k = konfig(s.page)
   expect((await k.step()) === 1, 'Schritt ' + (await k.step()))
-  expect(ENTRY_PRICES.join() === "990,1'290,2'490,5'900", ENTRY_PRICES.join())
+  expect(ENTRY_PRICES.join() === "990,1'290,2'490,4'199", ENTRY_PRICES.join())
   const tiles = await k.tilePrices()
-  const expected = ['ab CHF 990 · 1 – 2 Wochen', "ab CHF 1'290 · 2 – 3 Wochen", "ab CHF 2'490 · 3 – 5 Wochen", "ab CHF 5'900 · Zeitrahmen nach Gespräch"]
+  const expected = ['ab CHF 990 · 1 – 2 Wochen', "ab CHF 1'290 · 2 – 3 Wochen", "ab CHF 2'490 · 3 – 5 Wochen", "ab CHF 4'199 · Zeitrahmen nach Gespräch"]
   expect(tiles.join('|') === expected.join('|'), tiles.join('|'))
   const defaults = estimate()
   expect((await k.price()) === chf(defaults.priceFrom), await k.price())
