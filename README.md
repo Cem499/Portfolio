@@ -147,7 +147,7 @@ nur der Slider hat ein kleines Inline-Script. Die Kundenlogos der Startseite ver
   `src/styles/before-after.css` und wird auf der Startseite mit dem kritischen CSS inline ausgeliefert.
 - **Geräte-Umschalter:** Handy (390 px), Tablet (820 px) und Desktop der Live-Startseite. Bilder
   `<bildname>-phone-<breite>.webp` und `-tablet-…` entstehen mit `npm run measure:projects -- --devices`,
-  Desktop ist das Titelbild. Mit `skipShots` in `projects.js` lässt ein Projekt eine Ansicht weg.
+  Desktop ist das Titelbild. Mit `shots` in `projects.js` ändert ein Projekt die Bildschirmgrösse einer Ansicht.
 - **Neues Projekt:** Eintrag in `projects.js`, Texte in beiden Sprachen, `npm run measure:projects`,
   optional Logo auf der Startseite (`clients.js` mit `project: '<slug>'`). Routen, Sitemap und Tests
   folgen automatisch aus `projects.js`.

@@ -952,8 +952,34 @@ test('Projekt: Vorher/Nachher-Slider per Tastatur und Maus (Inline-Script, kein 
   const box = await range.boundingBox()
   await range.click({ position: { x: box.width * 0.25, y: box.height / 2 }, force: true })
   r = await state()
-  expect(Math.abs(Number(r.value) - 25) <= 2 && r.left === `${r.value}%`, JSON.stringify(r))
+  expect(Math.abs(Number(r.value) - 25) <= 2 && Math.abs(parseFloat(r.left) - 25) <= 2, JSON.stringify(r))
   await s.close()
+})
+
+test('Vorher/Nachher: mit dem Finger ziehen, auch neben dem Griff (Projekt und Startseite)', async () => {
+  for (const path of ['/projekte/street-food-compassion/', '/']) {
+    const s = await open({ viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true })
+    await goto(s.page, path, { hydrated: path === '/' })
+    const frame = s.page.locator('.ba-frame').first()
+    await frame.scrollIntoViewIfNeeded()
+    await s.page.waitForTimeout(900)
+    const box = await frame.boundingBox()
+    const y = box.y + box.height / 2
+    const cdp = await s.page.context().newCDPSession(s.page)
+    const touch = (type, share) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: box.x + box.width * share, y }] })
+    const left = () => s.page.evaluate(() => parseFloat(document.querySelector('.ba-line').style.left))
+    const seen = []
+    await touch('touchStart', 0.2)
+    for (const share of [0.3, 0.45, 0.6, 0.8]) {
+      await touch('touchMove', share)
+      await s.page.waitForTimeout(60)
+      seen.push(await left())
+    }
+    await touch('touchEnd')
+    const targets = await s.page.evaluate(() => { const f = document.querySelector('.ba-frame'); const b = f.getBoundingClientRect(); return document.elementFromPoint(b.left + b.width * 0.2, b.top + b.height / 2) === f })
+    expect(targets && [30, 45, 60, 80].every((want, i) => Math.abs(seen[i] - want) < 2), `${path} ${targets} ${seen}`)
+    await s.close()
+  }
 })
 
 test('Projekt: Rundgang mit drei Vergleichen und drei neuen Bereichen, weitere Slider laden lazy und folgen dem Inline-Script', async () => {
@@ -1282,7 +1308,7 @@ test('Projekt: Geräte-Umschalter mit echten Bildern je Projekt (Klick, Tastatur
       }
       const seen = [await visible()]
       await s.page.click('label[for="device-phone"]')
-      const views = slug === 'coiffeur-zuerich' ? ['phone', 'desktop'] : ['phone', 'tablet', 'desktop']
+      const views = ['phone', 'tablet', 'desktop']
       for (let i = 1; i < views.length; i++) {
         await s.page.keyboard.press('ArrowRight')
         seen.push(await visible())
