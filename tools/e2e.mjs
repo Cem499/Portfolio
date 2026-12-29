@@ -1855,6 +1855,20 @@ test('Konsole: keine Fehler oder Warnungen auf allen Seiten', async () => {
   expect(problems.length === 0, problems.join(' || ').slice(0, 400))
 })
 
+test('Handy: keine Seite ist breiter als 320 oder 375 px', async () => {
+  const wide = []
+  for (const width of [320, 375]) {
+    const s = await open({ viewport: { width, height: 812 } })
+    for (const page of pagesToTest()) {
+      await goto(s.page, page.path, { hydrated: false })
+      const over = await s.page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
+      if (over > 0) wide.push(`${page.path} ${width}: +${over}`)
+    }
+    await s.close()
+  }
+  expect(wide.length === 0, wide.join(' | '))
+})
+
 // ── Runner ───────────────────────────────────────────────────────────────────
 
 const selected = tests.filter((t) => !flags.only || t.name.includes(flags.only))

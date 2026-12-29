@@ -43,7 +43,7 @@ export default function SeoAgentur() {
           {" › "}
           <strong>SEO Agentur Zürich</strong>
         </nav>
-        <h1>SEO Agentur Zürich: Suchmaschinenoptimierung für KMU und lokale Unternehmen</h1>
+        <h1>SEO Agentur Zürich: Suchmaschinen&shy;optimierung für KMU und lokale Unternehmen</h1>
         <p className="lead">
           {"Ihre Website sieht gut aus, wird aber bei Google nicht gefunden? Sin Digital ist Ihre "}
           <strong>SEO-Agentur in Zürich</strong>
@@ -52,10 +52,10 @@ export default function SeoAgentur() {
         <div className="card">
           <h2>Warum SEO für Ihr Unternehmen in Zürich unverzichtbar ist</h2>
           <p>
-            {"Über 90% aller Online-Erlebnisse beginnen mit einer Google-Suche. Wenn Ihr Unternehmen bei relevanten Suchbegriffen wie \"Restaurant Zürich\", \"Coiffeur in der Nähe\" oder \"Webdesign Zürich\" nicht auf der ersten Seite erscheint, existieren Sie für potenzielle Kunden praktisch nicht."}
+            {"Wenn Ihr Unternehmen bei relevanten Suchbegriffen wie \"Restaurant Zürich\", \"Coiffeur in der Nähe\" oder \"Webdesign Zürich\" nicht auf der ersten Seite erscheint, existieren Sie für potenzielle Kunden kaum."}
           </p>
           <p>
-            Lokales SEO ist besonders für KMU in Zürich entscheidend: 46% aller Google-Suchen haben einen lokalen Bezug, und 76% der Personen, die lokal suchen, besuchen innerhalb von 24 Stunden ein Geschäft. Mit der richtigen SEO-Strategie holen Sie diese Kunden direkt zu Ihnen.
+            Lokales SEO ist besonders für KMU in Zürich entscheidend: Wer lokal sucht, braucht oft bald einen Anbieter in der Nähe. Mit der richtigen SEO-Strategie holen Sie diese Kunden direkt zu Ihnen.
           </p>
         </div>
         <div className="card">

@@ -35,7 +35,7 @@ const schema = [
         "name": "Warum ist lokales SEO für Unternehmen in Zürich wichtig?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Über 46% aller Google-Suchen haben einen lokalen Bezug. Wenn ein Zürcher nach 'Restaurant Zürich', 'Coiffeur Kreis 5' oder 'Webdesign Zürich' sucht, erscheinen zuerst Unternehmen mit optimiertem lokalem SEO. Ohne lokales SEO verlieren Sie diese Kunden täglich an Ihre Konkurrenz. Lokales SEO umfasst ein optimiertes Google Business Profil, lokale Keywords, strukturierte Daten und konsistente NAP-Daten (Name, Adresse, Telefon) auf allen Plattformen."
+          "text": "Wenn ein Zürcher nach 'Restaurant Zürich', 'Coiffeur Kreis 5' oder 'Webdesign Zürich' sucht, erscheinen zuerst Unternehmen mit optimiertem lokalem SEO. Ohne lokales SEO verlieren Sie diese Kunden täglich an Ihre Konkurrenz. Lokales SEO umfasst ein optimiertes Google Business Profil, lokale Keywords, strukturierte Daten und konsistente NAP-Daten (Name, Adresse, Telefon) auf allen Plattformen."
         }
       },
       {
