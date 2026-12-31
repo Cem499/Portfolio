@@ -32,7 +32,7 @@ export default function Datenschutz() {
             <p className="legal-subtitle">
               {t("Transparente Information über die Verarbeitung Ihrer personenbezogenen Daten gemäss Schweizer Datenschutzgesetz (DSG).", "Transparent information about the processing of your personal data in accordance with the Swiss Federal Act on Data Protection (FADP).")}
             </p>
-            <p style={{ color: "#6b7280", marginTop: "1rem", fontSize: "0.85rem", opacity: "0", animation: "fadeSlideUp 0.6s ease forwards 0.5s" }}>{t("Stand: Dezember 2026", "As of: December 2026")}</p>
+            <p style={{ color: "#8b929e", marginTop: "1rem", fontSize: "0.85rem", opacity: "0", animation: "fadeSlideUp 0.6s ease forwards 0.5s" }}>{t("Stand: Dezember 2026", "As of: December 2026")}</p>
           </div>
           <nav className="toc" aria-label="Inhaltsverzeichnis">
             <a href="#verantwortlicher" className="toc-link">{t("Verantwortlicher", "Controller")}</a>
@@ -241,49 +241,49 @@ export default function Datenschutz() {
             </div>
             <div className="rights-grid">
               <div className="right-card">
-                <h4>{t("Auskunftsrecht (Art. 25 DSG)", "Right of Access (Art. 25 FADP)")}</h4>
+                <h3>{t("Auskunftsrecht (Art. 25 DSG)", "Right of Access (Art. 25 FADP)")}</h3>
                 <p>
                   {t("Sie haben das Recht zu erfahren, welche personenbezogenen Daten wir über Sie verarbeiten, zu welchem Zweck und an wen sie ggf. weitergegeben werden.", "You have the right to know what personal data we process about you, for what purpose and to whom it may be disclosed.")}
                 </p>
               </div>
               <div className="right-card">
-                <h4>{t("Berichtigung", "Rectification")}</h4>
+                <h3>{t("Berichtigung", "Rectification")}</h3>
                 <p>
                   {t("Sie können die Korrektur unrichtiger oder Vervollständigung unvollständiger personenbezogener Daten verlangen.", "You may request the correction of inaccurate or the completion of incomplete personal data.")}
                 </p>
               </div>
               <div className="right-card">
-                <h4>{t("Löschung", "Erasure")}</h4>
+                <h3>{t("Löschung", "Erasure")}</h3>
                 <p>
                   {t("Sie haben das Recht auf Löschung Ihrer Daten, sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen.", "You have the right to have your data deleted, provided no statutory retention obligations apply.")}
                 </p>
               </div>
               <div className="right-card">
-                <h4>{t("Einschränkung", "Restriction")}</h4>
+                <h3>{t("Einschränkung", "Restriction")}</h3>
                 <p>
                   {t("In bestimmten Fällen können Sie die Einschränkung der Verarbeitung Ihrer Daten verlangen.", "In certain cases you may request the restriction of processing of your data.")}
                 </p>
               </div>
               <div className="right-card">
-                <h4>{t("Datenherausgabe", "Data Portability")}</h4>
+                <h3>{t("Datenherausgabe", "Data Portability")}</h3>
                 <p>
                   {t("Sie können Ihre Daten in einem gängigen Format erhalten oder an einen anderen Anbieter übertragen lassen.", "You may receive your data in a common format or have it transferred to another provider.")}
                 </p>
               </div>
               <div className="right-card">
-                <h4>{t("Widerspruch", "Objection")}</h4>
+                <h3>{t("Widerspruch", "Objection")}</h3>
                 <p>
                   {t("Sie können der Verarbeitung Ihrer Daten auf Basis überwiegender berechtigter Interessen jederzeit widersprechen.", "You may object at any time to processing based on overriding legitimate interests.")}
                 </p>
               </div>
               <div className="right-card">
-                <h4>{t("Widerruf der Einwilligung", "Withdrawal of Consent")}</h4>
+                <h3>{t("Widerruf der Einwilligung", "Withdrawal of Consent")}</h3>
                 <p>
                   {t("Eine erteilte Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen, ohne dass dies die Rechtmässigkeit der bisherigen Verarbeitung berührt.", "You may withdraw any consent at any time with effect for the future, without affecting the lawfulness of prior processing.")}
                 </p>
               </div>
               <div className="right-card">
-                <h4>{t("Beschwerderecht", "Right to Lodge a Complaint")}</h4>
+                <h3>{t("Beschwerderecht", "Right to Lodge a Complaint")}</h3>
                 <p>
                   {t("Sie haben das Recht, Beschwerde beim Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB) einzulegen.", "You have the right to lodge a complaint with the Federal Data Protection and Information Commissioner (FDPIC).")}
                 </p>

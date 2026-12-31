@@ -36,7 +36,7 @@ export default function Links({ lang }) {
 
       <main id="main-content" className="links" role="main">
         <a className="links-logo" href={homePath(lang)}>
-          <img src="/assets/Logo_Sin-Digital.webp" alt="Sin Digital" width="160" height="44" fetchpriority="high" />
+          <img src="/assets/Logo_Sin-Digital-640.webp" alt="Sin Digital" width="160" height="44" fetchpriority="high" />
         </a>
         <h1>{t.heading}</h1>
         <ul className="links-pages">

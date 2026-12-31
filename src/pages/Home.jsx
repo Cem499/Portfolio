@@ -82,7 +82,7 @@ function HomeHead({ t, lang }) {
       <link rel="icon" type="image/webp" href="/assets/ICON-Logo_Sin-Digital.webp" />
       <link rel="apple-touch-icon" href="/assets/ICON-Logo_Sin-Digital.webp" />
       <link rel="manifest" href="/manifest.json" />
-      <link rel="preload" href="/assets/Logo_Sin-Digital.webp" as="image" type="image/webp" fetchpriority="high" />
+      <link rel="preload" href="/assets/Logo_Sin-Digital-640.webp" as="image" type="image/webp" fetchpriority="high" />
       <link rel="prefetch" href="/webdesign-zuerich.html" />
       <link rel="prefetch" href="/website-zuerich.html" />
       <link rel="prefetch" href="/seo-agentur-zuerich.html" />

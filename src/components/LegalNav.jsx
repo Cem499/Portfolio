@@ -4,7 +4,7 @@ export default function LegalNav({ lang, setLang, t }) {
   return (
     <nav id="main-nav" role="navigation" aria-label="Hauptnavigation">
       <a href="/" className="nav-logo" title="Sin Digital Agentur Zürich">
-        <img src="/assets/Logo_Sin-Digital.webp" alt="Sin Digital Agentur Zürich" width="160" height="44" fetchpriority="high" />
+        <img src="/assets/Logo_Sin-Digital-640.webp" alt="Sin Digital Agentur Zürich" width="160" height="44" fetchpriority="high" />
       </a>
       <div className="nav-right">
         <a href={lang === 'en' ? '/en/' : '/'} className="nav-back">← <span>{t('Zurück', 'Back')}</span></a>

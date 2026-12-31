@@ -192,7 +192,8 @@
 
         .legal-block a {
             color: #C1FF72;
-            text-decoration: none;
+            text-decoration: underline;
+            text-underline-offset: 0.2em;
             transition: opacity 0.3s;
         }
 
@@ -249,7 +250,8 @@
 
         .legal-highlight a {
             color: #C1FF72;
-            text-decoration: none;
+            text-decoration: underline;
+            text-underline-offset: 0.2em;
         }
 
         .legal-number {
@@ -289,7 +291,7 @@
             transform: translateY(-2px);
         }
 
-        .right-card h4 {
+        .right-card h3 {
             color: #C1FF72;
             font-size: 0.9rem;
             font-weight: 700;
@@ -324,7 +326,7 @@
         }
 
         .footer-legal p {
-            color: #6b7280;
+            color: #8b929e;
             font-size: 0.85rem;
         }
 
@@ -336,7 +338,7 @@
         }
 
         .footer-links a {
-            color: #6b7280;
+            color: #8b929e;
             text-decoration: none;
             font-size: 0.8rem;
             transition: color 0.3s;
@@ -434,7 +436,7 @@
         .lang-btn {
             background: none;
             border: none;
-            color: #6b7280;
+            color: #8b929e;
             font-size: 0.7rem;
             letter-spacing: 0.1em;
             font-weight: 700;
@@ -558,7 +560,7 @@
                 padding: 1rem;
             }
 
-            .right-card h4 {
+            .right-card h3 {
                 font-size: 0.85rem;
             }
 
@@ -661,7 +663,7 @@
                 padding: 0.85rem;
             }
 
-            .right-card h4 {
+            .right-card h3 {
                 font-size: 0.8rem;
                 margin-bottom: 0.35rem;
             }

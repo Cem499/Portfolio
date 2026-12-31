@@ -14,7 +14,7 @@ export default function NotFound() {
         <div className="logo">
           <a href="/" title="Sin Digital, Startseite">
             {' '}
-            <img src="/assets/Logo_Sin-Digital.webp" alt="Sin Digital Logo" width="160" height="44" fetchpriority="high" loading="eager" />
+            <img src="/assets/Logo_Sin-Digital-640.webp" alt="Sin Digital Logo" width="160" height="44" fetchpriority="high" loading="eager" />
             {' '}
           </a>
         </div>
